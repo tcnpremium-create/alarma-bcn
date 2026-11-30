@@ -1,8 +1,8 @@
 {
- "combined": "72eaee4f7aaf1725",
+ "combined": "c431013339c5cd97",
  "files": {
   "index.html": "0c69c5f744af1c37",
-  "public/sitemap.xml": "eb07045b06b8672f",
+  "public/sitemap.xml": "643803f63dbd5e49",
   "src/App.jsx": "c9bdce7d8d4d5888",
   "src/Layout.jsx": "1cea5b23a50c83c7",
   "src/api/api.js": "aff4d816a43e4538",
@@ -199,7 +199,7 @@
   "src/pages/CamarasBarcelona.jsx": "583399ab68ada4e4",
   "src/pages/CamarasGirona.jsx": "de05b1e9c0f4fa6d",
   "src/pages/CamarasLleida.jsx": "7435754e2d9d74d3",
-  "src/pages/CamarasSabadell.jsx": "aa8f70c1c7e2ef9c",
+  "src/pages/CamarasSabadell.jsx": "c8626834b7603443",
   "src/pages/CamarasTarragona.jsx": "eb96f7cb9ce01474",
   "src/pages/Castelldefels.jsx": "fea6e7b65121296c",
   "src/pages/Cerraduras.jsx": "9f7bd3cc77e6c5ba",

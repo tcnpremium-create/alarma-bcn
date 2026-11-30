@@ -37,11 +37,11 @@ const PAGES = [
   "snapshot": "camaras-sabadell.html",
   "route": "/camaras-sabadell",
   "title": "Instaladores de Cámaras de Seguridad en Sabadell | CCTV",
-  "description": "Instaladores de cámaras de seguridad, videovigilancia IP y CCTV en Sabadell. Sistemas para hogares, empresas y comunidades con acceso móvil. Presupuesto gratis."
+  "description": "Instalación de cámaras de seguridad para parkings, comunidades y negocios en Sabadell. CCTV Hikvision y Dahua con grabación local, acceso móvil y presupuesto a medida."
 }
 ];
 // PR #66 records the substantive Oct 27 update; other pages retain their dates.
-const lastmodByRoute = { '/camaras-barcelona': '2026-10-27', '/camaras-sabadell': '2026-11-08' };
+const lastmodByRoute = { '/camaras-barcelona': '2026-10-27', '/camaras-sabadell': '2026-11-30' };
 const sitemap = readFileSync('public/sitemap.xml', 'utf8');
 
 for (const page of PAGES) {
