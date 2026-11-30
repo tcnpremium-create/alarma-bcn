@@ -27,7 +27,7 @@ test("sitemap: actualizar solo las páginas con cambios significativos de conten
     "/Castelldefels": "2026-11-08",
     "/ElPrat": "2026-11-08",
     "/Viladecans": "2026-11-08",
-    "/camaras-sabadell": "2026-11-08",
+    "/camaras-sabadell": "2026-11-30",
     "/camaras-girona": "2026-11-08",
     "/camaras-tarragona": "2026-11-08",
     "/camaras-lleida": "2026-11-08",
