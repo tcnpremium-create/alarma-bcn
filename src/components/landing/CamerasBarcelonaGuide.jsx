@@ -116,6 +116,11 @@ export default function CamerasBarcelonaGuide({ onRequestQuote }) {
                 <Link to={link.to} style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", gap: 6, color: "#C53030", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
                   {link.label} <ArrowRight size={14} aria-hidden="true" />
                 </Link>
+                {id === "comunidades" && (
+                  <Link to="/videoporteros" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#C53030", fontSize: 14, fontWeight: 700, textDecoration: "none", marginTop: 10 }}>
+                    Instalación de videoporteros para comunidades <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
               </article>
             ))}
           </div>
