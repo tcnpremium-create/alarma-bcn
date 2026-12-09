@@ -400,7 +400,7 @@ export default function Videoporteros() {
         <p style={{ color: "#94A3B8", fontSize: 14 }}>
           Combina tu videoportero con un sistema de{" "}
           <Link to="/control-accesos" style={{ color: "#E63946", fontWeight: 700 }}>control de accesos</Link>{" "}
-          para gestionar quién entra y sale de tu edificio.
+          para gestionar quién entra y sale de tu edificio. Para supervisar el portal o el garaje, consulta también la <Link to="/camaras-barcelona" style={{ color: "#E63946", fontWeight: 700 }}>instalación de cámaras de seguridad para comunidades</Link>.
         </p>
       </div>
 
