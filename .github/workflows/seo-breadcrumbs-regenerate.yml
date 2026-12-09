@@ -1,8 +1,8 @@
-name: Regenerate reviewed SEO breadcrumbs
+name: Regenerate reviewed SEO service links
 on:
   push:
     branches:
-      - seo/breadcrumbs-actualizado-20261208
+      - seo/videoporteros-enlaces-comunidades-20261209
     paths:
       - '.github/workflows/seo-breadcrumbs-regenerate.yml'
 permissions:
@@ -39,7 +39,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/__prerendered__ scripts/prerender-fingerprint.json scripts/prerender-manifest.json vercel.json
           if ! git diff --cached --quiet; then
-            git commit -m "build(seo): regenerate and validate breadcrumb snapshots"
+            git commit -m "build(seo): regenerate and validate service-link snapshots"
             gh auth setup-git
-            git push origin HEAD:refs/heads/seo/breadcrumbs-actualizado-20261208
+            git push origin HEAD:refs/heads/seo/videoporteros-enlaces-comunidades-20261209
           fi
