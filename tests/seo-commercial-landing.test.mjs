@@ -22,8 +22,8 @@ const PAGES = [
     "source": "src/pages/CamarasBarcelona.jsx",
     "snapshot": "camaras-barcelona.html",
     "route": "/camaras-barcelona",
-    "title": "Instalación de Cámaras de Seguridad en Barcelona | Premium Tech",
-    "description": "Instalación profesional de cámaras de seguridad en Barcelona para parkings, comunidades, negocios y viviendas. Sistemas Hikvision y Dahua, grabación NVR y presupuesto a medida."
+    "title": "Instalación de Cámaras de Seguridad en Barcelona | CCTV",
+    "description": "Instaladores de cámaras en Barcelona para comunidades, parkings, negocios y viviendas. CCTV Dahua y Hikvision. Solicita presupuesto a medida."
   },
 {
   "source": "src/components/seo/CityLandingSEO.jsx",
@@ -37,7 +37,7 @@ const PAGES = [
   "snapshot": "camaras-sabadell.html",
   "route": "/camaras-sabadell",
   "title": "Instaladores de Cámaras de Seguridad en Sabadell | CCTV",
-  "description": "Instalación de cámaras de seguridad para parkings, comunidades y negocios en Sabadell. CCTV Hikvision y Dahua con grabación local, acceso móvil y presupuesto a medida."
+  "description": "Instaladores de cámaras en Sabadell para parkings, comunidades y negocios. CCTV Dahua y Hikvision con acceso móvil. Solicita presupuesto."
 }
 ];
 // PR #66 records the substantive Oct 27 update; other pages retain their dates.
