@@ -6,7 +6,7 @@ export default function CamarasSabadell() {
     <CameraCityTemplate
       city="Sabadell"
       seoTitle="Instaladores de Cámaras de Seguridad en Sabadell | CCTV"
-      seoDescription="Instalación de cámaras de seguridad para parkings, comunidades y negocios en Sabadell. CCTV Hikvision y Dahua con grabación local, acceso móvil y presupuesto a medida."
+      seoDescription="Instaladores de cámaras en Sabadell para parkings, comunidades y negocios. CCTV Dahua y Hikvision con acceso móvil. Solicita presupuesto."
       seoPath="/camaras-sabadell"
       intro="Instalamos cámaras de seguridad en parkings, comunidades de vecinos, comercios, viviendas y naves de Sabadell. En garajes comunitarios revisamos la rampa, los accesos peatonales y la iluminación para decidir dónde colocar las cámaras y por dónde pasar el cableado. Configuramos la grabación local y el acceso desde el móvil con equipos Hikvision o Dahua."
     />
