@@ -2,7 +2,7 @@ name: Regenerate reviewed commercial SEO snapshots
 on:
   push:
     branches:
-      - seo/conversion-2026-12-12
+      - seo/sitemap-fechas-verificadas-20261220
     paths:
       - '.github/workflows/seo-conversion-regenerate.yml'
 permissions:
@@ -41,5 +41,5 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "build(seo): regenerate and validate commercial SEO snapshots"
             gh auth setup-git
-            git push origin HEAD:refs/heads/seo/conversion-2026-12-12
+            git push origin HEAD:refs/heads/seo/sitemap-fechas-verificadas-20261220
           fi
