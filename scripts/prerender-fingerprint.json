@@ -1,8 +1,8 @@
 {
- "combined": "32a7105ffee2ed13",
+ "combined": "6270fd67c7846c90",
  "files": {
   "index.html": "0c69c5f744af1c37",
-  "public/sitemap.xml": "643803f63dbd5e49",
+  "public/sitemap.xml": "c74cd344e0057f58",
   "src/App.jsx": "c9bdce7d8d4d5888",
   "src/Layout.jsx": "1cea5b23a50c83c7",
   "src/api/api.js": "aff4d816a43e4538",
