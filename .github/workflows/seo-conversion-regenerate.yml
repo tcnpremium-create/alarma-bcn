@@ -43,3 +43,5 @@ jobs:
             gh auth setup-git
             git push origin HEAD:refs/heads/seo/sitemap-fechas-verificadas-20261220
           fi
+
+# Repeat regeneration after updating the camera sitemap assertions.
