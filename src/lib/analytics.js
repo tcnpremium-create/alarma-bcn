@@ -6,14 +6,13 @@
  *  - Lista cerrada de eventos y de parámetros: nunca viaja nombre, teléfono, email ni texto libre.
  *  - Cualquier valor con pinta de email o teléfono se descarta por si se colara.
  */
-import { getConsent } from "./consent";
+import { getConsent } from "./consent.js";
 
 export const EVENTS = Object.freeze([
   "form_open",
   "form_start",
   "form_submit",
   "form_success",
-  "generate_lead",
   "form_error",
   "click_phone",
   "click_whatsapp",
@@ -53,6 +52,17 @@ export function trackEvent(name, params = {}) {
     return false; // la analítica nunca debe romper la web
   }
 }
+
+// form_success is the configured GA4 key event. Never send the row ID.
+const recordedLeads = new Set();
+export function trackSavedLead(result, context = {}) {
+  if (result?.success !== true || result.saved !== true || result.duplicate !== false ||
+      !result.id || result.is_test || result.degraded || recordedLeads.has(result.id)) return false;
+  if (!trackEvent("form_success", { ...context, notification: result.notification })) return false;
+  recordedLeads.add(result.id);
+  return true;
+}
+
 
 function placementOf(el) {
   if (el.closest("header, nav")) return "header";

@@ -116,7 +116,9 @@ export const base44 = {
     },
     LeadChat: {
       // Los leads del chatbot se registran con origen "chatbot" (antes quedaban como formulario web).
-      create: (data) => LeadAPI.create(data, { origen: "chatbot" }),
+      create: ({ nombre, telefono, servicio_interes }) => LeadAPI.create(
+        { nombre, telefono, servicio_interes }, { origen: "chatbot" },
+      ),
     },
     SecurityTip: {
       list: async () => []

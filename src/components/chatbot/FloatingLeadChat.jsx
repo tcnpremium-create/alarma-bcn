@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Send } from "lucide-react";
 import { base44, needsDelayedNotice, NOTIFICATION_DELAYED_NOTICE } from "@/api/api";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackSavedLead } from "@/lib/analytics";
 
 const SERVICES = [
   { label: "📹 Cámaras de seguridad", value: "Cámaras de seguridad" },
@@ -83,7 +83,7 @@ export default function FloatingLeadChat() {
       ]);
       return;
     }
-    trackEvent("form_success", { form_name: "chat_flotante", service: selectedService, notification: result?.notification, duplicate: result?.duplicate });
+    trackSavedLead(result, { form_name: "chat_flotante", service: selectedService });
     setNotice(needsDelayedNotice(result) ? NOTIFICATION_DELAYED_NOTICE : "");
     setMessages((prev) => [
       ...prev,

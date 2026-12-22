@@ -5,7 +5,7 @@ import {
   Loader2, X, ChevronLeft, Check, User, Phone, Mail, MapPin,
 } from "lucide-react";
 import { LeadAPI, needsDelayedNotice, NOTIFICATION_DELAYED_NOTICE } from "@/api/api";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackSavedLead } from "@/lib/analytics";
 
 const STEP1_OPTIONS = [
   { id: "piso", label: "Piso / Ático", icon: Building2 },
@@ -187,7 +187,7 @@ export default function SecurityQuizModal({ open, onClose }) {
         mensaje: `[Cuestionario web] Propiedad: ${propiedadLabel}. Vulnerabilidades: ${vulnLabels.join(", ") || "no especificadas"}. Urgencia: ${urgenciaLabel}.`,
         origen: "formulario_web",
       });
-      trackEvent("form_success", { form_name: "cuestionario_seguridad", notification: result?.notification, duplicate: result?.duplicate });
+      trackSavedLead(result, { form_name: "cuestionario_seguridad" });
       setNotice(needsDelayedNotice(result) ? NOTIFICATION_DELAYED_NOTICE : "");
       setStep(7);
     } catch (err) {

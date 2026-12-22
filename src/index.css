@@ -101,3 +101,69 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Contact actions before secondary copy on narrow screens. */
+@media (max-width: 600px), (max-height: 920px) {
+  .hero-content-inner > div:has(.hero-cta-glow) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-content-inner > div:has(.hero-cta-glow) > h1 {
+    order: -2;
+    margin-bottom: 12px !important;
+  }
+  .hero-content-inner > div > div:has(> .hero-cta-glow) {
+    order: -1;
+    gap: 7px !important;
+    margin-bottom: 16px !important;
+    width: 100%;
+  }
+  .hero-content-inner > div > div:has(> .hero-cta-glow) > a {
+    font-size: 13px !important;
+    padding: 12px 9px !important;
+    justify-content: center;
+    flex: 1;
+    white-space: nowrap;
+  }
+  .hero-content-inner .hero-cta-glow {
+    width: 100%;
+    padding: 12px 8px !important;
+  }
+}
+
+/* Keep the preferences usable on short screens, including landscape. */
+[role="dialog"][aria-label="Preferencias de cookies"] {
+  max-height: 85vh;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+@media (max-width: 600px) {
+  [aria-label="Preferencias de cookies"] .flex-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .375rem;
+  }
+  [aria-label="Preferencias de cookies"] .flex-wrap > .flex-1 { display: none; }
+  [aria-label="Preferencias de cookies"] .flex-wrap > button {
+    padding: .5rem .25rem;
+    min-height: 44px;
+  }
+  [aria-label="Preferencias de cookies"] .flex-wrap > button:first-child { grid-column: 1 / -1; }
+  [aria-label="Preferencias de cookies"] .flex-wrap > button:last-child:nth-child(3) { font-size: .75rem; }
+}
+/* An open modal owns the viewport. The pending choice returns when it closes. */
+body:has([data-testid="lead-drawer"]) [aria-label="Preferencias de cookies"] { display: none; }
+body:has([aria-label="Preferencias de cookies"]) { padding-bottom: min(22rem, 85dvh); }
+
+
+/* The fixed WhatsApp shortcut would otherwise sit under the preferences. */
+body:has([aria-label="Preferencias de cookies"]) a.fixed[aria-label="WhatsApp"] { display: none; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-content-inner.hero-content-inner { padding-top: 82px !important; }
+  .hero-content-inner > div > div:has(> .hero-cta-glow) { order: -3; }
+  .hero-content-inner .hero-cta-glow { width: auto; flex: 1.8; }
+  [aria-label="Preferencias de cookies"] { max-height: 50dvh; }
+}

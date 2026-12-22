@@ -82,7 +82,9 @@ export default function BlackFridayWheel() {
         throw new Error("Respuesta de participación no válida.");
       }
       setResult(payload);
-      trackEvent("form_success", { form_name: "ruleta_black_friday", service: "seguridad", duplicate: !!payload.alreadyPlayed });
+      if (payload.registered === true && payload.alreadyPlayed === false) {
+        trackEvent("form_success", { form_name: "ruleta_black_friday", service: "seguridad" });
+      }
       if (payload.alreadyPlayed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setRotation(360 - CENTERS[payload.sector]);
         setShown(payload);

@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { base44, needsDelayedNotice, NOTIFICATION_DELAYED_NOTICE } from '@/api/api';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, trackSavedLead } from '@/lib/analytics';
 import { ChevronRight, Loader2 } from 'lucide-react';
 import { registerPhoneForTracking } from '@/components/tracking/useHubSpotTracking';
 
@@ -58,7 +58,7 @@ export default function LeadQualification({ onComplete }) {
       };
 
       const lead = await base44.entities.Lead.create(leadData);
-      trackEvent('form_success', { form_name: 'chatbot_cualificacion', service: formData.servicio_interes, notification: lead?.notification, duplicate: lead?.duplicate });
+      trackSavedLead(lead, { form_name: 'chatbot_cualificacion', service: formData.servicio_interes });
       registerPhoneForTracking(formData.telefono);
 
       // Sync to HubSpot CRM

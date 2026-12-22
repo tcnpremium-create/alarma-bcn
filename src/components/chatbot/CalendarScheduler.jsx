@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Phone, MapPin, CheckCircle, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44, LeadAPI } from "@/api/api";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackSavedLead } from "@/lib/analytics";
 
 const timeSlots = {
   morning: ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30"],
@@ -101,7 +101,7 @@ export default function CalendarScheduler({ onSchedule, onClose }) {
         origen: 'chatbot',
         urgencia: 'alta',
       });
-      trackEvent('form_success', { form_name: 'chatbot_cita', service: tipoCita, notification: saved?.notification, duplicate: saved?.duplicate });
+      trackSavedLead(saved, { form_name: 'chatbot_cita', service: tipoCita });
 
       // Sync to HubSpot CRM
       const hubspotLead = {
