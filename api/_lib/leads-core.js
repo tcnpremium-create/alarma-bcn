@@ -1,4 +1,4 @@
-import { buildNotifEmail, buildConfirmEmail, buildAlertEmail, notifSubject } from './emails.js';
+import { buildNotifEmail, buildAlertEmail, notifSubject } from './emails.js';
 import { BUSINESS_INBOX } from './mailer.js';
 
 /**
@@ -16,9 +16,6 @@ import { BUSINESS_INBOX } from './mailer.js';
 
 export const NOTIF_MAX_ATTEMPTS = 5;
 const DEDUPE_WINDOW_MS = 10 * 60 * 1000;
-// Tope de confirmaciones automáticas al cliente por hora: el formulario no debe poder usarse
-// para enviar correo a terceros en masa. Pasado el tope, la solicitud se guarda y se avisa igual.
-const CONFIRM_MAX_PER_HOUR = 20;
 const ORIGENES = new Set(['formulario_web', 'chatbot', 'whatsapp', 'telefono', 'otro']);
 const URGENCIAS = new Set(['baja', 'media', 'alta', 'urgente']);
 const TEST_PHONE = '000000000';
@@ -107,37 +104,19 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
         notif_via: result.via,
         notif_provider_id: result.id || null,
         // Si el canal principal falló y salvó el de respaldo, se deja anotado el motivo.
-        notif_error: result.fallbackErrors?.length ? ('respaldo usado: ' + result.fallbackErrors.join(' | ')).slice(0, 500) : null,
+        notif_error: result.fallbackErrors?.length ? 'fallback_used' : null,
         // Resend permite comprobar la entrega después; SMTP solo confirma aceptación.
         delivery_status: result.via === 'resend' ? 'sent' : 'accepted_smtp',
         delivery_checked_at: null,
       });
     } else {
       patch.notif_status = attempts >= NOTIF_MAX_ATTEMPTS ? 'failed_final' : 'failed';
-      patch.notif_error = String(result.error || 'error desconocido').slice(0, 500);
-      log.error('AVISO FALLIDO lead', row.id, 'intento', attempts, patch.notif_error);
+      patch.notif_error = 'notification_failed';
+      log.error('lead.notification_failed', attempts);
     }
     const { error } = await db.update(row.id, patch);
-    if (error) log.error('No se pudo anotar el estado del aviso', row.id, error.message);
+    if (error) log.error('No se pudo anotar el estado del aviso', row.id);
     return { ...result, row: { ...row, ...patch } };
-  }
-
-  async function sendConfirmation(row) {
-    if (row.is_test || !row.email) return 'skipped';
-    const since = new Date(now().getTime() - 60 * 60 * 1000).toISOString();
-    const { count } = await db.countConfirmationsSince(since);
-    if ((count || 0) >= CONFIRM_MAX_PER_HOUR) {
-      await db.update(row.id, { confirm_status: 'skipped' });
-      return 'skipped';
-    }
-    const result = await mailer.send({
-      to: row.email,
-      subject: 'Solicitud recibida — Premium Tech Security',
-      html: buildConfirmEmail(row),
-    });
-    const status = result.ok ? 'sent' : 'failed';
-    await db.update(row.id, { confirm_status: status });
-    return status;
   }
 
   async function submit(body, { retryBudgetMs = 0 } = {}) {
@@ -159,7 +138,7 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
       }
       if (existing) return { status: 200, body: publicResult(existing, { duplicate: true }) };
     } catch (e) {
-      log.error('Comprobación de duplicados falló (se continúa):', e.message);
+      log.error('Comprobación de duplicados falló (se continúa):');
     }
 
     // 1. Guardar antes que nada.
@@ -169,7 +148,7 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
         const { data: existing } = await db.getByKey(lead.idempotency_key);
         if (existing) return { status: 200, body: publicResult(existing, { duplicate: true }) };
       }
-      log.error('NO SE PUDO GUARDAR el lead:', dbError.message);
+      log.error('NO SE PUDO GUARDAR el lead:');
       // 5. Último recurso: que al menos llegue el correo con todos los datos.
       const fallback = await notify({ ...lead, created_at: now().toISOString() }, { sinGuardar: true });
       if (fallback.ok) {
@@ -181,10 +160,10 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
     // 2-3. Aviso al negocio y anotación del resultado.
     const notified = await notify(row);
     const current = notified.row || row;
-    const confirmation = await sendConfirmation(current).catch(() => 'failed');
+    const confirmation = 'skipped'; // Unverified form addresses are never delivery targets.
 
     // Si queda tiempo, aprovechar la petición para reintentar avisos atrasados.
-    if (retryBudgetMs > 0) await retryPending({ limit: 2 }).catch((e) => log.error('retry oportunista:', e.message));
+    if (retryBudgetMs > 0) await retryPending({ limit: 2 }).catch((e) => log.error('retry oportunista:'));
 
     return { status: 200, body: publicResult(current, { confirmation }) };
   }
@@ -232,7 +211,7 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
       if (['failed', 'bounced', 'complained', 'suppressed'].includes(res.status)) {
         patch.notif_status = (row.notif_attempts || 0) >= NOTIF_MAX_ATTEMPTS ? 'failed_final' : 'failed';
         patch.notif_error = `Resend informó: ${res.status}`;
-        log.error('ENTREGA FALLIDA de aviso', row.id, res.status);
+        log.error('lead.delivery_failed');
       }
       await db.update(row.id, patch);
       outcomes.push({ id: row.id, status: res.status });

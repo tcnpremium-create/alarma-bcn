@@ -103,7 +103,7 @@ test('guarda el lead, avisa a tcnpremium@gmail.com y anota el estado del aviso',
   assert.equal(row.delivery_status, 'sent');
   assert.equal(mailer.sent[0].to, 'tcnpremium@gmail.com');
   assert.match(mailer.sent[0].subject, /NUEVO PRESUPUESTO/);
-  assert.equal(mailer.sent[1].to, 'maria@example.com'); // confirmación al cliente
+  assert.equal(mailer.sent.length, 1);
 });
 
 // ---------- el correo falla: no se pierde la solicitud ----------
@@ -115,7 +115,7 @@ test('si el correo falla, la solicitud queda guardada, marcada como failed y se 
   assert.equal(r.body.saved, true);
   assert.equal(r.body.notification, 'failed');
   assert.equal(db.rows[0].notif_status, 'failed');
-  assert.match(db.rows[0].notif_error, /suspended/);
+  assert.equal(db.rows[0].notif_error, 'notification_failed');
   assert.ok(!('emailError' in r.body), 'no debe filtrar detalles internos al cliente');
 });
 
@@ -243,35 +243,37 @@ function fakeRes() {
   return { headers: {}, code: 200, body: undefined, setHeader(k, v) { this.headers[k] = v; }, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, end() { return this; } };
 }
 
-test('GET /api/lead informa de canales sin revelar secretos; POST responde con el resultado real', async () => {
+test('GET /api/lead no revela canales; POST responde con el resultado real', async () => {
   const { db, mailer, service } = setup();
   const handler = createHandler({ db, mailer, service });
   const get = fakeRes(); await handler({ method: 'GET' }, get);
   assert.equal(get.code, 200);
-  assert.deepEqual(Object.keys(get.body).sort(), ['database', 'email', 'ok']);
+  assert.deepEqual(Object.keys(get.body).sort(), ['ok']);
 
-  const post = fakeRes(); await handler({ method: 'POST', body: validBody() }, post);
+  const headers = { origin: 'https://alarmasenbarcelona.com', 'content-type': 'application/json', 'x-vercel-forwarded-for': '192.0.2.1' };
+  const socket = { remoteAddress: '127.0.0.1' };
+  const post = fakeRes(); await handler({ method: 'POST', headers, socket, body: validBody() }, post);
   assert.equal(post.code, 200);
   assert.equal(post.body.saved, true);
 
-  const bad = fakeRes(); await handler({ method: 'POST', body: { nombre: 'x' } }, bad);
+  const bad = fakeRes(); await handler({ method: 'POST', headers, socket, body: { nombre: 'x' } }, bad);
   assert.equal(bad.code, 400);
 });
 
-test('si Resend falla y Gmail salva el aviso, queda anotado el motivo', async () => {
+test('si Resend falla y Gmail salva el aviso, queda anotado el uso de respaldo', async () => {
   const { service, db, mailer } = setup();
   mailer.send = async (m) => { mailer.sent.push(m); return { ok: true, via: 'gmail', id: 'g1', fallbackErrors: ['resend: account suspended'] }; };
   await service.submit(validBody({ email: '' }));
   assert.equal(db.rows[0].notif_status, 'sent');
-  assert.match(db.rows[0].notif_error, /respaldo usado: resend: account suspended/);
+  assert.equal(db.rows[0].notif_error, 'fallback_used');
 });
 
-test('tope de confirmaciones al cliente: pasado el límite se guarda y se avisa, pero no se escribe al cliente', async () => {
+test('sin confirmaciones a direcciones no verificadas: en ráfaga se guarda y se avisa, pero no se escribe al cliente', async () => {
   const { service, db, mailer } = setup();
   for (let i = 0; i < 20; i++) {
     await service.submit(validBody({ idempotency_key: undefined, nombre: 'Cliente ' + i, telefono: '6001234' + String(10 + i), email: `c${i}@example.com` }));
   }
-  assert.equal(db.rows.filter((r) => r.confirm_status === 'sent').length, 20);
+  assert.equal(db.rows.filter((r) => r.confirm_status === 'sent').length, 0);
   const before = mailer.sent.length;
   const r = await service.submit(validBody({ idempotency_key: undefined, nombre: 'Cliente 21', telefono: '600999999', email: 'c21@example.com' }));
   assert.equal(r.body.saved, true);

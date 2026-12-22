@@ -14,6 +14,7 @@ export function createSupabaseDb(env = process.env) {
     try { return await fn(sb()); } catch (e) { return { data: null, error: { message: e.message, code: e.code } }; }
   };
   return {
+    countSince: (since) => wrap((s) => s.from('leads').select('id', { count: 'exact', head: true }).gte('created_at', since)),
     insert: (row) => wrap((s) => s.from('leads').insert([row]).select().single()),
     getByKey: (key) => wrap((s) => s.from('leads').select('*').eq('idempotency_key', key).maybeSingle()),
     findRecentDuplicate: ({ telefono, nombre, servicio_interes, sinceISO }) => wrap((s) =>

@@ -46,7 +46,7 @@ export function createMailer(env = process.env, { timeoutMs = 6000 } = {}) {
     if (!client) return { ok: false, error: 'resend: RESEND_API_KEY no configurada' };
     try {
       const { data, error } = await withTimeout(client.emails.send({
-        from: env.RESEND_FROM || 'info@alarmasenbarcelona.com',
+        from: 'info@alarmasenbarcelona.com',
         to,
         reply_to: BUSINESS_INBOX,
         subject,
@@ -78,12 +78,14 @@ export function createMailer(env = process.env, { timeoutMs = 6000 } = {}) {
 
   // `preferGmail` se mantiene por compatibilidad: Gmail ya va siempre primero.
   async function send(message, { preferGmail = true } = {}) {
+    if (message.to !== BUSINESS_INBOX || /[\r\n]/.test(message.subject)) return { ok: false, error: 'recipient_or_subject_blocked' };
+    if (env.VERCEL_ENV === 'preview') return { ok: false, error: 'preview_disabled' };
     const order = [viaGmail, viaResend];
     const errors = [];
     for (const channel of order) {
       const result = await channel(message);
       if (result.ok) return { ...result, error: undefined, fallbackErrors: errors };
-      errors.push(result.error);
+      errors.push(channel === viaResend ? 'resend: unavailable' : 'primary: unavailable');
     }
     return { ok: false, error: errors.join(' | ') };
   }

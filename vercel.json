@@ -532,7 +532,7 @@
   ],
   "headers": [
     {
-      "source": "/api/(.*)",
+      "source": "/api/((?!lead/?$).*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",
