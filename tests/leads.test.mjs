@@ -5,6 +5,18 @@ import { buildNotifEmail, notifSubject, esc } from '../api/_lib/emails.js';
 import { isAdmin, isCronOrAdmin } from '../api/_lib/auth.js';
 import { createHandler } from '../api/lead.js';
 
+test('el cron exige autorización, nunca concede acceso al detalle administrativo', () => {
+  const env = { CRON_SECRET: 'mock-cron', ADMIN_TOKEN: 'mock-admin' };
+  const req = (authorization) => ({ headers: { authorization, 'user-agent': 'vercel-cron/1.0' } });
+  for (const header of [undefined, 'Bearer ', 'Bearer mock-cr0n', 'Basic mock-cron', 'Bearer mock-cron ']) {
+    assert.equal(isCronOrAdmin(req(header), env).status, 401);
+  }
+  assert.equal(isCronOrAdmin(req('Bearer mock-cron'), {}).status, 401);
+  assert.equal(isCronOrAdmin(req('Bearer mock-cron'), env).via, 'cron');
+  assert.equal(isAdmin(req('Bearer mock-cron'), env).ok, false);
+  assert.equal(isCronOrAdmin(req('Bearer mock-admin'), env).via, 'admin');
+});
+
 // ---------- dobles de prueba ----------
 function fakeDb({ failInsert = false, now = () => new Date() } = {}) {
   const rows = [];
@@ -235,7 +247,7 @@ test('administración: sin ADMIN_TOKEN → 503, token incorrecto → 401, correc
   assert.equal(isAdmin({ headers: {} }, {}).status, 503);
   assert.equal(isAdmin({ headers: { authorization: 'Bearer mal' } }, { ADMIN_TOKEN: 'secreto-largo' }).status, 401);
   assert.equal(isAdmin({ headers: { authorization: 'Bearer secreto-largo' } }, { ADMIN_TOKEN: 'secreto-largo' }).ok, true);
-  assert.equal(isCronOrAdmin({ headers: { 'user-agent': 'vercel-cron/1.0' } }, {}).ok, true);
+  assert.equal(isCronOrAdmin({ headers: { 'user-agent': 'vercel-cron/1.0' } }, {}).ok, false);
   assert.equal(isCronOrAdmin({ headers: { 'user-agent': 'curl' } }, { ADMIN_TOKEN: 'x' }).ok, false);
 });
 

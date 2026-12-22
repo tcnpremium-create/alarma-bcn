@@ -14,6 +14,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const auth = isCronOrAdmin(req);
   if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
+  if (auth.via === 'cron') console.info('retry.cron.authorized');
   try {
     const retried = await service.retryPending({ limit: 10 });
     const delivery = await service.verifyDelivery({ limit: 10 });
@@ -35,7 +36,7 @@ export default async function handler(req, res) {
     // 500 si hay solicitudes sin avisar tras agotar los intentos: el fallo queda visible en Vercel.
     return res.status(failedFinal ? 500 : 200).json(body);
   } catch (e) {
-    console.error('retry-notifs falló:', e.message);
-    return res.status(500).json({ ok: false, error: e.message });
+    console.error('retry.failed');
+    return res.status(500).json({ ok: false, error: 'internal' });
   }
 }
