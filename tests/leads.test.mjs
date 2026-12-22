@@ -281,3 +281,33 @@ test('sin confirmaciones a direcciones no verificadas: en ráfaga se guarda y se
   assert.equal(r.body.confirmation, 'skipped');
   assert.equal(mailer.sent.length, before + 1); // solo el aviso al negocio
 });
+test('diagnostic delivery requires persistence and never retries', async () => {
+  const { db, mailer, service, advance } = setup();
+  const body = validBody({ nombre:'PRUEBA TÉCNICA — control', telefono:'000000000', email:'' });
+  let calls=0;
+  mailer.send=async (message, options)=>{
+    assert.equal(options.testOnly,true);
+    assert.equal(message.to,'tcnpremium@gmail.com');
+    calls++;
+    return {ok:false,error:'offline'};
+  };
+  const result=await service.submit(body);
+  assert.equal(result.body.saved,true);
+  assert.equal(db.rows[0].notif_status,'failed_final');
+  advance(120);
+  db.rows[0].notif_status='pending';
+  await service.retryPending();
+  await service.submit(body);
+  assert.equal(calls,1);
+  db.insert=async ()=>({data:null,error:{message:'unavailable'}});
+  const failed=await service.submit({...body, nombre:'PRUEBA TÉCNICA — control 2', idempotency_key:'another-0002'});
+  assert.equal(failed.status,503);
+  assert.equal(calls,1);
+});
+test('diagnostic without primary credentials stops at the primary transport',async()=>{
+  const {createMailer}=await import('../api/_lib/mailer.js');
+  const r=await createMailer({}).send({to:'tcnpremium@gmail.com',subject:'test',html:''},{testOnly:true});
+  assert.equal(r.ok,false);
+  assert.match(r.error,/^gmail:/);
+  assert.doesNotMatch(r.error,/resend/i);
+});

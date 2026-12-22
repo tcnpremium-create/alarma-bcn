@@ -89,7 +89,7 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
     const preferGmail = ['bounced', 'complained', 'suppressed'].includes(row.delivery_status);
     const result = await mailer.send(
       { to: BUSINESS_INBOX, subject: notifSubject(row), html: buildNotifEmail(row, { sinGuardar }) },
-      { preferGmail },
+      { preferGmail, testOnly: row.is_test === true },
     );
     if (sinGuardar) return result; // no hay fila que actualizar
 
@@ -110,7 +110,7 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
         delivery_checked_at: null,
       });
     } else {
-      patch.notif_status = attempts >= NOTIF_MAX_ATTEMPTS ? 'failed_final' : 'failed';
+      patch.notif_status = row.is_test || attempts >= NOTIF_MAX_ATTEMPTS ? 'failed_final' : 'failed';
       patch.notif_error = 'notification_failed';
       log.error('lead.notification_failed', attempts);
     }
@@ -143,6 +143,9 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
 
     // 1. Guardar antes que nada.
     const { data: row, error: dbError } = await db.insert({ ...lead, notif_status: 'pending' });
+    if (lead.is_test && (dbError || row?.is_test !== true || row.estado !== 'prueba' || !row.id)) {
+      return { status: 503, body: { success: false, saved: false, error: 'Test not confirmed' } };
+    }
     if (dbError) {
       if (dbError.code === '23505' && lead.idempotency_key) {
         const { data: existing } = await db.getByKey(lead.idempotency_key);
@@ -174,6 +177,7 @@ export function createLeadService({ db, mailer, now = () => new Date(), log = co
     if (error) throw new Error(error.message);
     const t = now().getTime();
     const due = (rows || []).filter((r) => {
+      if (r.is_test) return false;
       const last = new Date(r.notif_last_attempt_at || r.created_at).getTime();
       const waitMin = Math.min(60, 2 ** (r.notif_attempts || 0));
       return t - last >= waitMin * 60 * 1000;

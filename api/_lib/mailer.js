@@ -77,9 +77,11 @@ export function createMailer(env = process.env, { timeoutMs = 6000 } = {}) {
   }
 
   // `preferGmail` se mantiene por compatibilidad: Gmail ya va siempre primero.
-  async function send(message, { preferGmail = true } = {}) {
+  async function send(message, { preferGmail = true, testOnly = false } = {}) {
     if (message.to !== BUSINESS_INBOX || /[\r\n]/.test(message.subject)) return { ok: false, error: 'recipient_or_subject_blocked' };
     if (env.VERCEL_ENV === 'preview') return { ok: false, error: 'preview_disabled' };
+    // A diagnostic must never fail over to another provider.
+    if (testOnly) return viaGmail(message);
     const order = [viaGmail, viaResend];
     const errors = [];
     for (const channel of order) {

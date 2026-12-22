@@ -23,7 +23,7 @@ export function createSupabaseDb(env = process.env) {
         .order('created_at', { ascending: false }).limit(1).maybeSingle()),
     update: (id, patch) => wrap((s) => s.from('leads').update(patch).eq('id', id).select().single()),
     listRetryable: ({ maxAttempts, limit }) => wrap((s) =>
-      s.from('leads').select('*').in('notif_status', ['pending', 'failed']).lt('notif_attempts', maxAttempts)
+      s.from('leads').select('*').in('notif_status', ['pending', 'failed']).eq('is_test', false).lt('notif_attempts', maxAttempts)
         .order('created_at', { ascending: true }).limit(limit)),
     listForDelivery: ({ limit }) => wrap((s) =>
       s.from('leads').select('*').eq('notif_status', 'sent').eq('notif_via', 'resend')
