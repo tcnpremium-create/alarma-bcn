@@ -1,5 +1,5 @@
 {
- "combined": "eb0f7f16b93709ca",
+ "combined": "6bb5884cbc4d4ee8",
  "files": {
   "index.html": "0c69c5f744af1c37",
   "public/sitemap.xml": "c74cd344e0057f58",
@@ -39,7 +39,7 @@
   "src/components/landing/BlogHighlights.jsx": "992a7d79191b698a",
   "src/components/landing/BlogPreview.jsx": "51b173d81d3e327d",
   "src/components/landing/Breadcrumbs.jsx": "29dfb63d29fadf19",
-  "src/components/landing/CameraCityTemplate.jsx": "89cd2c958d16ce1d",
+  "src/components/landing/CameraCityTemplate.jsx": "c15cf5c9df2d8a31",
   "src/components/landing/CameraKitsGrid.jsx": "3e489a287b7c655d",
   "src/components/landing/CameraLocalSections.jsx": "664cb7c8b83e3e75",
   "src/components/landing/CamerasBarcelonaGuide.jsx": "29c7f2c906e2b9c2",
