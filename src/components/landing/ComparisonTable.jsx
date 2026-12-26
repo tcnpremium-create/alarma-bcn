@@ -26,18 +26,18 @@ export default function ComparisonTable() {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" aria-label="Comparativa de sistemas de seguridad" tabIndex={0}>
           <div className="relative rounded-2xl overflow-hidden border border-white/10 min-w-[560px]">
             <div
               className="grid grid-cols-3 text-sm"
               style={{ gridTemplateRows: `repeat(${totalRows}, auto)` }}
             >
               {/* Header row */}
-              <div className="bg-white/[0.03] text-slate-500 text-xs font-bold uppercase tracking-wider py-4 px-5">&nbsp;</div>
+              <div className="bg-white/[0.03] text-slate-300 text-xs font-bold uppercase tracking-wider py-4 px-5">&nbsp;</div>
               <div className="bg-red-500/10 text-red-400 text-xs font-bold uppercase tracking-wider py-4 px-5 border-x border-white/10">
                 Premium Tech Security
               </div>
-              <div className="bg-white/[0.03] text-slate-500 text-xs font-bold uppercase tracking-wider py-4 px-5">
+              <div className="bg-white/[0.03] text-slate-300 text-xs font-bold uppercase tracking-wider py-4 px-5">
                 Multinacionales Tradicionales
               </div>
 
@@ -55,8 +55,8 @@ export default function ComparisonTable() {
                   </div>
                   <div className={`py-4 px-5 border-t border-white/[0.06] ${i % 2 === 0 ? "bg-white/[0.015]" : ""}`}>
                     <div className="flex items-start gap-2">
-                      <X size={16} className="text-slate-600 shrink-0 mt-0.5" strokeWidth={3} />
-                      <span className="text-slate-500">{row.them}</span>
+                      <X size={16} className="text-slate-400 shrink-0 mt-0.5" strokeWidth={3} />
+                      <span className="text-slate-300">{row.them}</span>
                     </div>
                   </div>
                 </React.Fragment>

@@ -45,7 +45,7 @@ export default function HeroProf() {
           <a href="tel:+34638109947"><Phone size={16}/> Llamar ahora</a>
         </div>
         <div className="links27">
-          <a href="https://wa.me/34638109947?text=Hola%2C%20quiero%20un%20presupuesto%20para%20un%20sistema%20de%20seguridad."><MessageCircle size={16}/> WhatsApp</a>
+          <a aria-label="WhatsApp para solicitar presupuesto" href="https://wa.me/34638109947?text=Hola%2C%20quiero%20un%20presupuesto%20para%20un%20sistema%20de%20seguridad."><MessageCircle size={16}/> WhatsApp</a>
           <a href="#orientacion">Elegir mi sistema ↓</a>
         </div>
       </div>
