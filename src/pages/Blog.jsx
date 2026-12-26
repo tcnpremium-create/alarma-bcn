@@ -242,7 +242,7 @@ export default function Blog() {
       </section>
 
       {/* Categories */}
-      <section className="py-8 sm:py-12 border-b border-gray-100">
+      <section className="filters27 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2 sm:gap-3 justify-center">
             <button
@@ -271,7 +271,7 @@ export default function Blog() {
       </section>
 
       {/* Articles Grid */}
-      <section className="py-20">
+      <section className="listing27">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {currentArticles.map((article, index) => (
@@ -280,7 +280,7 @@ export default function Blog() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group"
+                className="group news27"
                 style={{ touchAction: 'manipulation' }}
               >
                 {/* Enlace real: antes la tarjeta navegaba con

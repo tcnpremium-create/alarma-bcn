@@ -41,6 +41,10 @@ export default function Mataro() {
             <p className="text-xl text-white/70 max-w-3xl">
               Protección integral para hogares y negocios en Mataró. Sistemas de alarma inteligentes.
             </p>
+            <div className="actions27">
+              <a className="estimate27" href="#contacto">Pedir presupuesto</a>
+              <a href="tel:+34638109947">Llamar ahora</a>
+            </div>
           </motion.div>
         </div>
       </section>

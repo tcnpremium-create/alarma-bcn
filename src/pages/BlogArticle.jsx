@@ -271,7 +271,7 @@ export default function BlogArticle() {
         <meta itemProp="image" content={article.image} />
 
         {/* Hero */}
-        <div className="relative h-[55vh] sm:h-[65vh] overflow-hidden">
+        <div className="storyHero27">
           <img
             src={article.image}
             alt={`${article.title} — Alarmas Barcelona Premium Tech Security`}
@@ -280,7 +280,7 @@ export default function BlogArticle() {
             loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/95 via-[#0A1628]/50 to-transparent" />
-          <div className="absolute inset-0 flex items-end">
+          <div className="storyCopy27">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-16 w-full">
               {/* Breadcrumb */}
               <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-white/60 text-xs mb-4">
@@ -325,7 +325,7 @@ export default function BlogArticle() {
             {/* Article body */}
             <div className="min-w-0">
               {/* Lead intro box */}
-              <div className="bg-blue-50 border-l-4 border-[#E63946] rounded-r-xl p-5 mb-10">
+              <div className="intro27 bg-blue-50 border-l-4 border-[#E63946] rounded-r-xl p-5 mb-10">
                 <p className="text-gray-700 text-lg leading-relaxed font-medium">{article.excerpt}</p>
               </div>
 

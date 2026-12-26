@@ -47,6 +47,20 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const mobileMenuRef = useRef(null);
   const servicesRef = useRef(null);
+  const menuToggle = useRef(null);
+  useEffect(() => {
+    if (!mobileOpen && !servicesOpen) return;
+    const escape = e => {
+      if (e.key !== "Escape") return;
+      if (mobileOpen) menuToggle.current?.focus();
+      else servicesRef.current?.querySelector("button")?.focus();
+      setServicesOpen(false);
+      setMobileOpen(false);
+      setMobileServicesOpen(false);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [mobileOpen, servicesOpen]);
   const { openDrawer } = useLeadDrawer();
   const { pathname } = useLocation();
   const currentService = getServiceForPath(pathname);
@@ -59,7 +73,7 @@ export default function Navbar() {
   const handlePresupuesto = () => {
     const contactSection = document.getElementById("contacto");
     if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
+      contactSection.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     } else {
       openDrawer(currentService);
     }
@@ -74,7 +88,7 @@ export default function Navbar() {
   useEffect(() => {
     if (!mobileOpen) return;
     const onClick = (e) => {
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) setMobileOpen(false);
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target) && !menuToggle.current?.contains(e.target)) setMobileOpen(false);
     };
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
@@ -96,7 +110,7 @@ export default function Navbar() {
       <link rel="preload" as="image" href={LOGO_BLANCO} />
       <link rel="preload" as="image" href={LOGO_NEGRO} />
 
-      <header
+      <header data-nav="premium"
         className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500 ${scrolled ? "bg-white/95 backdrop-blur-xl shadow-md border-b border-gray-100" : "bg-transparent"}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -111,13 +125,13 @@ export default function Navbar() {
             <nav aria-label="Menú principal" className="hidden lg:flex flex-1 justify-center">
               <ul className="flex items-center gap-0.5 xl:gap-1" role="list">
                 <li key="/">
-                  <Link to="/" className={linkClass}>Inicio</Link>
+                  <Link to="/" aria-current={pathname === "/" ? "page" : undefined} className={linkClass}>Inicio</Link>
                 </li>
                 <li ref={servicesRef} className="relative">
                   <button
                     type="button"
                     onClick={() => setServicesOpen((v) => !v)}
-                    aria-expanded={servicesOpen}
+                    aria-expanded={servicesOpen} data-active={!!currentService}
                     className={`${linkClass} inline-flex items-center gap-1`}
                   >
                     Servicios
@@ -156,7 +170,7 @@ export default function Navbar() {
                   </AnimatePresence>
                 </li>
                 {NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
-                  <li key={link.href}><Link to={link.href} className={linkClass}>{link.label}</Link></li>
+                  <li key={link.href}><Link to={link.href} aria-current={pathname === link.href ? "page" : undefined} className={linkClass}>{link.label}</Link></li>
                 ))}
               </ul>
             </nav>
@@ -172,9 +186,10 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Mobile hamburger */}
+            <button type="button" className="quote27 lg:hidden" onClick={() => {setMobileOpen(false);handlePresupuesto()}}>Presupuesto</button>
             <button
               className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled ? "text-[#0A1628] hover:bg-gray-100" : "text-white hover:bg-white/10"}`}
+              ref={menuToggle}
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
@@ -189,14 +204,14 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            ref={mobileMenuRef}
+            ref={mobileMenuRef} data-mobile-menu=""
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[64px] z-[999] bg-white border-b border-gray-100 shadow-2xl lg:hidden max-h-[calc(100vh-64px)] overflow-y-auto"
+            className="fixed inset-x-0 top-[64px] z-[1001] bg-white border-b border-gray-100 shadow-2xl lg:hidden max-h-[calc(100vh-64px)] overflow-y-auto"
           >
-            <nav>
+            <nav aria-label="Navegación móvil">
               <ul className="px-4 py-5 space-y-1">
                 <li>
                   <Link to="/" onClick={() => setMobileOpen(false)} className="block text-[#0A1628] font-medium py-3 px-2 rounded-lg hover:bg-gray-50 hover:text-[#E63946] transition-colors text-base">

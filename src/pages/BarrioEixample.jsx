@@ -39,6 +39,10 @@ export default function BarrioEixample() {
               Protege tu vivienda o negocio en el Eixample con sistemas de seguridad. 
               Instalación en 24-48h por técnicos certificados.
             </p>
+            <div className="actions27">
+              <a className="estimate27" href="#contacto">Pedir presupuesto</a>
+              <a href="tel:+34638109947">Llamar ahora</a>
+            </div>
           </motion.div>
         </div>
       </section>

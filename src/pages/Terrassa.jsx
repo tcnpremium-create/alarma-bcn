@@ -40,6 +40,10 @@ export default function Terrassa() {
             <p className="text-xl text-white/70 max-w-3xl">
               Protección integral para hogares y empresas en Terrassa. Sistemas de alarma profesionales con tecnología avanzada.
             </p>
+            <div className="actions27">
+              <a className="estimate27" href="#contacto">Pedir presupuesto</a>
+              <a href="tel:+34638109947">Llamar ahora</a>
+            </div>
           </motion.div>
         </div>
       </section>

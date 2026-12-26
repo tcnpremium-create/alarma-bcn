@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import React from "react";
 import { useLocation } from "react-router-dom";
 import { getWhatsappMessage } from "@/lib/serviceByPath";
@@ -8,18 +9,13 @@ export default function MobileFloatingCTA() {
   const href = `https://wa.me/34638109947?text=${encodeURIComponent(getWhatsappMessage(pathname))}`;
 
   return (
+    <nav className="dock27" aria-label="Contacto rápido">
+      <a href="tel:+34638109947"><Phone size={17} aria-hidden="true"/> Llamar</a>
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => markExitIntentConverted()}
-      className="fixed bottom-0 left-0 right-0 z-[9999] flex items-center justify-center gap-2 text-white font-bold text-base"
-      style={{
-        backgroundColor: "#15803D", // verde WhatsApp oscurecido: texto blanco con contraste AA (5:1)
-        boxShadow: "0 -2px 12px rgba(0,0,0,0.15)",
-        paddingTop: 14,
-        paddingBottom: "calc(14px + env(safe-area-inset-bottom, 0px))",
-      }}
       aria-label="WhatsApp"
     >
       <svg viewBox="0 0 24 24" className="w-6 h-6 fill-white">
@@ -27,5 +23,6 @@ export default function MobileFloatingCTA() {
       </svg>
       WhatsApp
     </a>
+    </nav>
   );
 }

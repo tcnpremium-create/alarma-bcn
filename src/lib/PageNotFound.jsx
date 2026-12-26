@@ -20,7 +20,7 @@ export default function PageNotFound({}) {
     });
     
     return (
-        <div className="min-h-screen flex items-center justify-center p-6" style={{ background: "linear-gradient(135deg, #0A1628 0%, #1a2f4a 100%)" }}>
+        <div className="missing27 min-h-screen flex items-center justify-center p-6" style={{ background: "radial-gradient(circle at 50% 0%, #42171d, #101216 62%)" }}>
             <div className="max-w-lg w-full text-center space-y-8">
                 {/* Icon */}
                 <div className="flex justify-center">

@@ -1,3 +1,4 @@
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import React from "react";
 import { Link } from "react-router-dom";
 import { openCookiePreferences } from "@/components/CookieBanner";
@@ -46,7 +47,11 @@ const ZONAS_CAMARAS = [
 
 export default function FooterSection() {
   return (
-    <footer className="bg-[#0A1628]" style={{ paddingBottom: 70 }}>
+    <footer className="foot27">
+      <div className="footTop27 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Link to="/Servicios">Explorar servicios <ArrowUpRight size={18}/></Link>
+        <button type="button" onClick={()=>{window.scrollTo({top:0});document.querySelector('header a[href="/"]')?.focus({preventScroll:true})}}>Volver arriba <ArrowUp size={17}/></button>
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Column 1 - Brand */}

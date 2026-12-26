@@ -17,18 +17,32 @@ export default function LeadFormDrawer({ open, service, onClose }) {
 
   useEffect(() => {
     if (!open) return;
+    const trigger = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     // Cierre con ESC en desktop, y foco inicial en el botón de cerrar para
     // que el teclado/lector de pantalla entre directamente en un modal con
     // una salida clara.
-    const onKeyDown = (e) => { if (e.key === "Escape") onClose(); };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key !== "Tab") return;
+      const dialog = closeBtnRef.current?.closest('[role="dialog"]');
+      if (!dialog) return;
+      const nodes = [...dialog.querySelectorAll('a[href],button,input,textarea,select,[tabindex="0"]')]
+        .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+      const first = nodes[0], last = nodes.at(-1);
+      if (first && (e.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
     const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 50);
     return () => {
       document.body.style.overflow = prevOverflow;
       document.removeEventListener("keydown", onKeyDown);
       clearTimeout(focusTimer);
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 
