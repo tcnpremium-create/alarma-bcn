@@ -1,10 +1,10 @@
 {
- "combined": "6aca7accff1eac46",
+ "combined": "c642dedb99b7f5b2",
  "files": {
   "index.html": "0c69c5f744af1c37",
   "public/sitemap.xml": "c74cd344e0057f58",
   "src/App.jsx": "c9bdce7d8d4d5888",
-  "src/Layout.jsx": "1cea5b23a50c83c7",
+  "src/Layout.jsx": "fbe2bb403ff05ac2",
   "src/api/api.js": "0b54923e4389c3fb",
   "src/api/base44Client.js": "bffe93a8da2335d1",
   "src/api/supabaseClient.js": "d441024fc596950e",
@@ -59,7 +59,8 @@
   "src/components/landing/FooterSection.jsx": "d8aafb86d2a587dc",
   "src/components/landing/GoogleMapEmbed.jsx": "ab7503cf70d407e1",
   "src/components/landing/GoogleReviewsList.jsx": "a6f2dc97fd45e19e",
-  "src/components/landing/HeroProf.jsx": "3b7d03142bc06fd0",
+  "src/components/landing/Guide27.jsx": "a5bbf02abd92e722",
+  "src/components/landing/HeroProf.jsx": "f2fcc7e82cc0b049",
   "src/components/landing/HeroSection.jsx": "dddab067baa77a22",
   "src/components/landing/HomeAccessBlock.jsx": "0d9080fab17f7860",
   "src/components/landing/HomeAlarmsBlock.jsx": "71ec5bea943097aa",
@@ -205,12 +206,12 @@
   "src/pages/Cerraduras.jsx": "9f7bd3cc77e6c5ba",
   "src/pages/ComparativaAlarmas.jsx": "1e3ceecf92506734",
   "src/pages/Contact.jsx": "6c1e1d21b7969444",
-  "src/pages/ControlAccesos.jsx": "8e549c63acee84fa",
+  "src/pages/ControlAccesos.jsx": "8e64b02bc30f4f87",
   "src/pages/Cookies.jsx": "9f2c9e56101e8da2",
   "src/pages/Cornella.jsx": "2071a767c8673c9e",
   "src/pages/ElPrat.jsx": "b25e40acf6367633",
   "src/pages/GuiaSeguridadBarcelona.jsx": "ea634fd920e7e5c6",
-  "src/pages/Home.jsx": "ea3ea17d69678fd8",
+  "src/pages/Home.jsx": "b77954feebe86a6c",
   "src/pages/Hospitalet.jsx": "8ad09f301ba8540d",
   "src/pages/MantenimientoSoporte.jsx": "bb14582e8b408bf2",
   "src/pages/MapaRiesgo.jsx": "34444da8addc64bd",
@@ -225,6 +226,7 @@
   "src/pages/TecnologiaGuia.jsx": "19d605d8ad42920c",
   "src/pages/Terrassa.jsx": "21f85d7bb52d42bc",
   "src/pages/Videoporteros.jsx": "bef047e710e6c126",
-  "src/pages/Viladecans.jsx": "879a2df5ffaa38d1"
+  "src/pages/Viladecans.jsx": "879a2df5ffaa38d1",
+  "src/premium27.css": "7f0316fcd4393d50"
  }
 }
