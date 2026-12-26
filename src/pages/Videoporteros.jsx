@@ -158,6 +158,40 @@ export default function Videoporteros() {
         </div>
       </section>
 
+      <section aria-labelledby="cambio-videoportero" className="bg-white px-5 py-12">
+        <div className="max-w-4xl mx-auto">
+          <h2 id="cambio-videoportero" className="text-2xl font-black text-[#0A1628]">
+            ¿Qué hay que revisar antes de cambiar el portero automático?
+          </h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-gray-700">
+            Para pedir presupuesto, indica cuántas entradas tiene el edificio y si la llamada llega a una vivienda o a toda la comunidad.
+            Si conoces la marca del equipo actual, también nos ayuda a comprobar la compatibilidad.
+          </p>
+          <dl className="grid gap-6 mt-6 sm:grid-cols-2">
+            <div className="border-l-2 border-[#C53030] pl-4">
+              <dt className="font-bold text-[#0A1628]">Quiero cambiar el monitor de mi piso</dt>
+              <dd className="mt-2 text-gray-700 leading-relaxed">
+                Antes de elegir la pantalla hay que identificar la placa del portal y el sistema del edificio.
+                Si quieres contestar desde el móvil, revisamos qué modelos admiten esa función.
+              </dd>
+            </div>
+            <div className="border-l-2 border-[#C53030] pl-4">
+              <dt className="font-bold text-[#0A1628]">Vamos a renovar el portal de la comunidad</dt>
+              <dd className="mt-2 text-gray-700 leading-relaxed">
+                Cuenta las viviendas y locales que necesitan terminal. Pide que la propuesta detalle la placa,
+                los monitores, el abrepuertas y qué parte del cableado se puede aprovechar.
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-6 leading-relaxed text-gray-700">
+            Para preparar la reunión de vecinos, consulta también la{" "}
+            <Link to="/BlogArticle/alarmas-comunidades-vecinos" className="font-semibold text-[#9B2C2C] underline underline-offset-4">
+              guía de seguridad para comunidades
+            </Link>.
+          </p>
+        </div>
+      </section>
+
       {/* ── BRANDS ── */}
       <section style={{ background: "#0a1120", padding: "56px 20px" }}>
         <div className="max-w-4xl mx-auto">

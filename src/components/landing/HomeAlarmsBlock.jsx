@@ -176,6 +176,14 @@ export default function HomeAlarmsBlock({ onOpenModal }) {
         >
           Alarmas Ajax para casa y negocio en Barcelona →
         </Link>
+        <p className="mt-5 text-center text-sm leading-relaxed text-slate-200">
+          Antes de comparar kits, consulta{" "}
+          <Link to="/BlogArticle/consejos-elegir-alarma-perfecta" className="font-semibold text-white underline underline-offset-4">
+            qué tener en cuenta al elegir una alarma
+          </Link>{" "}
+          o utiliza la{" "}
+          <Link to="/Calculadora" className="font-semibold text-white underline underline-offset-4">calculadora de presupuesto</Link>.
+        </p>
       </div>
     </section>
   );

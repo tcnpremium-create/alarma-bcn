@@ -84,6 +84,15 @@ export default function HomeCamerasBlock({ onOpenModal }) {
         <p style={{ color:"#94A3B8",fontSize:15.5,lineHeight:1.75,marginTop:14,maxWidth:480 }}>
           Detectan personas y vehículos en tiempo real, ven de noche en color y graban sin depender de la nube. Instalación certificada, sin cuotas mensuales.
         </p>
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-200">
+          ¿Dónde necesitas cámaras de vigilancia? Para un comercio, consulta cómo planificamos la{" "}
+          <Link className="font-semibold text-white underline underline-offset-4" to="/BlogArticle/videovigilancia-empresas-barcelona">
+            videovigilancia para empresas en Barcelona
+          </Link>. Si compartes el acceso al edificio, revisa las opciones de{" "}
+          <Link className="font-semibold text-white underline underline-offset-4" to="/BlogArticle/alarmas-comunidades-vecinos">
+            seguridad para comunidades de vecinos
+          </Link>.
+        </p>
 
         {/* Beneficios — texto plano con icono, sin cajas */}
         <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap:"14px 24px", marginTop:28 }}>

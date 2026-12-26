@@ -77,7 +77,39 @@ const buildFaqs = (city) => [
   { q: "¿Son los sistemas Ajax compatibles con comunidades de vecinos?", a: "Sí. Ajax Hub 3 gestiona hasta 200 dispositivos en una sola instalación. Permite zonas independientes, administración multidispositivo y acceso diferenciado por usuario. Ideal para comunidades de vecinos y grandes empresas." },
 ];
 
+const LOCAL_ADVICE = {
+  "/alarmas-tarragona": {
+    title: "Alarmas sin cuotas en Tarragona para una segunda residencia",
+    text: "Si eliges los avisos al móvil sin central receptora, piensa quién podrá atenderlos cuando estés fuera de Tarragona. Para comparar ofertas, separa el coste del equipo y la instalación de cualquier servicio periódico opcional.",
+    guide: "/BlogArticle/alarmas-sin-cuota-mensual",
+    label: "Cómo funciona una alarma sin cuota mensual",
+    cameras: "/camaras-tarragona",
+  },
+  "/alarmas-girona": {
+    title: "Cómo preparar la instalación en un piso de Girona",
+    text: "Un bajo con patio y un piso alto con una única entrada requieren propuestas distintas. Indica si hay una terraza comunicada con otra vivienda y qué zonas necesitas dejar libres cuando estás en casa.",
+    guide: "/BlogArticle/alarmas-pisos-barcelona",
+    label: "Qué revisar al elegir una alarma para un piso",
+    cameras: "/camaras-girona",
+  },
+  "/alarmas-sabadell": {
+    title: "Alarmas para comercios y oficinas en Sabadell",
+    text: "Para una tienda con almacén, indica si ambos espacios cierran a la vez. Si el personal entra por otra puerta o hay entregas fuera de horario, conviene valorar por separado cada zona y sus usuarios.",
+    guide: "/BlogArticle/seguridad-negocios-barcelona",
+    label: "Cómo planificar la seguridad de un negocio",
+    cameras: "/camaras-sabadell",
+  },
+  "/alarmas-lleida": {
+    title: "Planificar la instalación de una alarma en Lleida",
+    text: "Si la vivienda y el almacén están en edificios separados, indica la distancia entre ambos y cuándo se utiliza cada uno. Antes de fijar la fecha de instalación, conviene revisar los accesos y la conexión disponible en cada edificio.",
+    guide: "/BlogArticle/cuanto-tarda-instalar-alarma",
+    label: "De qué depende el tiempo de instalación",
+    cameras: "/camaras-lleida",
+  },
+};
+
 export default function CityLandingTemplate({ city, seoPath, intro }) {
+  const advice = LOCAL_ADVICE[seoPath];
   // El CTA del hero sigue llevando al formulario genérico de abajo (no es
   // específico de ningún kit). El CTA de cada tarjeta de kit, en cambio,
   // abre el drawer global de presupuesto con el kit concreto preseleccionado
@@ -144,6 +176,19 @@ export default function CityLandingTemplate({ city, seoPath, intro }) {
       {/* CON O SIN CRA: LO DECIDE EL CLIENTE */}
       <AlarmConnectionOptions onRequestQuote={() => openDrawer(`Alarma en ${city}`)} />
 
+      {advice && (
+        <section className="bg-white px-6 py-12">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-2xl font-black text-[#0A1628]">{advice.title}</h2>
+            <p className="mt-4 max-w-3xl text-gray-700 leading-relaxed">{advice.text}</p>
+            <div className="mt-4 flex flex-wrap gap-x-8 text-[#9B2C2C] font-semibold">
+              <Link to={advice.guide} className="py-3 underline underline-offset-4">{advice.label}</Link>
+              <Link to={advice.cameras} className="py-3 underline underline-offset-4">Cámaras de vigilancia en {city}</Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Barcelona: información comercial propia, distinta del template de otras ciudades. */}
       {seoPath === "/alarmas-barcelona" && (
         <section aria-labelledby="alarma-ajax-barcelona" style={{ backgroundColor: "#fff", padding: "60px 24px", borderBottom: "1px solid #E5E7EB" }}>
@@ -162,13 +207,14 @@ export default function CityLandingTemplate({ city, seoPath, intro }) {
             </p>
             <div className="grid md:grid-cols-3" style={{ gap: 16, marginTop: 24 }}>
               {[
-                { title: "Alarmas para viviendas", text: "Estudiamos puertas, ventanas, zonas de paso y accesos al patio o terraza. Dimensionamos sensores de apertura y movimiento para cada espacio." },
-                { title: "Alarmas para tiendas y oficinas", text: "Revisamos horarios, personal autorizado, entradas de mercancías y accesos del local. Configuramos usuarios y notificaciones según la operativa del negocio." },
-                { title: "Alarmas para comunidades", text: "Analizamos accesos comunes y zonas técnicas para proponer protección compatible con el uso del edificio, sin prometer coberturas antes de visitar la instalación." },
-              ].map(({ title, text }) => (
+                  { title: "Alarmas para viviendas", text: "Estudiamos puertas, ventanas, zonas de paso y accesos al patio o terraza. Dimensionamos sensores de apertura y movimiento para cada espacio.", href: "/BlogArticle/alarmas-pisos-barcelona", label: "Elegir una alarma para un piso" },
+                  { title: "Alarmas para tiendas y oficinas", text: "Revisamos horarios, personal autorizado, entradas de mercancías y accesos del local. Configuramos usuarios y notificaciones según la operativa del negocio.", href: "/BlogArticle/alarmas-negocios-barcelona", label: "Guía de alarmas para negocios" },
+                  { title: "Alarmas para comunidades", text: "Analizamos accesos comunes y zonas técnicas para proponer protección compatible con el uso del edificio, sin prometer coberturas antes de visitar la instalación.", href: "/videoporteros", label: "Renovar el videoportero del portal" },
+                ].map(({ title, text, href, label }) => (
                 <article key={title} style={{ border: "1px solid #E5E7EB", borderRadius: 14, padding: 22, backgroundColor: "#F8F9FA" }}>
                   <h3 style={{ color: "#0A0A1A", fontSize: 17, fontWeight: 800, margin: "0 0 12px" }}>{title}</h3>
                   <p style={{ color: "#4B5563", fontSize: 14, lineHeight: 1.65, margin: 0 }}>{text}</p>
+                    <Link to={href} className="inline-block pt-4 text-sm font-bold text-[#9B2C2C] underline underline-offset-4">{label}</Link>
                 </article>
               ))}
             </div>

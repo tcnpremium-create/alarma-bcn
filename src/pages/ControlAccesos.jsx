@@ -81,6 +81,19 @@ export default function ControlAccesos() {
               <p style={{ fontSize: "1.125rem", color: "#94A3B8", marginBottom: 24, lineHeight: 1.7 }}>
                 Soluciones de control de accesos perfectas para todo tipo de instalaciones en Barcelona: oficinas corporativas, edificios de viviendas, comercios, centros comerciales, aparcamientos, naves industriales, fábricas, hospitales, clínicas y cualquier espacio donde necesites controlar y registrar quién entra y sale con máxima seguridad.
               </p>
+              <h3 className="mb-3 text-xl font-bold text-white">Control de accesos para puertas de oficinas y comunidades en Barcelona</h3>
+              <p className="mb-4 text-base leading-relaxed text-slate-200">
+                En una oficina, el personal puede necesitar acceso al vestíbulo durante toda la jornada y al almacén solo en su turno.
+                En una comunidad conviene separar el acceso de residentes al portal y al garaje de la apertura para visitas.
+                Para comparar propuestas, indica cuántas puertas tienes, quién utiliza cada una y en qué horario.
+              </p>
+              <p className="text-base leading-relaxed text-slate-200 mb-6">
+                Consulta la{" "}
+                <Link to="/BlogArticle/control-accesos-biometrico-empresas" className="font-semibold text-white underline underline-offset-4">
+                  guía de control de accesos para empresas
+                </Link>{" "}
+                para comparar tarjetas y lectores biométricos.
+              </p>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
                 {["Múltiples métodos de autenticación", "Registro automático de accesos", "Gestión de horarios", "Integración con alarmas"].map((item, idx) => (
                   <li key={idx} style={{ display: "flex", alignItems: "center", gap: 12, color: "#CBD5E0" }}>

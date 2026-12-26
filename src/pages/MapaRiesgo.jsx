@@ -342,6 +342,10 @@ export default function MapaRiesgo() {
               <a href="https://mossos.gencat.cat/ca/els_mossos_desquadra/indicadors_i_qualitat/dades_obertes/Visors_altres_dades/visor-de-dades/" target="_blank" rel="noopener noreferrer" className="mt-4 block font-semibold text-[#C53030] underline">Visor de Mossos d'Esquadra →</a>
               <Link to="/alarmas-barcelona" className="mt-4 block font-semibold text-[#0A1628] underline">Instalación de alarmas en Barcelona →</Link>
               <Link to="/camaras-barcelona" className="mt-3 block font-semibold text-[#0A1628] underline">Instalación de cámaras en Barcelona →</Link>
+                <p className="mt-4 text-sm leading-relaxed text-gray-700">
+                  ¿Quieres identificar a las visitas antes de abrir el portal? Consulta las opciones de{" "}
+                  <Link to="/videoporteros" className="font-semibold text-[#9B2C2C] underline">videoporteros para pisos y comunidades</Link>.
+                </p>
             </div>
 
             {/* CTA */}

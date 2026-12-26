@@ -327,6 +327,24 @@ export default function BlogArticle() {
               {/* Lead intro box */}
               <div className="intro27 bg-blue-50 border-l-4 border-[#E63946] rounded-r-xl p-5 mb-10">
                 <p className="text-gray-700 text-lg leading-relaxed font-medium">{article.excerpt}</p>
+                {slug === 'comparativa-alarmas-espana-2026' && (
+                  <p className="mt-3 text-gray-700 leading-relaxed">
+                    Para comparar ofertas, comprueba quién será propietario del equipo, qué incluye la instalación y
+                    qué servicios tienen cuota. Si ya tienes propuestas, revisa{" "}
+                    <Link to="/BlogArticle/empresas-alarmas-barcelona" className="font-semibold text-[#9B2C2C] underline">
+                      qué preguntar a una empresa de alarmas en Barcelona
+                    </Link>.
+                  </p>
+                )}
+                {slug === 'comparativa-ajax-hikvision' && (
+                  <p className="mt-3 text-gray-700 leading-relaxed">
+                    ¿Necesitas avisos de intrusión, grabación de vídeo o ambas cosas? Puedes{" "}
+                    <Link to="/Calculadora" className="font-semibold text-[#9B2C2C] underline">
+                      estimar tu presupuesto de alarma y cámaras
+                    </Link>{" "}
+                    según el tipo de inmueble y los servicios que elijas.
+                  </p>
+                )}
               </div>
 
               {/* Content with in-content images */}
