@@ -57,3 +57,15 @@
 @media(max-width:520px){.actions27>*{width:100%}.links27{justify-content:space-between;gap:4px}.actions27 :is(button,a){padding:12px 8px}.caption27 strong{flex-basis:100%}.caption27{bottom:8px}.copy27 p{font-size:15px}.result27{padding:16px}.result27 button{padding:12px 8px;width:100%}}
 @media(hover:hover){.cards27 a:hover,.actions27 button:hover,.result27 button:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0002}.links27 a:hover,.proof27 a:hover{text-decoration:underline}}
 @media(prefers-reduced-motion:reduce){.site27 *,.site27 *::before,.site27 *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.site27 section:has(>img[src="/images/camara-domo.jpeg"])>img {opacity:.53!important}
+.site27 section:has(>img[src="/images/camara-domo.jpeg"]) h1 span,.site27 .video27 h1 span {color:#ff858c!important}
+@media(max-width:600px){
+  .site27 section:has(>img[src="/images/camara-domo.jpeg"])>img {opacity:.32!important}
+  .site27 section:has(>img[src="/images/camara-domo.jpeg"])>div:last-child {padding-top:32px!important}
+  .site27 .video27 {padding-top:86px!important}
+  .site27 .video27 h1 {font-size:25px!important;text-wrap:pretty!important}
+  .site27 .video27 h1+p {font-size:15px!important;line-height:1.45!important;color:#fff!important}
+  .site27 .video27 div:has(>a[href^="tel:"])>* {width:100%;padding:12px 6px!important}
+  .site27 .video27>div:first-child {background:linear-gradient(100deg,#101216f5,#101216be)!important}
+}

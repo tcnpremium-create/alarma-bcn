@@ -107,7 +107,7 @@ export default function Videoporteros() {
       <Navbar />
 
       {/* ── HERO (imagen real de instalación de fondo) ── */}
-      <section style={{
+      <section className="video27" style={{
         position: "relative", overflow: "hidden", minHeight: "72vh",
         backgroundImage: "url('/images/bticino-videoportero.jpeg')",
         backgroundSize: "cover", backgroundPosition: "center 20%",
@@ -132,11 +132,6 @@ export default function Videoporteros() {
           <p style={{ color: "#CBD5E0", fontSize: 16, lineHeight: 1.75, marginTop: 14, maxWidth: 560 }}>
             Instalamos o sustituimos videoporteros de dos hilos o IP para viviendas, comunidades y empresas de Barcelona. Revisamos el cableado existente y configuramos la app móvil cuando el equipo lo permite.
           </p>
-          <div style={{ display: "flex", gap: 28, marginTop: 24, paddingTop: 20, paddingBottom: 20, borderTop: "1px solid rgba(255,255,255,0.15)", flexWrap: "wrap" }}>
-            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.googleRating}★</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Valoración en Google ({businessStats.googleReviewCount} reseñas)</div></div>
-            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.installTimeframe}</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Plazo de instalación</div></div>
-            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>3 años</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Garantía</div></div>
-          </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
             <button onClick={openQuote} style={{ backgroundColor: "#C53030", color: "#fff", fontWeight: 800, fontSize: 16, borderRadius: 50, padding: "16px 28px", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
               Solicitar presupuesto gratis <ChevronRight className="w-5 h-5" />
@@ -145,6 +140,12 @@ export default function Videoporteros() {
               📞 638 10 99 47
             </a>
           </div>
+          <div style={{ display: "flex", gap: 28, marginTop: 24, paddingTop: 20, paddingBottom: 20, borderTop: "1px solid rgba(255,255,255,0.15)", flexWrap: "wrap" }}>
+            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.googleRating}★</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Valoración en Google ({businessStats.googleReviewCount} reseñas)</div></div>
+            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.installTimeframe}</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Plazo de instalación</div></div>
+            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>3 años</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Garantía</div></div>
+          </div>
+
 
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 8, marginTop: 32,
