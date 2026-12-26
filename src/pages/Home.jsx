@@ -1,3 +1,4 @@
+import Guide27 from "../components/landing/Guide27";
 import React from "react";
 import Navbar from "../components/landing/Navbar";
 import HeroProf from "../components/landing/HeroProf";
@@ -32,6 +33,7 @@ export default function Home() {
       <main>
         {/* HERO */}
         <HeroProf />
+        <Guide27 />
 
         {/* CÁMARAS — protagonista #1 */}
         <HomeCamerasBlock onOpenModal={openDrawer} />

@@ -1,3 +1,4 @@
+import "./premium27.css";
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -45,7 +46,7 @@ function LayoutInner({ children }) {
   const showFloatingCTA = !hiddenPaths.includes(location.pathname) && !open && !exitIntentVisible;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen site27">
       {/* El script de AdSense se cargaba aquí sin condición alguna, en cada
           página, sin esperar consentimiento — duplicaba además el mismo
           script que había en index.html. Ahora AdSense solo se carga desde

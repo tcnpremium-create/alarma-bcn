@@ -1,3 +1,4 @@
+import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Check, Phone, ArrowRight, Hash, Fingerprint, CreditCard, ClipboardList, Clock, BarChart3 } from "lucide-react";
@@ -11,6 +12,7 @@ import Breadcrumbs from "../components/landing/Breadcrumbs";
 import { createPageUrl } from "@/utils";
 
 export default function ControlAccesos() {
+  const { openDrawer } = useLeadDrawer();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
@@ -59,8 +61,9 @@ export default function ControlAccesos() {
           <div className="mb-6">
             <Breadcrumbs items={[{ label: "Servicios", href: "/Servicios" }, { label: "Control de Accesos" }]} emitSchema={false} />
           </div>
-          <h1 className="text-5xl lg:text-6xl font-bold mb-6">Sistemas de Control de Accesos Biométrico Barcelona</h1>
+          <h1 className="text-3xl lg:text-6xl font-bold mb-6">Sistemas de Control de Accesos Biométrico Barcelona</h1>
           <p className="text-xl text-gray-300 max-w-2xl">Control de accesos biométrico facial, lector de huellas y tarjetas RFID. La tecnología más avanzada para gestionar quién entra en tu propiedad.</p>
+          <div className="actions27"><button type="button" onClick={()=>openDrawer("Control de accesos")}>Pedir presupuesto</button><a href="tel:+34638109947">Llamar ahora</a></div>
         </div>
       </section>
 

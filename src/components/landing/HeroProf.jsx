@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Phone, ShieldCheck, MessageCircle } from "lucide-react";
+import React, { useState } from "react";
+import { Phone, ArrowRight, MessageCircle } from "lucide-react";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import { businessStats } from "@/lib/businessStats";
 
@@ -31,233 +31,40 @@ const SLIDES = [
 ];
 
 export default function HeroProf() {
-  const [active, setActive] = useState(0);
   const { openDrawer } = useLeadDrawer();
-
-  useEffect(() => {
-    const id = setInterval(() => setActive(i => (i + 1) % SLIDES.length), 5500);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <section style={{ position: "relative", overflow: "hidden", minHeight: "100vh", background: "#020609" }}>
-      <style>{`
-        @keyframes hero-fade-in {
-          from { opacity: 0; transform: translateY(18px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes hero-kenburns {
-          0% { transform: scale(1.02) translate3d(0,0,0); }
-          50% { transform: scale(1.09) translate3d(-1.2%, -0.5%, 0); }
-          100% { transform: scale(1.04) translate3d(0.8%, 0.4%, 0); }
-        }
-        @keyframes badge-pulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(229,62,62,0.3); }
-          50%       { box-shadow: 0 0 0 8px rgba(229,62,62,0); }
-        }
-        .hero-dot-btn { transition: all 0.3s ease; }
-        .hero-cta-glow { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .hero-cta-glow::after {
-          content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
-          background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-          transform: skewX(-20deg);
-        }
-        .hero-cta-glow:hover::after { animation: hero-shine 0.9s ease; }
-        @keyframes hero-shine { from { left: -75%; } to { left: 125%; } }
-        @media (max-width: 640px) {
-          .hero-content-inner { padding: 100px 16px 80px !important; }
-        }
-      `}</style>
-
-      {/* Slide images — stacked, crossfade */}
-      {SLIDES.map((s, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute", inset: 0, zIndex: 1,
-            transition: "opacity 1.4s ease",
-            opacity: active === i ? 1 : 0,
-          }}
-        >
-          <img
-            src={s.img}
-            alt=""
-            aria-hidden="true"
-            style={{
-              position: "absolute", inset: 0, width: "100%", height: "100%",
-              objectFit: "cover", objectPosition: s.pos,
-              animation: active === i ? "hero-kenburns 7s ease-in-out both" : "none",
-              willChange: "transform"
-            }}
-          />
+  const [active,setActive]=useState(0);
+  const slide=SLIDES[active];
+  return <section className="premium27">
+    <div className="wrap27 lead27">
+      <div className="copy27">
+        <small>Premium Tech Security</small>
+        <h1>{SLIDES[0].h1a} <span>{SLIDES[0].h1b}</span></h1>
+        <p>{SLIDES[0].sub}</p>
+        <div className="actions27">
+          <button type="button" onClick={()=>openDrawer()}>Solicitar presupuesto gratis <ArrowRight size={17}/></button>
+          <a href="tel:+34638109947"><Phone size={16}/> Llamar ahora</a>
         </div>
-      ))}
-
-      {/* Left gradient overlay */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(90deg, rgba(2,6,9,0.93) 0%, rgba(2,6,9,0.80) 38%, rgba(2,6,9,0.45) 65%, rgba(2,6,9,0.12) 100%)" }} />
-      {/* Bottom vignette */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(to top, rgba(6,14,26,0.9) 0%, transparent 30%)" }} />
-
-      {/* Glow sutil de marca — sin rejilla técnica ni patrones que compitan
-          con la fotografía */}
-      <div style={{ position: "absolute", top: "15%", left: "5%", width: 480, height: 480, borderRadius: "50%", background: "radial-gradient(circle, rgba(229,62,62,0.08) 0%, transparent 70%)", zIndex: 2, pointerEvents: "none" }} />
-
-      {/* Content */}
-      <div
-        className="hero-content-inner"
-        style={{ position: "relative", zIndex: 10, maxWidth: 1200, margin: "0 auto", padding: "160px 24px 100px" }}
-      >
-        <div style={{ maxWidth: 620 }}>
-          {/* Badge */}
-          <div
-            key={`badge-${active}`}
-            style={{
-              display: "inline-flex", alignItems: "center", gap: 8,
-              marginBottom: 24 }}
-          >
-            <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#C53030", display: "inline-block", flexShrink: 0 }} />
-            <span style={{ color: "#FCA5A5", fontSize: 13, fontWeight: 600, }}>
-              {SLIDES[active].badge}
-            </span>
-          </div>
-
-          {/* Headline */}
-          <h1
-            key={`h1-${active}`}
-            style={{
-              fontWeight: 900, lineHeight: 1.08, margin: "0 0 18px",
-              fontSize: "clamp(2rem, 6vw, 3.8rem)", letterSpacing: "-0.03em",
-              animation: "hero-fade-in 0.8s ease 0.1s both",
-            }}
-          >
-            <span style={{ color: "#FFFFFF", display: "block" }}>{SLIDES[active].h1a}</span>
-            <span style={{ display: "block", color: "#E53E3E" }}>
-              {SLIDES[active].h1b}
-            </span>
-          </h1>
-
-          {/* Subtext */}
-          <p
-            key={`sub-${active}`}
-            style={{
-              color: "rgba(255,255,255,0.62)", fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
-              lineHeight: 1.7, maxWidth: 480, margin: "0 0 36px",
-              animation: "hero-fade-in 0.8s ease 0.2s both",
-            }}
-          >
-            {SLIDES[active].sub}
-          </p>
-
-          {/* Confianza — texto plano, sin caja: instaladores homologados */}
-          <div style={{
-            display: "flex", alignItems: "flex-start", gap: 8,
-            marginBottom: 28, maxWidth: 460,
-            animation: "hero-fade-in 0.8s ease 0.25s both",
-          }}>
-            <ShieldCheck size={16} color="#E53E3E" style={{ flexShrink: 0, marginTop: 2 }} />
-            <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 14, fontWeight: 400, lineHeight: 1.55 }}>
-              Instalamos en Barcelona y área metropolitana, normalmente en 24-48h.
-            </span>
-          </div>
-
-          {/* Cifras clave — solo las 3 que importan de un vistazo */}
-          <div style={{ display: "flex", gap: 32, marginBottom: 36, flexWrap: "wrap", animation: "hero-fade-in 0.8s ease 0.3s both" }}>
-            {[
-              { val: businessStats.installTimeframe, label: "Instalación" },
-              { val: `${businessStats.warrantyYears} años`, label: "Garantía" },
-              { val: `★ ${businessStats.googleRating}`, label: "En Google" },
-            ].map(s => (
-              <div key={s.val}>
-                <div style={{ fontSize: "clamp(1.2rem, 2.5vw, 1.7rem)", fontWeight: 900, color: "#fff", lineHeight: 1 }}>{s.val}</div>
-                <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4, fontWeight: 500 }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Mensaje comercial principal: servicio + ubicación + confianza */}
-          <p style={{ color: "rgba(255,255,255,0.72)", fontSize: 13, fontWeight: 700, margin: "-14px 0 22px" }}>
-            Sin permanencia · Presupuesto gratuito · Barcelona y Catalunya
-          </p>
-
-          {/* CTAs */}
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 28, animation: "hero-fade-in 0.8s ease 0.4s both" }}>
-            <button
-              onClick={() => openDrawer()}
-              className="hero-cta-glow"
-              style={{
-                background: "#C53030", color: "#fff", border: "none",
-                borderRadius: 8, padding: "15px 32px", fontSize: 15, fontWeight: 800, cursor: "pointer",
-                                position: "relative", overflow: "hidden", display: "inline-block",
-              }}
-            >
-              Solicitar presupuesto gratis →
-            </button>
-            <a
-              href="tel:+34638109947"
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
-                color: "#fff", border: "1.5px solid rgba(255,255,255,0.2)",
-                borderRadius: 8, padding: "15px 24px", fontSize: 15, fontWeight: 700, textDecoration: "none",
-                background: "transparent",
-              }}
-            >
-              <Phone size={16} /> Llamar ahora
-            </a>
-            <a
-              href="https://wa.me/34638109947?text=Hola%2C%20quiero%20un%20presupuesto%20para%20un%20sistema%20de%20seguridad."
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
-                color: "#fff", border: "1.5px solid rgba(255,255,255,0.2)",
-                borderRadius: 8, padding: "15px 24px", fontSize: 15, fontWeight: 700, textDecoration: "none",
-                background: "transparent",
-              }}
-            >
-              <MessageCircle size={16} /> WhatsApp
-            </a>
-          </div>
-
-          {/* Google reviews badge */}
-          <a
-            href="https://share.google/trjJFOqRhcldWdEbg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: "inline-flex", alignItems: "center", gap: 8,
-              background: "transparent",
-              border: "1px solid rgba(255,255,255,0.12)", borderRadius: 100, padding: "8px 18px",
-              textDecoration: "none", animation: "hero-fade-in 0.8s ease 0.5s both",
-            }}
-          >
-            <span style={{ color: "#FBBF24", fontWeight: 700, fontSize: 14 }}>★ {businessStats.googleRating}</span>
-            <span style={{ color: "rgba(255,255,255,0.55)", fontSize: 12 }}>Reseñas en Google</span>
-            <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 12 }}>Ver →</span>
-          </a>
+        <div className="links27">
+          <a href="https://wa.me/34638109947?text=Hola%2C%20quiero%20un%20presupuesto%20para%20un%20sistema%20de%20seguridad."><MessageCircle size={16}/> WhatsApp</a>
+          <a href="#orientacion">Elegir mi sistema ↓</a>
         </div>
       </div>
-
-      {/* Slide dot indicators */}
-      <div style={{
-        position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)",
-        display: "flex", gap: 0, zIndex: 10,
-      }}>
-        {SLIDES.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setActive(i)}
-            className="hero-dot-btn"
-            aria-label={`Slide ${i + 1}`}
-            style={{
-              // Punto visible de 8 px con zona táctil de 24 px (WCAG 2.5.8)
-              width: active === i ? 24 : 8, height: 8, borderRadius: 4,
-              background: active === i ? "#E53E3E" : "rgba(255,255,255,0.25)",
-              backgroundClip: "content-box", boxSizing: "content-box",
-              border: "none", cursor: "pointer", padding: 8,
-            }}
-          />
-        ))}
+      <div className="media27">
+        <img src={slide.img} alt="" style={{objectPosition:slide.pos}} fetchPriority="high"/>
+        <div aria-hidden="true" className="radar27"><i/></div>
+        <div className="caption27">
+          <strong aria-live="polite">{slide.badge}</strong>
+          {SLIDES.map((s,i)=><button type="button" key={s.img} aria-label={s.badge} aria-pressed={i===active} onClick={()=>setActive(i)}>0{i+1}</button>)}
+        </div>
       </div>
-    </section>
-  );
+    </div>
+    <div className="wrap27 proof27">
+      <span>Instalamos en Barcelona y área metropolitana, normalmente en 24-48h.</span>
+      <span>Garantía · {businessStats.warrantyYears} años</span>
+      <a href="https://share.google/trjJFOqRhcldWdEbg">★ {businessStats.googleRating} · Reseñas en Google ↗</a>
+    </div>
+    <details className="wrap27 more27"><summary>Sin permanencia · Presupuesto gratuito · Barcelona y Catalunya</summary>
+      {SLIDES.slice(1).map(s=><p key={s.img}><b>{s.h1a} {s.h1b}.</b> {s.sub}</p>)}
+    </details>
+  </section>
 }
