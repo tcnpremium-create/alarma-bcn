@@ -58,6 +58,14 @@ export default function CameraLocalSections({ city, currentPath, onRequestQuote 
             disco duro propio y app en tu móvil. Trabajamos para viviendas, comercios, oficinas y comunidades de
             vecinos, con presupuesto gratis y sin cuotas mensuales.
           </p>
+          {(city === "Barcelona" || city === "Sabadell") && (
+            <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 15, lineHeight: 1.7, margin: "0 0 24px", maxWidth: 720 }}>
+              ¿Tu comunidad necesita renovar también el portero automático? Consulta nuestras soluciones de{" "}
+              <Link to="/videoporteros" style={{ color: "#fff", textDecoration: "underline", fontWeight: 700 }}>
+                instalación y renovación de videoporteros para comunidades
+              </Link>, adaptadas a las instalaciones existentes.
+            </p>
+          )}
           <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 420 }}>
             <button
               type="button"

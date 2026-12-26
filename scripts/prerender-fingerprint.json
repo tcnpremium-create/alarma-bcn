@@ -1,5 +1,5 @@
 {
- "combined": "6bb5884cbc4d4ee8",
+ "combined": "6aca7accff1eac46",
  "files": {
   "index.html": "0c69c5f744af1c37",
   "public/sitemap.xml": "c74cd344e0057f58",
@@ -41,7 +41,7 @@
   "src/components/landing/Breadcrumbs.jsx": "29dfb63d29fadf19",
   "src/components/landing/CameraCityTemplate.jsx": "c15cf5c9df2d8a31",
   "src/components/landing/CameraKitsGrid.jsx": "3e489a287b7c655d",
-  "src/components/landing/CameraLocalSections.jsx": "664cb7c8b83e3e75",
+  "src/components/landing/CameraLocalSections.jsx": "0cf4f341b7a9b995",
   "src/components/landing/CamerasBarcelonaGuide.jsx": "29c7f2c906e2b9c2",
   "src/components/landing/CertificationsSection.jsx": "69ba7b2605d2ea40",
   "src/components/landing/CitiesGrid.jsx": "d86a0025a25d673e",
