@@ -33,13 +33,13 @@ export default function LegalRGPDSection() {
   return (
     <section id="legal" className="py-20 lg:py-28" style={{ backgroundColor: "#F8F9FA" }}>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-14">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-14">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-green-100 text-green-700 mb-4">Asesoramiento legal incluido</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A0A1A] mb-4">Cámaras de Seguridad y la Ley</h2>
           <p className="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto">Instalamos siempre cumpliendo la normativa LOPD/RGPD vigente en España. Sin sorpresas legales.</p>
         </motion.div>
 
-        <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
           <Accordion type="single" collapsible className="space-y-2">
             {FAQ_ITEMS.map((item, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
@@ -54,7 +54,7 @@ export default function LegalRGPDSection() {
           </Accordion>
         </motion.div>
 
-        <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="mt-12 text-center bg-white rounded-xl p-6 sm:p-8" style={{ border: "2px dashed #E53E3E" }}>
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="mt-12 text-center bg-white rounded-xl p-6 sm:p-8" style={{ border: "2px dashed #E53E3E" }}>
           <p className="text-[#0A0A1A] font-semibold text-base sm:text-lg mb-4">¿Tienes dudas sobre la legalidad de tu instalación?</p>
           <a
             href="https://wa.me/34638109947"

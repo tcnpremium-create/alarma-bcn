@@ -25,7 +25,7 @@ export default function CastelldefelsPage() {
       <section className="pt-32 pb-20 bg-gradient-to-br from-[#0A1628] to-[#1a2642]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
-            initial={false}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center max-w-3xl mx-auto"
           >

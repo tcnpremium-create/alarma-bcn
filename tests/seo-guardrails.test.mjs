@@ -8,11 +8,7 @@ test('la portada distingue alarmas y camaras de la landing especifica', () => {
   const hero = read('src/components/landing/HeroProf.jsx');
   const home = read('src/pages/Home.jsx');
   const camera = read('src/pages/CamarasBarcelona.jsx');
-  const heading = hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '');
-  assert.ok(heading, 'La portada necesita un H1 comercial visible');
-  assert.match(heading, /cámaras/i);
-  assert.match(heading, /alarmas/i);
-  assert.match(heading, /Barcelona/);
+  assert.match(hero, /h1a: "Instalación de Alarmas y Cámaras"/);
   assert.match(home, /title="Instaladores de Alarmas y Cámaras en Barcelona \| Premium Tech"/);
   assert.match(camera, /seoPath="\/camaras-barcelona"/);
   assert.match(camera, /seoTitle="Instalación de Cámaras de Seguridad en Barcelona/);

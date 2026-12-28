@@ -1,17 +1,16 @@
-import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Check, Phone, ArrowRight, Hash, Fingerprint, CreditCard, ClipboardList, Clock, BarChart3 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/landing/Navbar";
 import FooterSection from "../components/landing/FooterSection";
+import ChatWidget from "../components/chatbot/ChatWidget";
 import LeadCaptureForm from "../components/landing/LeadCaptureForm";
 import AdvancedSEO from "../components/seo/AdvancedSEO";
 import Breadcrumbs from "../components/landing/Breadcrumbs";
 import { createPageUrl } from "@/utils";
 
 export default function ControlAccesos() {
-  const { openDrawer } = useLeadDrawer();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
@@ -60,9 +59,8 @@ export default function ControlAccesos() {
           <div className="mb-6">
             <Breadcrumbs items={[{ label: "Servicios", href: "/Servicios" }, { label: "Control de Accesos" }]} emitSchema={false} />
           </div>
-          <h1 className="text-3xl lg:text-6xl font-bold mb-6">Sistemas de Control de Accesos Biométrico Barcelona</h1>
+          <h1 className="text-5xl lg:text-6xl font-bold mb-6">Sistemas de Control de Accesos Biométrico Barcelona</h1>
           <p className="text-xl text-gray-300 max-w-2xl">Control de accesos biométrico facial, lector de huellas y tarjetas RFID. La tecnología más avanzada para gestionar quién entra en tu propiedad.</p>
-          <div className="actions27"><button type="button" onClick={()=>openDrawer("Control de accesos")}>Pedir presupuesto</button><a href="tel:+34638109947">Llamar ahora</a></div>
         </div>
       </section>
 
@@ -79,19 +77,6 @@ export default function ControlAccesos() {
               </p>
               <p style={{ fontSize: "1.125rem", color: "#94A3B8", marginBottom: 24, lineHeight: 1.7 }}>
                 Soluciones de control de accesos perfectas para todo tipo de instalaciones en Barcelona: oficinas corporativas, edificios de viviendas, comercios, centros comerciales, aparcamientos, naves industriales, fábricas, hospitales, clínicas y cualquier espacio donde necesites controlar y registrar quién entra y sale con máxima seguridad.
-              </p>
-              <h3 className="mb-3 text-xl font-bold text-white">Control de accesos para puertas de oficinas y comunidades en Barcelona</h3>
-              <p className="mb-4 text-base leading-relaxed text-slate-200">
-                En una oficina, el personal puede necesitar acceso al vestíbulo durante toda la jornada y al almacén solo en su turno.
-                En una comunidad conviene separar el acceso de residentes al portal y al garaje de la apertura para visitas.
-                Para comparar propuestas, indica cuántas puertas tienes, quién utiliza cada una y en qué horario.
-              </p>
-              <p className="text-base leading-relaxed text-slate-200 mb-6">
-                Consulta la{" "}
-                <Link to="/BlogArticle/control-accesos-biometrico-empresas" className="font-semibold text-white underline underline-offset-4">
-                  guía de control de accesos para empresas
-                </Link>{" "}
-                para comparar tarjetas y lectores biométricos.
               </p>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
                 {["Múltiples métodos de autenticación", "Registro automático de accesos", "Gestión de horarios", "Integración con alarmas"].map((item, idx) => (
@@ -230,6 +215,7 @@ export default function ControlAccesos() {
       </div>
 
       <FooterSection />
+      <ChatWidget />
     </div>
   );
 }
