@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Phone, Menu, X, ChevronDown } from "lucide-react";
+import { Phone, MessageCircle, Menu, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
-import { getServiceForPath } from "@/lib/serviceByPath";
+import { getServiceForPath, getWhatsappMessage } from "@/lib/serviceByPath";
 
 const SERVICE_GROUPS = [
   {
@@ -39,7 +39,7 @@ const NAV_LINKS = [
 
 const LOGO_BLANCO = "/images/logo-premium-blanco.webp";
 
-export default function Navbar() {
+export default function Navbar({ quoteService } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -62,7 +62,8 @@ export default function Navbar() {
   }, [mobileOpen, servicesOpen]);
   const { openDrawer } = useLeadDrawer();
   const { pathname } = useLocation();
-  const currentService = getServiceForPath(pathname);
+  const currentService = typeof quoteService === "string" && quoteService ? quoteService : getServiceForPath(pathname);
+  const whatsappHref = `https://wa.me/34638109947?text=${encodeURIComponent(getWhatsappMessage(pathname))}`;
 
   useEffect(() => {
     setMobileOpen(false);
@@ -148,7 +149,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-white rounded-xl shadow-2xl border border-gray-100 p-5 flex gap-8"
+                        className="desktopServiceMenu27 absolute left-1/2 -translate-x-1/2 top-full mt-2 rounded-xl shadow-2xl border p-5 flex gap-8"
                         style={{ minWidth: 480 }}
                       >
                         {SERVICE_GROUPS.map((group) => (
@@ -179,18 +180,8 @@ export default function Navbar() {
               </ul>
             </nav>
 
-            {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
-              <a href="tel:+34638109947" aria-label="Llamar" className={`flex items-center gap-2 text-sm font-semibold transition-colors duration-300 ${scrolled ? "text-[#0A1628]" : "text-white"}`}>
-                <Phone className="w-4 h-4 text-[#E63946]" />
-                Llamar
-              </a>
-              <button onClick={handlePresupuesto} className="bg-[#C53030] hover:bg-[#9B2C2C] text-white rounded-full px-5 py-2.5 text-sm font-bold shadow-md transition-all duration-200 whitespace-nowrap">
-                Presupuesto →
-              </button>
-            </div>
-
-            <button type="button" className="quote27 lg:hidden" onClick={() => {setMobileOpen(false);handlePresupuesto()}}>Presupuesto</button>
+            {/* One persistent primary action, shared by mobile and desktop. */}
+            <button type="button" className="quote27" data-primary-quote onClick={() => {setMobileOpen(false);setServicesOpen(false);handlePresupuesto()}}>Presupuesto</button>
             <button
               className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled ? "text-[#0A1628] hover:bg-gray-100" : "text-white hover:bg-white/10"}`}
               ref={menuToggle}
@@ -215,7 +206,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[64px] z-[1001] bg-white border-b border-gray-100 shadow-2xl lg:hidden max-h-[calc(100vh-64px)] overflow-y-auto"
+            className="mobileNav27 fixed inset-x-0 top-[64px] z-[1001] border-b shadow-2xl lg:hidden max-h-[calc(100vh-64px)] overflow-y-auto"
           >
             <nav aria-label="Navegación móvil">
               <ul className="px-4 py-5 space-y-1">
@@ -271,19 +262,13 @@ export default function Navbar() {
                     </Link>
                   </li>
                 ))}
-                <li className="pt-4 border-t border-gray-100 mt-2">
-                  <a href="tel:+34638109947" className="flex items-center gap-2 text-[#0A1628] font-semibold py-3 px-2">
-                    <Phone className="w-4 h-4 text-[#E63946]" />
-                    Llamar
+                <li className="navContact27">
+                  <a href="tel:+34638109947" onClick={() => setMobileOpen(false)}>
+                    <Phone size={18} aria-hidden="true" /> Llamar al equipo
                   </a>
-                </li>
-                <li>
-                  <button
-                    onClick={() => { setMobileOpen(false); handlePresupuesto(); }}
-                    className="block w-full bg-[#C53030] hover:bg-[#9B2C2C] text-white rounded-full font-bold py-3 text-base transition-colors text-center"
-                  >
-                    Presupuesto →
-                  </button>
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>
+                    <MessageCircle size={18} aria-hidden="true" /> WhatsApp
+                  </a>
                 </li>
               </ul>
             </nav>

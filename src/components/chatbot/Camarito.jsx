@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, ArrowRight, Building2, Camera, Check, ChevronRight, DoorOpen, House, KeyRound, ParkingSquare, RotateCcw, ShieldCheck, Store, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Building2, Camera, Check, ChevronRight, DoorOpen, House, KeyRound, MessageCircle, ParkingSquare, Phone, RotateCcw, ShieldCheck, Store, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import { camaritoPlaces, camaritoServices, getCamaritoRecommendation } from "@/lib/camaritoGuide";
+import { getWhatsappMessage } from "@/lib/serviceByPath";
 import "./camarito.css";
 
 const serviceIcons = { cameras: Camera, alarms: ShieldCheck, intercom: DoorOpen, access: KeyRound };
@@ -15,6 +16,7 @@ const placeIcons = { home: House, business: Store, community: Building2, parking
  */
 export default function Camarito({ open, onOpenChange, showLauncher = true }) {
   const { openDrawer } = useLeadDrawer();
+  const { pathname } = useLocation();
   const [step, setStep] = useState("service");
   const [serviceId, setServiceId] = useState("");
   const [placeId, setPlaceId] = useState("");
@@ -23,6 +25,7 @@ export default function Camarito({ open, onOpenChange, showLauncher = true }) {
   const pendingService = useRef(null);
   const recommendation = getCamaritoRecommendation(serviceId, placeId);
   const selectedService = camaritoServices.find((item) => item.id === serviceId);
+  const whatsappHref = `https://wa.me/34638109947?text=${encodeURIComponent(getWhatsappMessage(selectedService?.path || pathname))}`;
 
   useEffect(() => {
     if (!open) return;
@@ -56,8 +59,8 @@ export default function Camarito({ open, onOpenChange, showLauncher = true }) {
       {showLauncher && (
         <Dialog.Trigger asChild>
           <button type="button" className="camarito-launcher" aria-label="Abrir Camarito, guía de seguridad">
-            <span className="camarito-camera" aria-hidden="true"><Camera size={23} strokeWidth={1.8} /></span>
-            <span>Camarito<span className="camarito-launcher-caption">Te ayudo a elegir</span></span>
+            <Camera size={20} strokeWidth={1.8} aria-hidden="true" />
+            <span>Camarito</span>
           </button>
         </Dialog.Trigger>
       )}
@@ -142,7 +145,13 @@ export default function Camarito({ open, onOpenChange, showLauncher = true }) {
               </>
             )}
           </div>
-          <footer className="camarito-footer">Premium Tech Security · Barcelona y área metropolitana</footer>
+          <footer className="camarito-footer">
+            <nav className="camarito-contact" aria-label="Hablar con el equipo">
+              <a href="tel:+34638109947"><Phone size={16} aria-hidden="true" /> Llamar al equipo</a>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
+            </nav>
+            <p>Premium Tech Security · Barcelona y área metropolitana</p>
+          </footer>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

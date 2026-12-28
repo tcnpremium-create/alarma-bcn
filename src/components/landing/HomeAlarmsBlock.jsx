@@ -1,13 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Radio, Bell, Smartphone } from "lucide-react";
 import { ALARM_KITS } from "@/data/alarmKits";
+import { PRICE_DISCLAIMER } from "@/data/cameraKits";
 import "./homeServices27.css";
-
-const KEY_FACTS = [
-  "Ecosistema Ajax", "Grado 2 certificado", "Anti-inhibición de señal",
-  "Con o sin central receptora: tú eliges", "App de control 24/7", "Sin cuotas ni permanencia",
-];
 
 export default function HomeAlarmsBlock({ onOpenModal }) {
   const [open, setOpen] = useState(null);
@@ -17,29 +13,23 @@ export default function HomeAlarmsBlock({ onOpenModal }) {
       <div className="homeService27-wrap">
         <div className="homeService27-grid">
           <div className="homeService27-intro">
-            <p className="homeService27-eyebrow">Alarmas Ajax · Barcelona</p>
-            <h2 id="home-alarms-title">Alta seguridad con el ecosistema Ajax</h2>
-            <p className="homeService27-description">
-              Protegemos hogares, negocios y comunidades con detección avanzada y alertas en tiempo real en tu móvil. Con o sin conexión a central receptora, tú decides. Sin cuotas, sin permanencia.
-            </p>
-            <div className="homeService27-photo">
-              <img src="/images/ajax-products-lineup.jpeg" alt="Kit de alarma Ajax: Hub, MotionCam, KeyPad y sirena" width="588" height="297" loading="lazy" decoding="async" />
+            <p className="homeService27-eyebrow"><span>02</span> Alarmas Ajax</p>
+            <h2 id="home-alarms-title">Protección conectada.<br /><span>Control desde tu móvil.</span></h2>
+            <p className="homeService27-description">Detectores, central y avisos en un mismo sistema. Instalamos y configuramos tu alarma Ajax, con conexión a central receptora opcional.</p>
+            <div className="homeService27-photo homeService27-photo--alarm">
+              <img src="/images/ajax-hero-dispositivos.jpeg" alt="Dispositivos del sistema de alarma Ajax" width="1024" height="537" loading="lazy" decoding="async" />
+              <span className="homeService27-photoLabel">AJAX · SEGURIDAD CONECTADA</span>
             </div>
-            <ul className="homeService27-benefits">
-              {KEY_FACTS.map((fact) => <li key={fact}><Check size={17} aria-hidden="true" /><span>{fact}</span></li>)}
+            <ul className="homeService27-system" aria-label="Elementos del sistema de alarma">
+              <li><Radio size={19} aria-hidden="true" /><span>Detectores</span></li>
+              <li><Bell size={19} aria-hidden="true" /><span>Central Ajax</span></li>
+              <li><Smartphone size={19} aria-hidden="true" /><span>Tu móvil</span></li>
             </ul>
-            <div className="homeService27-actions">
-              <button type="button" className="homeService27-button" onClick={() => onOpenModal?.("Sistema de alarma")}>
-                Solicitar presupuesto <ArrowRight size={17} aria-hidden="true" />
-              </button>
-              <a className="homeService27-button homeService27-button--secondary" href="tel:+34638109947">Llamar ahora</a>
-            </div>
+            <Link className="homeService27-serviceLink" to="/alarmas-barcelona">Alarmas Ajax para casa y negocio en Barcelona <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
+
           <div id="alarmas-kits" className="homeService27-kits" aria-labelledby="home-alarms-kits-title">
-            <div className="homeService27-kitsHeading">
-              <h3 id="home-alarms-kits-title">Kits de alarmas Ajax</h3>
-              <p>Elige tu configuración y consulta todo lo que incluye.</p>
-            </div>
+            <div className="homeService27-kitsHeading"><h3 id="home-alarms-kits-title">Un sistema que se adapta a ti</h3><p>Consulta la configuración de cada kit.</p></div>
             {ALARM_KITS.map((kit) => {
               const isOpen = open === kit.id;
               const headingId = "home-alarm-heading-" + kit.id;
@@ -49,43 +39,30 @@ export default function HomeAlarmsBlock({ onOpenModal }) {
                   <h4 className="homeService27-kitHeading">
                     <button id={headingId} type="button" className="homeService27-kitToggle" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : kit.id)}>
                       <span className="homeService27-kitCopy">
-                        <span className="homeService27-badge">{kit.badge}</span>
+                        {kit.highlight && <span className="homeService27-badge">Recomendado</span>}
                         <span className="homeService27-kitTitle">{kit.title}</span>
                         <span className="homeService27-kitSubtitle">{kit.subtitle}</span>
-                        <span className="homeService27-kitDescription">{kit.tech.split("·")[0].trim()}</span>
                       </span>
-                      <span className="homeService27-price">
-                        {kit.isFrom && <span className="homeService27-from">Desde</span>}
-                        <strong>{kit.price} €</strong>
-                        {kit.ivaNote && <span>+ IVA</span>}
-                        <ChevronDown size={20} aria-hidden="true" />
-                      </span>
+                      <span className="homeService27-price"><span className="homeService27-from">{kit.isFrom ? "Desde" : "Precio del kit"}</span><strong>{kit.price} €</strong>{kit.ivaNote && <span>+ IVA</span>}</span>
+                      <ChevronDown className="homeService27-chevron" size={19} aria-hidden="true" />
                     </button>
                   </h4>
                   <div id={panelId} className="homeService27-panel" hidden={!isOpen} role="region" aria-labelledby={headingId}>
-                    <p className="homeService27-includes">{kit.subtitle} — incluye:</p>
-                    <ul className="homeService27-items">
-                      {kit.items.map((item) => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}
-                    </ul>
-                    <p className="homeService27-tech"><strong>Especificaciones técnicas: </strong>{kit.tech}</p>
+                    <ul className="homeService27-items">{kit.items.map((item) => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}</ul>
+                    <p className="homeService27-tech">{kit.tech}</p>
                     {kit.expandNote?.map((note) => <p key={note} className="homeService27-note">{note}</p>)}
-                    <button type="button" className="homeService27-button" onClick={() => onOpenModal?.(kit.title)}>
-                      Solicitar presupuesto <ArrowRight size={17} aria-hidden="true" />
-                    </button>
+                    <button type="button" className="homeService27-button" onClick={() => onOpenModal?.(kit.title)}>Elegir este kit <ArrowRight size={17} aria-hidden="true" /></button>
                   </div>
                 </div>
               );
             })}
-            <Link className="homeService27-serviceLink" to="/alarmas-barcelona">
-              Alarmas Ajax para casa y negocio en Barcelona <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+            <p className="homeService27-note homeService27-priceNote">Para los kits «Desde»: {PRICE_DISCLAIMER}</p>
+            <div className="homeService27-related">
+              <Link to="/BlogArticle/consejos-elegir-alarma-perfecta">Cómo elegir tu alarma <ArrowRight size={15} aria-hidden="true" /></Link>
+              <Link to="/Calculadora">Calculadora de instalación <ArrowRight size={15} aria-hidden="true" /></Link>
+            </div>
           </div>
         </div>
-        <p className="homeService27-related">
-          Antes de comparar kits, consulta{" "}
-          <Link to="/BlogArticle/consejos-elegir-alarma-perfecta">qué tener en cuenta al elegir una alarma</Link>
-          {" "}o utiliza la <Link to="/Calculadora">calculadora de presupuesto</Link>.
-        </p>
       </div>
     </section>
   );

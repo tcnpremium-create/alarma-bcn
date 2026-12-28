@@ -1,29 +1,28 @@
 /* Public navigation and contact controls */
-html {scroll-padding:88px 0 84px}
+html {scroll-padding:88px 0 24px}
 .skip27 {position:fixed;top:8px;left:8px;z-index:11000;background:white;color:#101216;padding:12px 18px;transform:translateY(-160%)}
 .skip27:focus {transform:none}
-.site27 header[data-nav] {background:#101216fa;border-bottom:1px solid #ffffff24;color:white;box-shadow:0 6px 26px #0001}
+.site27 header[data-nav] {background:#090f17ed;border-bottom:1px solid #ffffff1c;color:white;box-shadow:0 8px 26px #0002;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .site27 header[data-nav]>div>div {height:72px!important}
 .site27 header[data-nav] .brand27 {position:relative;display:block;flex-shrink:0;overflow:hidden;height:48px;width:180px}
 .site27 header[data-nav] .brand27 img {position:absolute;width:177%;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-47%);pointer-events:none}
 header[data-nav] nav>ul>li>:is(a,button),header[data-nav] :is(a[href^="tel:"],button[aria-label]) {color:#f7f8fa!important;min-height:44px;align-items:center;display:inline-flex}
 header[data-nav] nav>ul>li>:is([aria-current],[data-active=true],a:hover,button:hover) {box-shadow:inset 0 -2px #fb4858}
 header[data-nav] button[aria-label]:hover {background:#ffffff19}
-.site27 header[data-nav] button:not([aria-expanded]) {border-radius:11px;background:#c42030;min-height:44px;color:white}
-.quote27 {padding:9px 12px;font-size:13px;font-weight:700}
+.site27 header[data-nav] .quote27 {display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:44px;border:1px solid #ff7b852e;border-radius:10px;background:linear-gradient(125deg,#d3243c,#b51b30);color:white;box-shadow:0 4px 18px #b51b3026;padding:10px 17px;font-size:13px;font-weight:750;line-height:1.2;white-space:nowrap;transition:background .18s ease,box-shadow .18s ease}
+.site27 header[data-nav] .quote27:hover {background:#da2b42;box-shadow:0 5px 22px #b51b3040}
+.site27 header[data-nav] :is(button,a):focus-visible,.mobileNav27 :is(button,a):focus-visible {outline:2px solid #87dce8;outline-offset:3px}
 [data-mobile-menu] {top:64px;max-height:calc(100dvh - 64px);padding-bottom:env(safe-area-inset-bottom)}
-.site27:has([data-mobile-menu]) .dock27 {display:none}
-.dock27 {display:flex;position:fixed;z-index:998;bottom:20px;right:24px;padding:5px;border:1px solid #ffffff36;background:#121418;color:white;box-shadow:0 8px 26px #0003;border-radius:16px;gap:4px}
-.dock27[hidden] {display:none}
-body:has([aria-label="Preferencias de cookies"]) .dock27 {display:none}
-.dock27 .camarito-launcher {position:static;min-height:44px;padding:6px 12px;border-radius:11px;box-shadow:none;border-color:#626975;font-size:13px}
-.dock27 .camarito-launcher .camarito-camera {width:30px;height:30px;border-radius:8px}
-.dock27 .camarito-launcher-caption {display:none}
-.dock27 a {display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;min-height:44px;border-radius:11px;font-size:14px;font-weight:700}
-.dock27 a:first-child {display:none}
-.dock27 svg {width:19px;height:19px}
-.dock27 a[href^="https://wa.me"] svg {fill:#6cf2a1}
-.dock27 a:hover {background:#32363b}
+.site27:has([data-mobile-menu]) .helpControl27,.helpControl27[hidden],body:has([aria-label="Preferencias de cookies"]) .helpControl27 {display:none}
+.desktopServiceMenu27,.mobileNav27 {color:#f3f6fa;background:#101823;border-color:#ffffff20}
+.desktopServiceMenu27 :is(a,p),.mobileNav27 :is(a,button,p) {color:#e6edf6}
+.desktopServiceMenu27 p,.mobileNav27 p {color:#f48d99}
+.desktopServiceMenu27 a:hover,.mobileNav27 :is(a,button):hover {color:#fff;background:#ffffff0b}
+.mobileNav27 nav>ul {max-width:640px;margin-inline:auto}
+.mobileNav27 :is(a,button) {min-height:44px}
+.navContact27 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid #ffffff20;margin-top:12px;padding-top:16px}
+.navContact27 a {display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff26;border-radius:10px;padding:10px 8px;font-size:13px;font-weight:650}
+.navContact27 svg {color:#fa919d;flex-shrink:0}
 .foot27 {background:#111317;color:#fff;padding-bottom:94px}
 .footTop27 {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff26;padding-block:22px}
 .footTop27 :is(a,button) {display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
@@ -103,17 +102,12 @@ body:has([aria-label="Preferencias de cookies"]) .dock27 {display:none}
   .site27 header[data-nav] .brand27 {height:44px;width:156px}
   header[data-nav] button[aria-label] {justify-content:center;width:44px}
   .quote27 {margin-left:auto;margin-right:8px}
-  .dock27 {left:0;right:0;bottom:0;border:0;border-radius:0;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));gap:8px}
-  .dock27 a {flex:1;min-width:0;background:#272b31;padding:10px 8px;font-size:12px;gap:6px}
-  .dock27 .camarito-launcher {flex:1;min-width:0;justify-content:center;gap:6px;padding:7px 8px;font-size:12px}
-  .dock27 .camarito-launcher .camarito-camera {width:24px;height:24px;background:transparent;border:0}
-  .dock27 a:first-child {display:flex;background:#bb1b2b}
-  .site27:has(input:focus,textarea:focus,select:focus) .dock27 {display:none}
+  .site27:has(input:focus,textarea:focus,select:focus) .helpControl27 {display:none}
 }
 @media(max-width:620px){
   .site27[data-family=city] section:first-of-type::after {opacity:.55;width:110vw;right:-60%}
   .site27[data-family=city] section:not(:first-of-type),.site27[data-family=catalog] section.py-20 {padding-block:42px}
-  .site27 :is(section,article,main) h2 {font-size:min(7vw,28px);line-height:1.24}
+  .site27:not([data-family=home]) :is(section,article,main) h2 {font-size:min(7vw,28px);line-height:1.24}
   .site27 .storyCopy27 nav {flex-wrap:wrap}
   .storyCopy27 {padding-top:92px}
   .storyCopy27 h1+div {gap:10px 16px}
@@ -128,7 +122,7 @@ body:has([aria-label="Preferencias de cookies"]) .dock27 {display:none}
 }
 @media(max-width:370px){
   .site27 header[data-nav] .brand27 {width:128px}
-  .quote27 {font-size:12px;padding:8px 9px;margin-right:4px}
+  .site27 header[data-nav] .quote27 {font-size:12px;padding:8px 10px;margin-right:4px}
   .site27 header[data-nav]>div {padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){html {scroll-behavior:auto!important}}

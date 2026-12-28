@@ -7,7 +7,6 @@ import { Helmet } from "react-helmet-async";
 import Camarito from "@/components/chatbot/Camarito";
 import MobileFloatingCTA from "@/components/landing/MobileFloatingCTA";
 import LeadFormDrawer from "@/components/landing/LeadFormDrawer";
-import ExitIntentModal from "@/components/landing/ExitIntentModal";
 import { LeadDrawerProvider, useLeadDrawer } from "@/context/LeadDrawerContext";
 import { getServiceForPath } from "@/lib/serviceByPath";
 
@@ -23,7 +22,6 @@ function pageFamily(path) {
 function LayoutInner({ children }) {
   const location = useLocation();
   const { open, service, closeDrawer, openDrawer } = useLeadDrawer();
-  const [exitIntentVisible, setExitIntentVisible] = useState(false);
   const [camaritoOpen, setCamaritoOpen] = useState(false);
 
   useEffect(() => {
@@ -52,11 +50,8 @@ function LayoutInner({ children }) {
   }, [openDrawer, location.pathname]);
 
   const hiddenPaths = ["/AdminLeads", "/AreaClientes"];
-  // Se oculta también mientras el modal de recuperación de abandono está
-  // visible — dos elementos flotantes compitiendo por atención a la vez
-  // no es "elegante y sutil".
   const allowContactControls = !hiddenPaths.includes(location.pathname);
-  const showFloatingCTA = allowContactControls && !open && !exitIntentVisible && !camaritoOpen;
+  const showFloatingCTA = allowContactControls && !open && !camaritoOpen;
 
   return (
     <div className="min-h-screen site27" data-family={pageFamily(location.pathname)}>
@@ -92,7 +87,6 @@ function LayoutInner({ children }) {
         <Camarito open={camaritoOpen} onOpenChange={setCamaritoOpen} showLauncher={allowContactControls} />
       </MobileFloatingCTA>
       <LeadFormDrawer open={open} service={service} onClose={closeDrawer} />
-      <ExitIntentModal onVisibleChange={setExitIntentVisible} suppressed={camaritoOpen} />
     </div>
   );
 }

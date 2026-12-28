@@ -4,14 +4,29 @@
 
 Preparar la nueva web con alta calidad visual y una base SEO sólida. El estreno se reserva para 2027; no hay fecha concreta acordada. El rediseño permanece en la rama `redesign/premium-2027` y en la PR #95 en borrador. No fusionar, promover a producción ni programar una publicación automática. La web pública continúa atendiendo clientes con su versión vigente.
 
-## Experiencia comercial
+## Experiencia comercial — segunda revisión visual
 
-- Cámaras primero y alarmas después, visibles al entrar; cada tarjeta se despliega con información, acceso al servicio y presupuesto contextual.
-- Logo corporativo legible; fondo grafito con textura tecnológica discreta. Movimiento solo como respuesta a la interacción y compatible con movimiento reducido.
-- Barra móvil única con llamada, WhatsApp y Camarito. Se oculta durante formularios, diálogos, menú y preferencias de cookies.
+- Cámaras y alarmas visibles al entrar, con cámaras en primer lugar. Cada tarjeta despliega información y enlaces al servicio y sus kits.
+- Una sola llamada principal a Presupuesto en la cabecera de la portada, siempre accesible. Conserva el servicio o kit elegido. Dentro de cada kit abierto se mantiene una acción contextual «Elegir este kit».
+- Se retiran la barra móvil de tres botones, los banners repetidos de presupuesto y el popup al intentar salir. Teléfono y WhatsApp permanecen en el menú, el pie y Camarito.
+- Camarito queda en una cápsula pequeña, que se oculta durante formularios, menú, preferencias de cookies y su propio diálogo. El panel tiene desplazamiento interno y cabe en una pantalla de 375 × 600 px.
+- Nueva dirección visual: grafito, reflejos cian, rojo corporativo reservado para la acción principal, tipografía clara y fotografía de producto más protagonista. Portada y secciones inferiores mantienen una paleta coherente.
+- La imagen de óptica `pts-optics-2027.webp` es una composición original generada para este diseño, rotulada como composición visual. No representa un modelo comercial concreto ni una instalación de un cliente. Archivo optimizado de aproximadamente 95 kB.
+- Un brillo breve al entrar y transiciones discretas. El movimiento respeta la preferencia del usuario de reducir animaciones; no se añade vídeo automático ni una escena 3D pesada.
+- Kits más compactos, equipamiento y condiciones al desplegar, otros servicios secundarios, proceso, preguntas frecuentes y enlaces locales útiles.
 - Camarito es una guía programada, sin API generativa ni nuevos costes. Orienta por sistema y espacio y abre el formulario existente con el servicio seleccionado. La elección del espacio se usa para la orientación, no se envía como un dato adicional del presupuesto.
 - Kits conservados en su fuente central de datos: precios, dispositivos y condiciones no se modifican por el rediseño.
 - Se retiran los montajes del chat legado roto y el seguimiento legado de teléfonos. Se mantienen LeadAPI, atribución de origen y analítica condicionada al consentimiento.
+
+La portada recibe el rediseño completo de esta revisión. La cabecera, Camarito y la retirada del popup de salida se aplican al conjunto de la web. Las páginas interiores conservan su contenido comercial específico.
+
+## Referencias y herramientas
+
+- Referencias contrastadas: [Ubiquiti Physical Security](https://www.ui.com/physical-security) y [Verkada Cameras](https://www.verkada.com/security-cameras/). Se estudia la prioridad visual del producto y la explicación de beneficios; no se copian sus recursos gráficos.
+- [Motion: accesibilidad](https://motion.dev/docs/react-accessibility): preferencia de movimiento reducido y animaciones que no dificultan leer ni interactuar.
+- Conectores Figma y Webflow verificados. Figma disponible con asiento de visualización; no se afirma haber creado un archivo de Figma ni migrado la web a Webflow. Framer y MagicPath se revisaron como opciones, sin instalar ni contratar herramientas.
+- Ejecución: composición gráfica original, componentes React/CSS del proyecto, GitHub y Vercel. No se añaden suscripciones ni una API generativa al sitio.
+- Desactivada la barra de herramientas de Vercel en nuevas previews mediante `enablePreviewFeedback: false`. Se conserva la protección de acceso del proyecto. [Documentación oficial](https://vercel.com/docs/vercel-toolbar/managing-toolbar).
 
 ## SEO que se conserva y refuerza
 
@@ -30,9 +45,9 @@ Preparar la nueva web con alta calidad visual y una base SEO sólida. El estreno
 - Build y regeneración real de las 70 páginas completados; huella de snapshots vigente y 0 referencias a assets rotos.
 - 67 URLs del sitemap auditadas: 0 avisos y 0 problemas.
 - 140 vistas automatizadas (70 rutas en móvil y escritorio): 0 errores JavaScript, 0 desbordamientos horizontales, 0 imágenes locales cargadas rotas y 0 IDs duplicados detectados.
-- 70 encabezados principales visibles con JavaScript desactivado; portada comprobada a 320, 375, 768, 1024 y 1440 px.
-- Recorridos de las dos tarjetas principales, cuatro servicios de Camarito, menú móvil, cierre con Escape, ciclo y devolución de foco verificados.
-- 17 comprobaciones del formulario y consentimiento superadas con respuestas simuladas: validación, éxito, error 503, reintento, corte de red, servicio, página de origen e idempotencia. Los cuatro POST de prueba fueron interceptados; no se enviaron solicitudes ni correos reales.
+- 70 encabezados principales visibles con JavaScript desactivado; portada comprobada a 320, 375, 390, 768, 1024 y 1440 px, incluyendo alturas móviles de 600 px.
+- 13 recorridos funcionales de esta revisión: presupuesto único, servicio seleccionado, kit elegido, desplegables, preguntas frecuentes, menú, Camarito, foco, Escape y preferencias de cookies.
+- Un POST completamente simulado en esta revisión confirma servicio, página de origen e idempotencia. No se enviaron solicitudes ni correos reales. La revisión anterior había cubierto además validación, éxito, error 503, reintento y corte de red.
 - La analítica sigue sujeta al consentimiento; los eventos comprobados no incluyen nombre, teléfono ni correo.
 
 Estas comprobaciones son de laboratorio. No certifican Core Web Vitals de usuarios reales, una conformidad WCAG completa ni entrega de correo en producción.
