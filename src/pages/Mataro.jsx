@@ -27,7 +27,7 @@ export default function Mataro() {
       <section className="pt-32 pb-20 bg-gradient-to-br from-[#0A1628] to-[#1a2f4a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
-            initial={false}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -39,12 +39,8 @@ export default function Mataro() {
               Instalación de Alarmas en Mataró
             </h1>
             <p className="text-xl text-white/70 max-w-3xl">
-              Instalamos alarmas y cámaras de vigilancia para viviendas, comunidades y comercios de Mataró, en el Maresme.
+              Protección integral para hogares y negocios en Mataró. Sistemas de alarma inteligentes.
             </p>
-            <div className="actions27">
-              <a className="estimate27" href="#contacto">Pedir presupuesto</a>
-              <a href="tel:+34638109947">Llamar ahora</a>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -83,21 +79,6 @@ export default function Mataro() {
                 </div>
               ))}
             </div>
-
-            <h2 className="text-2xl font-bold text-[#0A1628] mt-10 mb-4">
-              Instalación de cámaras de vigilancia en Mataró
-            </h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              Para preparar el presupuesto, identifica qué quieres ver en cada zona. En un comercio del Centre,
-              por ejemplo, la entrada y el almacén pueden necesitar encuadres distintos. En un garaje comunitario
-              conviene distinguir la rampa de vehículos del acceso peatonal.
-            </p>
-            <p className="text-gray-600 leading-relaxed mb-6">
-              Si ya tienes cámaras, indica si quieres conservar el cableado o el grabador. Para comparar equipos,
-              consulta la <Link to="/BlogArticle/camaras-ip-barcelona-2026" className="font-semibold text-[#9B2C2C] underline">guía de cámaras IP</Link>.
-              Si la prioridad es atender a quien llama al portal, revisa las opciones de{" "}
-              <Link to="/videoporteros" className="font-semibold text-[#9B2C2C] underline">videoporteros para comunidades</Link>.
-            </p>
 
             <h3 className="text-2xl font-bold text-[#0A1628] mt-10 mb-4">
               Servicios de Seguridad en Mataró

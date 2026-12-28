@@ -31,7 +31,7 @@ export default function CornellaPage() {
           
           <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <motion.div
-              initial={false}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-center max-w-3xl mx-auto"
             >
@@ -65,7 +65,7 @@ export default function CornellaPage() {
         <section className="py-20">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <motion.div
-              initial={false}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -113,7 +113,7 @@ export default function CornellaPage() {
               ].map((servicio, idx) => (
                 <motion.div
                   key={idx}
-                  initial={false}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
@@ -202,7 +202,7 @@ export default function CornellaPage() {
         <section id="contacto" className="py-20 bg-gradient-to-br from-[#0A1628] to-[#1a2642]">
           <div className="max-w-3xl mx-auto px-6 lg:px-8">
             <motion.div
-              initial={false}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"

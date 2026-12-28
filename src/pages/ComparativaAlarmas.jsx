@@ -219,7 +219,7 @@ export default function ComparativaAlarmas() {
       {/* Hero */}
       <section className="pt-32 pb-16 bg-gradient-to-br from-[#0A1628] to-[#1a2f4a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <span className="inline-block bg-[#C53030]/20 text-[#E63946] font-semibold px-4 py-2 rounded-full text-sm mb-6">
               Actualizado Marzo 2026
             </span>
@@ -267,7 +267,7 @@ export default function ComparativaAlarmas() {
             {brands.map((brand, i) => (
               <motion.div
                 key={brand.id}
-                initial={false}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 className={`relative rounded-2xl border-2 overflow-hidden ${brand.highlight ? 'border-[#E63946] shadow-xl shadow-[#E63946]/10' : 'border-gray-200'}`}
@@ -414,7 +414,7 @@ export default function ComparativaAlarmas() {
 
         {/* Cost calculator box */}
         <motion.div
-          initial={false}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-16 bg-gradient-to-r from-[#0A1628] to-[#1a2f4a] rounded-2xl p-8 md:p-12"

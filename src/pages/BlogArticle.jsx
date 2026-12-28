@@ -271,7 +271,7 @@ export default function BlogArticle() {
         <meta itemProp="image" content={article.image} />
 
         {/* Hero */}
-        <div className="storyHero27">
+        <div className="relative h-[55vh] sm:h-[65vh] overflow-hidden">
           <img
             src={article.image}
             alt={`${article.title} — Alarmas Barcelona Premium Tech Security`}
@@ -280,7 +280,7 @@ export default function BlogArticle() {
             loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/95 via-[#0A1628]/50 to-transparent" />
-          <div className="storyCopy27">
+          <div className="absolute inset-0 flex items-end">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-16 w-full">
               {/* Breadcrumb */}
               <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-white/60 text-xs mb-4">
@@ -325,26 +325,8 @@ export default function BlogArticle() {
             {/* Article body */}
             <div className="min-w-0">
               {/* Lead intro box */}
-              <div className="intro27 bg-blue-50 border-l-4 border-[#E63946] rounded-r-xl p-5 mb-10">
+              <div className="bg-blue-50 border-l-4 border-[#E63946] rounded-r-xl p-5 mb-10">
                 <p className="text-gray-700 text-lg leading-relaxed font-medium">{article.excerpt}</p>
-                {slug === 'comparativa-alarmas-espana-2026' && (
-                  <p className="mt-3 text-gray-700 leading-relaxed">
-                    Para comparar ofertas, comprueba quién será propietario del equipo, qué incluye la instalación y
-                    qué servicios tienen cuota. Si ya tienes propuestas, revisa{" "}
-                    <Link to="/BlogArticle/empresas-alarmas-barcelona" className="font-semibold text-[#9B2C2C] underline">
-                      qué preguntar a una empresa de alarmas en Barcelona
-                    </Link>.
-                  </p>
-                )}
-                {slug === 'comparativa-ajax-hikvision' && (
-                  <p className="mt-3 text-gray-700 leading-relaxed">
-                    ¿Necesitas avisos de intrusión, grabación de vídeo o ambas cosas? Puedes{" "}
-                    <Link to="/Calculadora" className="font-semibold text-[#9B2C2C] underline">
-                      estimar tu presupuesto de alarma y cámaras
-                    </Link>{" "}
-                    según el tipo de inmueble y los servicios que elijas.
-                  </p>
-                )}
               </div>
 
               {/* Content with in-content images */}

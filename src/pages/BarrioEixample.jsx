@@ -24,7 +24,7 @@ export default function BarrioEixample() {
       <section className="pt-32 pb-20 bg-gradient-to-br from-[#0A1628] to-[#1a2f4a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
-            initial={false}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -39,10 +39,6 @@ export default function BarrioEixample() {
               Protege tu vivienda o negocio en el Eixample con sistemas de seguridad. 
               Instalación en 24-48h por técnicos certificados.
             </p>
-            <div className="actions27">
-              <a className="estimate27" href="#contacto">Pedir presupuesto</a>
-              <a href="tel:+34638109947">Llamar ahora</a>
-            </div>
           </motion.div>
         </div>
       </section>

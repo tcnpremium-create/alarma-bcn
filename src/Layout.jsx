@@ -1,32 +1,21 @@
-import "./premium27.css";
-import "./platform27.css";
-import { MotionConfig } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import Camarito from "@/components/chatbot/Camarito";
+import { useHubSpotTracking } from "@/components/tracking/useHubSpotTracking";
 import MobileFloatingCTA from "@/components/landing/MobileFloatingCTA";
 import LeadFormDrawer from "@/components/landing/LeadFormDrawer";
+import ExitIntentModal from "@/components/landing/ExitIntentModal";
 import { LeadDrawerProvider, useLeadDrawer } from "@/context/LeadDrawerContext";
 import { getServiceForPath } from "@/lib/serviceByPath";
-
-function pageFamily(path) {
-  if (/^\/BlogArticle\//i.test(path)) return "story";
-  if (/^\/(Privacidad|Cookies|AvisoLegal|GuiaSeguridadBarcelona|Calculadora|Contact)$/i.test(path)) return "paper";
-  if (/^\/(AdminLeads|AreaClientes)$/i.test(path)) return "account";
-  if (/^\/(Badalona|BarrioEixample|Castelldefels|Cornella|ElPrat|Hospitalet|Mataro|SantCugat|Terrassa|Viladecans)$/i.test(path)) return "city";
-  if (/^\/(Blog|Promociones|Servicios|MapaRiesgo|ComparativaAlarmas|SobreNosotros|tecnologia)$/i.test(path)) return "catalog";
-  return path === "/" || path === "/Home" ? "home" : "service";
-}
 
 function LayoutInner({ children }) {
   const location = useLocation();
   const { open, service, closeDrawer, openDrawer } = useLeadDrawer();
-  const [camaritoOpen, setCamaritoOpen] = useState(false);
+  const [exitIntentVisible, setExitIntentVisible] = useState(false);
+  useHubSpotTracking();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    setCamaritoOpen(false);
   }, [location.pathname]);
 
   // Muchos botones de presupuesto (blog, mapa de riesgo, ciudades...) apuntan
@@ -50,15 +39,13 @@ function LayoutInner({ children }) {
   }, [openDrawer, location.pathname]);
 
   const hiddenPaths = ["/AdminLeads", "/AreaClientes"];
-  const allowContactControls = !hiddenPaths.includes(location.pathname);
-  const showFloatingCTA = allowContactControls && !open && !camaritoOpen;
+  // Se oculta también mientras el modal de recuperación de abandono está
+  // visible — dos elementos flotantes compitiendo por atención a la vez
+  // no es "elegante y sutil".
+  const showFloatingCTA = !hiddenPaths.includes(location.pathname) && !open && !exitIntentVisible;
 
   return (
-    <div className="min-h-screen site27" data-family={pageFamily(location.pathname)}>
-      <button className="skip27" onClick={()=>{
-        const heading = document.querySelector(".site27 h1");
-        if (heading) { heading.tabIndex = -1; heading.focus(); heading.scrollIntoView({block:"start"}); }
-      }}>Saltar al contenido</button>
+    <div className="min-h-screen">
       {/* El script de AdSense se cargaba aquí sin condición alguna, en cada
           página, sin esperar consentimiento — duplicaba además el mismo
           script que había en index.html. Ahora AdSense solo se carga desde
@@ -83,20 +70,17 @@ function LayoutInner({ children }) {
         ::-webkit-scrollbar-thumb:hover { background: #a1a1a1; }
       `}</style>
       {children}
-      <MobileFloatingCTA hidden={!showFloatingCTA}>
-        <Camarito open={camaritoOpen} onOpenChange={setCamaritoOpen} showLauncher={allowContactControls} />
-      </MobileFloatingCTA>
+      {showFloatingCTA && <MobileFloatingCTA />}
       <LeadFormDrawer open={open} service={service} onClose={closeDrawer} />
+      <ExitIntentModal onVisibleChange={setExitIntentVisible} />
     </div>
   );
 }
 
 export default function Layout({ children }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <LeadDrawerProvider>
+    <LeadDrawerProvider>
       <LayoutInner>{children}</LayoutInner>
     </LeadDrawerProvider>
-    </MotionConfig>
   );
 }

@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Phone, MessageCircle, Menu, X, ChevronDown } from "lucide-react";
+import { Phone, Menu, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
-import { getServiceForPath, getWhatsappMessage } from "@/lib/serviceByPath";
+import { getServiceForPath } from "@/lib/serviceByPath";
 
 const SERVICE_GROUPS = [
   {
@@ -38,38 +38,18 @@ const NAV_LINKS = [
 ];
 
 const LOGO_BLANCO = "/images/logo-premium-blanco.webp";
+const LOGO_NEGRO = "/images/logo-premium-negro.webp";
 
-export default function Navbar({ quoteService } = {}) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const mobileMenuRef = useRef(null);
   const servicesRef = useRef(null);
-  const menuToggle = useRef(null);
-  useEffect(() => {
-    if (!mobileOpen && !servicesOpen) return;
-    const escape = e => {
-      if (e.key !== "Escape") return;
-      if (mobileOpen) menuToggle.current?.focus();
-      else servicesRef.current?.querySelector("button")?.focus();
-      setServicesOpen(false);
-      setMobileOpen(false);
-      setMobileServicesOpen(false);
-    };
-    document.addEventListener("keydown", escape);
-    return () => document.removeEventListener("keydown", escape);
-  }, [mobileOpen, servicesOpen]);
   const { openDrawer } = useLeadDrawer();
   const { pathname } = useLocation();
-  const currentService = typeof quoteService === "string" && quoteService ? quoteService : getServiceForPath(pathname);
-  const whatsappHref = `https://wa.me/34638109947?text=${encodeURIComponent(getWhatsappMessage(pathname))}`;
-
-  useEffect(() => {
-    setMobileOpen(false);
-    setServicesOpen(false);
-    setMobileServicesOpen(false);
-  }, [pathname]);
+  const currentService = getServiceForPath(pathname);
 
   // Único destino de "Presupuesto" en toda la web: si la página ya tiene su
   // propio formulario embebido (id="contacto" — Sonorización, Redes,
@@ -79,7 +59,7 @@ export default function Navbar({ quoteService } = {}) {
   const handlePresupuesto = () => {
     const contactSection = document.getElementById("contacto");
     if (contactSection) {
-      contactSection.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      contactSection.scrollIntoView({ behavior: "smooth" });
     } else {
       openDrawer(currentService);
     }
@@ -94,7 +74,7 @@ export default function Navbar({ quoteService } = {}) {
   useEffect(() => {
     if (!mobileOpen) return;
     const onClick = (e) => {
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target) && !menuToggle.current?.contains(e.target)) setMobileOpen(false);
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) setMobileOpen(false);
     };
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
@@ -114,28 +94,30 @@ export default function Navbar({ quoteService } = {}) {
   return (
     <>
       <link rel="preload" as="image" href={LOGO_BLANCO} />
+      <link rel="preload" as="image" href={LOGO_NEGRO} />
 
-      <header data-nav="premium"
+      <header
         className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500 ${scrolled ? "bg-white/95 backdrop-blur-xl shadow-md border-b border-gray-100" : "bg-transparent"}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between" style={{ height: scrolled ? 64 : 80, transition: "height 0.5s ease" }}>
             {/* Logo */}
-            <a href="/" aria-label="Premium Tech Security – Volver al inicio" className="brand27">
-              <img src={LOGO_BLANCO} alt="Premium Tech Security" width={1024} height={682} fetchPriority="high" decoding="async" />
+            <a href="/" aria-label="Premium Tech Security – Volver al inicio" className="flex-shrink-0" style={{ display: "block", width: "clamp(130px, 22vw, 260px)", height: scrolled ? 64 : 80, transition: "height 0.5s ease", position: "relative" }}>
+              <img src={LOGO_BLANCO} alt="Premium Tech Security" width={1240} height={744} fetchPriority="high" decoding="async" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "left center", opacity: scrolled ? 0 : 1, transition: "opacity 0.4s ease", pointerEvents: "none" }} />
+              <img src={LOGO_NEGRO} alt="" aria-hidden="true" width={440} height={144} decoding="async" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "left center", opacity: scrolled ? 1 : 0, transition: "opacity 0.4s ease", pointerEvents: "none" }} />
             </a>
 
             {/* Desktop Nav */}
             <nav aria-label="Menú principal" className="hidden lg:flex flex-1 justify-center">
               <ul className="flex items-center gap-0.5 xl:gap-1" role="list">
-                <li><Link to="/camaras-barcelona" aria-current={pathname.startsWith("/camaras-") ? "page" : undefined} className={linkClass}>Cámaras</Link></li>
-                <li><Link to="/alarmas-barcelona" aria-current={pathname.startsWith("/alarmas-") ? "page" : undefined} className={linkClass}>Alarmas</Link></li>
+                <li key="/">
+                  <Link to="/" className={linkClass}>Inicio</Link>
+                </li>
                 <li ref={servicesRef} className="relative">
                   <button
                     type="button"
                     onClick={() => setServicesOpen((v) => !v)}
-                    aria-expanded={servicesOpen} data-active={!!currentService}
-                    aria-controls="desktop-services-menu"
+                    aria-expanded={servicesOpen}
                     className={`${linkClass} inline-flex items-center gap-1`}
                   >
                     Servicios
@@ -144,12 +126,11 @@ export default function Navbar({ quoteService } = {}) {
                   <AnimatePresence>
                     {servicesOpen && (
                       <motion.div
-                        id="desktop-services-menu"
                         initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.15 }}
-                        className="desktopServiceMenu27 absolute left-1/2 -translate-x-1/2 top-full mt-2 rounded-xl shadow-2xl border p-5 flex gap-8"
+                        className="absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-white rounded-xl shadow-2xl border border-gray-100 p-5 flex gap-8"
                         style={{ minWidth: 480 }}
                       >
                         {SERVICE_GROUPS.map((group) => (
@@ -175,19 +156,27 @@ export default function Navbar({ quoteService } = {}) {
                   </AnimatePresence>
                 </li>
                 {NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
-                  <li key={link.href}><Link to={link.href} aria-current={pathname === link.href ? "page" : undefined} className={linkClass}>{link.label}</Link></li>
+                  <li key={link.href}><Link to={link.href} className={linkClass}>{link.label}</Link></li>
                 ))}
               </ul>
             </nav>
 
-            {/* One persistent primary action, shared by mobile and desktop. */}
-            <button type="button" className="quote27" data-primary-quote onClick={() => {setMobileOpen(false);setServicesOpen(false);handlePresupuesto()}}>Presupuesto</button>
+            {/* Desktop CTA */}
+            <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
+              <a href="tel:+34638109947" aria-label="Llamar" className={`flex items-center gap-2 text-sm font-semibold transition-colors duration-300 ${scrolled ? "text-[#0A1628]" : "text-white"}`}>
+                <Phone className="w-4 h-4 text-[#E63946]" />
+                Llamar
+              </a>
+              <button onClick={handlePresupuesto} className="bg-[#C53030] hover:bg-[#9B2C2C] text-white rounded-full px-5 py-2.5 text-sm font-bold shadow-md transition-all duration-200 whitespace-nowrap">
+                Presupuesto →
+              </button>
+            </div>
+
+            {/* Mobile hamburger */}
             <button
               className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled ? "text-[#0A1628] hover:bg-gray-100" : "text-white hover:bg-white/10"}`}
-              ref={menuToggle}
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -200,23 +189,20 @@ export default function Navbar({ quoteService } = {}) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            id="mobile-navigation"
-            ref={mobileMenuRef} data-mobile-menu=""
+            ref={mobileMenuRef}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mobileNav27 fixed inset-x-0 top-[64px] z-[1001] border-b shadow-2xl lg:hidden max-h-[calc(100vh-64px)] overflow-y-auto"
+            className="fixed inset-x-0 top-[64px] z-[999] bg-white border-b border-gray-100 shadow-2xl lg:hidden max-h-[calc(100vh-64px)] overflow-y-auto"
           >
-            <nav aria-label="Navegación móvil">
+            <nav>
               <ul className="px-4 py-5 space-y-1">
                 <li>
                   <Link to="/" onClick={() => setMobileOpen(false)} className="block text-[#0A1628] font-medium py-3 px-2 rounded-lg hover:bg-gray-50 hover:text-[#E63946] transition-colors text-base">
                     Inicio
                   </Link>
                 </li>
-                <li><Link to="/camaras-barcelona" onClick={() => setMobileOpen(false)} className="block text-[#0A1628] font-semibold py-3 px-2 rounded-lg hover:bg-gray-50">Cámaras de seguridad</Link></li>
-                <li><Link to="/alarmas-barcelona" onClick={() => setMobileOpen(false)} className="block text-[#0A1628] font-semibold py-3 px-2 rounded-lg hover:bg-gray-50">Alarmas Ajax</Link></li>
                 <li>
                   <button
                     type="button"
@@ -262,13 +248,19 @@ export default function Navbar({ quoteService } = {}) {
                     </Link>
                   </li>
                 ))}
-                <li className="navContact27">
-                  <a href="tel:+34638109947" onClick={() => setMobileOpen(false)}>
-                    <Phone size={18} aria-hidden="true" /> Llamar al equipo
+                <li className="pt-4 border-t border-gray-100 mt-2">
+                  <a href="tel:+34638109947" className="flex items-center gap-2 text-[#0A1628] font-semibold py-3 px-2">
+                    <Phone className="w-4 h-4 text-[#E63946]" />
+                    Llamar
                   </a>
-                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>
-                    <MessageCircle size={18} aria-hidden="true" /> WhatsApp
-                  </a>
+                </li>
+                <li>
+                  <button
+                    onClick={() => { setMobileOpen(false); handlePresupuesto(); }}
+                    className="block w-full bg-[#C53030] hover:bg-[#9B2C2C] text-white rounded-full font-bold py-3 text-base transition-colors text-center"
+                  >
+                    Presupuesto →
+                  </button>
                 </li>
               </ul>
             </nav>
