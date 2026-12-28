@@ -69,3 +69,29 @@
   .site27 .video27 div:has(>a[href^="tel:"])>* {width:100%;padding:12px 6px!important}
   .site27 .video27>div:first-child {background:linear-gradient(100deg,#101216f5,#101216be)!important}
 }
+
+/* Product-first hero: compact mobile layout, technology texture without blocking interaction. */
+.premium27 {background-color:#101216;background-image:radial-gradient(ellipse at 85% 20%,#72232c45,transparent 58%),linear-gradient(90deg,#ff64700b 1px,transparent 1px),linear-gradient(#ff64700b 1px,transparent 1px);background-size:auto,36px 36px,36px 36px}
+.quickServices27 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 12px;align-items:start}
+.quickServices27 details {background:#191c22;border:1px solid #626874;border-radius:12px;overflow:hidden}
+.quickServices27 details[open] {border-color:#ff7179}
+.quickServices27 summary {cursor:pointer;list-style:none;font-weight:800;padding:8px}
+.quickServices27 summary::-webkit-details-marker {display:none}
+.quickServices27 img {width:100%;height:88px;object-fit:cover;border-radius:7px;display:block}
+.quickServices27 summary span {display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;font-size:15px}
+.quickServices27 details[open] summary svg {transform:rotate(180deg)}
+.quickServices27 details>div {display:grid;gap:4px;padding:0 10px 10px}
+.quickServices27 a {padding:12px 0;min-height:44px;color:white;text-decoration:underline}
+.premium27 .actions27 {margin:12px 0 0}
+@media(max-width:600px){
+  .premium27 {padding-top:96px;padding-bottom:18px}
+  .copy27 h1 {font-size:clamp(26px,7vw,34px);margin:8px 0;line-height:1.08}
+  .copy27 p {font-size:14px;line-height:1.4;margin:0}
+  .copy27 small {font-size:10px}
+  .quickServices27 {margin:12px 0 8px}
+  .quickServices27 img {height:72px}
+  .quickServices27 summary span {font-size:14px}
+  .premium27 .media27 {display:none}
+  .proof27 {margin-top:12px;padding:12px 0}
+  .guide27 {padding:28px 0}
+}
