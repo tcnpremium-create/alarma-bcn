@@ -1,0 +1,117 @@
+.camarito-launcher {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 980;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 1px solid #6f7a8a;
+  border-radius: 999px;
+  color: #eef3fa;
+  background: #101923ed;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.15;
+  box-shadow: 0 5px 20px #0003;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.camarito-launcher > svg { color: #f88796; flex-shrink: 0; }
+.camarito-launcher:hover { border-color: #fa8c99; background: #172332; }
+.camarito-camera { display: grid; flex-shrink: 0; place-items: center; width: 38px; height: 38px; color: #ff9aab; background: #ff6d8312; border: 1px solid #ff7c9433; border-radius: 11px; }
+.camarito-overlay { position: fixed; inset: 0; z-index: 11000; background: #030913b5; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: camarito-fade .16s ease both; }
+.camarito-dialog {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 11001;
+  display: flex;
+  flex-direction: column;
+  width: min(410px, calc(100vw - 36px));
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px - env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  color: #eef3fa;
+  background: #0e1621;
+  border: 1px solid #647085;
+  border-radius: 22px;
+  box-shadow: 0 24px 80px #0007;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  animation: camarito-enter .18s ease both;
+}
+.camarito-header { display: flex; flex-shrink: 0; align-items: center; gap: 11px; padding: 15px 16px; background: linear-gradient(115deg,#18212e,#111923); border-bottom: 1px solid #ffffff20; }
+.camarito-identity { flex: 1; min-width: 0; }
+.camarito-title { color: #fff; font-size: 20px; font-weight: 750; line-height: 1.25; margin: 0; letter-spacing: -.025em; }
+.camarito-description { color: #b6c1d0; font-size: 12px; line-height: 1.4; margin: 2px 0 0; }
+.camarito-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #536176; border-radius: 11px; background: #1c2838; color: #fff; cursor: pointer; }
+.camarito-close:hover { background: #29394e; }
+.camarito-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 19px 20px 16px; scrollbar-width: thin; scrollbar-color: #566a82 #101923; }
+.camarito-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; color: #a7b5c8; font-size: 10px; font-weight: 600; }
+.camarito-progress > span { display: inline-flex; gap: 5px; align-items: center; }
+.camarito-progress > span > span { display: grid; width: 18px; height: 18px; place-items: center; border: 1px solid #65758c; border-radius: 50%; font-size: 10px; }
+.camarito-progress [data-current="true"] { color: #ffb0bb; }
+.camarito-progress [data-current="true"] > span { color: #fff; background: #bc263d; border-color: #ed6a82; }
+.camarito-progress [data-complete="true"] { color: #c5d0df; }
+.camarito-progress [data-complete="true"] > span { background: #243248; }
+.camarito-question { margin: 0; color: #f4f7fc; font-size: 22px; font-weight: 750; line-height: 1.2; letter-spacing: -.035em; scroll-margin-top: 12px; }
+.camarito-question:focus { outline: none; }
+.camarito-intro { margin: 9px 0 17px; color: #b4c0d0; font-size: 13px; line-height: 1.55; }
+.camarito-options { display: grid; gap: 8px; }
+.camarito-option { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 68px; padding: 12px; border: 1px solid #3c4c62; border-radius: 12px; background: #172333; color: #eef3fa; text-align: left; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
+.camarito-option:hover { background: #242a3c; border-color: #d87187; }
+.camarito-option > svg { flex-shrink: 0; color: #f594a6; }
+.camarito-option > span { flex: 1; min-width: 0; }
+.camarito-option strong { display: block; font-size: 14px; line-height: 1.35; font-weight: 650; }
+.camarito-option small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.4; color: #b0bdcf; }
+.camarito-option .camarito-chevron { color: #a0b2ca; }
+.camarito-text-action, .camarito-back { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px 0; border: 0; color: #c5d0df; background: transparent; font-size: 12px; font-weight: 600; line-height: 1.5; cursor: pointer; text-align: left; }
+.camarito-text-action { margin-top: 9px; }
+.camarito-text-action:hover, .camarito-back:hover { color: #ffb0bb; text-decoration: underline; text-underline-offset: 3px; }
+.camarito-back { margin: -8px 0 10px; font-size: 12px; }
+.camarito-choice-label { margin: 0 0 8px; color: #ffb0bb; font-size: 12px; font-weight: 750; }
+.camarito-result-points { display: grid; gap: 13px; list-style: none; padding: 16px; margin: 0; background: #162232; border: 1px solid #35485f; border-radius: 12px; }
+.camarito-result-points li { display: flex; gap: 10px; font-size: 13px; line-height: 1.5; }
+.camarito-result-points svg { flex-shrink: 0; color: #fa93a4; margin-top: 2px; }
+.camarito-result-note { font-size: 12px; color: #aebcd0; line-height: 1.55; margin: 14px 0 18px; }
+.camarito-primary, .camarito-service-link { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 46px; padding: 11px 15px; border: 1px solid #ed6a82; border-radius: 11px; font-size: 13px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; }
+.camarito-primary { background: #bd203b; color: #fff; }
+.camarito-primary:hover { background: #d32947; }
+.camarito-service-link { margin-top: 8px; background: #172333; color: #e3ebf7; border-color: #536780; }
+.camarito-service-link:hover { border-color: #d78699; color: #ffb0bb; }
+.camarito-footer { flex-shrink: 0; padding: 10px 16px 12px; border-top: 1px solid #ffffff20; color: #a0adc0; background: #111b29; font-size: 9px; line-height: 1.5; text-align: center; }
+.camarito-footer p { margin: 7px 0 0; }
+.camarito-contact { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.camarito-contact a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px; color: #d7e2f2; border: 1px solid #35485e; border-radius: 10px; font-size: 12px; font-weight: 600; text-decoration: none; }
+.camarito-contact a:hover { background: #223247; border-color: #718ba8; }
+.camarito-contact svg { flex-shrink: 0; color: #a7c7d6; }
+.camarito-dialog :is(button, a):focus-visible, .camarito-launcher:focus-visible { outline: 3px solid #82d5e4; outline-offset: 3px; }
+.camarito-dialog button { font-family: inherit; }
+.camarito-dialog :is(button, a), .camarito-launcher { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@keyframes camarito-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes camarito-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 767px) {
+  .camarito-launcher { right: max(12px,env(safe-area-inset-right,0px)); bottom: calc(12px + env(safe-area-inset-bottom,0px)); min-height: 44px; padding: 9px 13px; font-size: 12px; }
+  .camarito-dialog { right: 10px; left: 10px; bottom: calc(10px + env(safe-area-inset-bottom,0px)); width: auto; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); border-radius: 20px; }
+  .camarito-body { padding: 17px; }
+  .camarito-progress { margin-bottom: 17px; }
+  .camarito-question { font-size: 21px; }
+}
+@media (max-height: 700px) {
+  .camarito-header { padding: 10px 14px; }
+  .camarito-body { padding: 13px 15px; }
+  .camarito-progress { margin-bottom: 13px; }
+  .camarito-intro { margin-bottom: 13px; }
+  .camarito-option { min-height: 60px; padding: 9px 11px; }
+  .camarito-footer { padding-block: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .camarito-launcher, .camarito-dialog, .camarito-overlay, .camarito-option { animation: none; transition: none; }
+  .camarito-body { scroll-behavior: auto; }
+}

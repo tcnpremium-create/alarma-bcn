@@ -1,0 +1,87 @@
+.homeService27 { position: relative; padding: clamp(42px, 6vw, 88px) 0; color: #edf4fa; background: #070a10; border-top: 1px solid #ffffff0f; }
+.homeService27--alarms { background: radial-gradient(ellipse at 85% 50%, #79d9ed07, transparent 55%), #090e16; }
+.homeService27-wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
+.homeService27-grid { display: grid; gap: 30px; align-items: start; }
+.homeService27-eyebrow { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; color: #79d9ed; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.homeService27-eyebrow > span { display: inline-flex; height: 24px; align-items: center; padding-right: 12px; border-right: 1px solid #79d9ed42; font-variant-numeric: tabular-nums; }
+.homeService27 h2 { margin: 0; color: #fff; font-size: clamp(27px, 3.2vw, 43px); font-weight: 750; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.homeService27 h2 > span { color: #a7b5c5; }
+.homeService27-description { max-width: 520px; margin: 17px 0 0; color: #aebaca; font-size: 16px; line-height: 1.65; }
+.homeService27-photo { position: relative; margin-top: 25px; overflow: hidden; border: 1px solid #ffffff16; border-radius: 12px; background: #0d1420; }
+.homeService27-photo::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(0deg, #070a10ed, #070a1000 50%); }
+.homeService27-photo > img { display: block; width: 100%; height: 220px; object-fit: cover; filter: saturate(.8); }
+.homeService27-photo--alarm > img { object-position: center; }
+.homeService27-photoLabel { position: absolute; left: 16px; bottom: 14px; z-index: 1; color: #e6f4f8; font-size: 10px; font-weight: 600; letter-spacing: .11em; }
+.homeService27-system { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 18px 0 0; list-style: none; }
+.homeService27-system li { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; color: #bcc9d6; font-size: 12px; line-height: 1.35; }
+.homeService27-system li + li { border-left: 1px solid #79d9ed2b; }
+.homeService27-system svg { flex: 0 0 auto; color: #79d9ed; }
+.homeService27-kits { min-width: 0; scroll-margin-top: 96px; }
+.homeService27-kitsHeading { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.homeService27-kitsHeading h3 { margin: 0; color: #edf4fa; font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
+.homeService27-kitsHeading > p { margin: 0; color: #9aaabd; font-size: 14px; line-height: 1.5; }
+.homeService27-kit { overflow: hidden; margin-top: 10px; border: 1px solid #ccdff421; border-radius: 12px; background: linear-gradient(120deg, #ffffff04, #ffffff01); transition: border-color .2s ease, background .2s ease; }
+.homeService27-kit--highlight { border-color: #f044525e; background: linear-gradient(120deg, #f044520c, #f0445202); }
+.homeService27-kit:has([aria-expanded="true"]) { border-color: #79d9ed70; background: #0d1420; }
+.homeService27-kitHeading { margin: 0; font: inherit; }
+.homeService27-kitToggle { display: flex; width: 100%; min-height: 96px; align-items: center; gap: 14px; padding: 18px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.homeService27-kitToggle:hover { background: #ffffff04; }
+.homeService27-kitToggle:focus-visible { outline: 2px solid #79d9ed; outline-offset: -4px; border-radius: 11px; }
+.homeService27-kitCopy { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; }
+.homeService27-badge { margin-bottom: 4px; color: #ff9ca5; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
+.homeService27-kitTitle { color: #fff; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+.homeService27-kitSubtitle { margin-top: 4px; color: #aebaca; font-size: 13px; line-height: 1.4; }
+.homeService27-price { display: flex; min-width: 92px; flex: 0 0 auto; flex-direction: column; align-items: flex-end; color: #aebaca; font-size: 10px; line-height: 1.4; }
+.homeService27-price strong { color: #edf6ff; font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; white-space: nowrap; }
+.homeService27-from { margin-bottom: 3px; font-size: 10px; }
+.homeService27-chevron { flex: 0 0 auto; color: #7e94a9; transition: transform .2s ease; }
+.homeService27-kitToggle[aria-expanded="true"] .homeService27-chevron { transform: rotate(180deg); color: #79d9ed; }
+.homeService27-panel { margin: 0 18px; padding: 16px 0 18px; border-top: 1px solid #ffffff15; }
+.homeService27-panel[hidden] { display: none; }
+.homeService27-includes { margin: 0 0 14px; color: #bdc9d6; font-size: 14px; line-height: 1.6; }
+.homeService27-items { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.homeService27-items li { display: flex; align-items: flex-start; gap: 9px; color: #d3deea; font-size: 14px; line-height: 1.5; }
+.homeService27-items svg { flex: 0 0 auto; color: #79d9ed; margin-top: 3px; }
+.homeService27 .homeService27-note { margin: 14px 0 0; color: #9aaabd; font-size: 12px; line-height: 1.6; }
+.homeService27 .homeService27-priceNote { margin-inline: 2px; }
+.homeService27 .homeService27-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; padding: 10px 15px; border: 1px solid #79d9ed65; border-radius: 7px; background: #79d9ed0c; color: #d2f3fc; font-size: 14px; font-weight: 650; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.homeService27 .homeService27-button:hover { background: #79d9ed1c; border-color: #79d9ed; }
+.homeService27 .homeService27-button:focus-visible, .homeService27 a:focus-visible { outline: 2px solid #79d9ed; outline-offset: 4px; }
+.homeService27-tech { margin: 15px 0 0; padding: 10px 12px; border-left: 2px solid #79d9ed66; background: #79d9ed08; color: #b7c8da; font-size: 12px; line-height: 1.6; }
+.homeService27 .homeService27-serviceLink { display: inline-flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; color: #d8e6f1; font-size: 14px; font-weight: 600; line-height: 1.5; text-decoration: none; }
+.homeService27-serviceLink svg { flex: 0 0 auto; color: #79d9ed; }
+.homeService27 .homeService27-serviceLink:hover { color: #79d9ed; }
+.homeService27-related { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 16px; padding-top: 10px; border-top: 1px solid #ffffff12; }
+.homeService27-related a { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: #aebaca; font-size: 12px; line-height: 1.5; text-decoration: none; }
+.homeService27-related a:hover { color: #79d9ed; }
+.homeService27-related svg { flex: 0 0 auto; color: #79d9ed; }
+@media (min-width: 900px) {
+  .homeService27-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(44px, 6vw, 100px); }
+  .homeService27-kits { padding-top: 42px; }
+}
+@media (max-width: 600px) {
+  .homeService27 { padding-block: 36px; }
+  .homeService27-wrap { width: calc(100% - 36px); }
+  .homeService27-grid { gap: 24px; }
+  .homeService27-eyebrow { margin-bottom: 11px; }
+  .homeService27-description { margin-top: 13px; line-height: 1.55; }
+  .homeService27-photo { margin-top: 19px; }
+  .homeService27-photo > img { height: 154px; }
+  .homeService27-photoLabel { left: 13px; bottom: 11px; font-size: 9px; }
+  .homeService27-system { padding-top: 14px; }
+  .homeService27-system li { flex-direction: column; gap: 6px; font-size: 11px; }
+  .homeService27 .homeService27-serviceLink { margin-top: 12px; font-size: 13px; }
+  .homeService27-kitsHeading { margin-bottom: 14px; gap: 5px; }
+  .homeService27-kitsHeading h3 { font-size: 18px; }
+  .homeService27-kitsHeading > p { font-size: 13px; }
+  .homeService27-kitToggle { min-height: 91px; padding: 13px 12px; gap: 9px; }
+  .homeService27-kitTitle { font-size: 16px; }
+  .homeService27-kitSubtitle { font-size: 12px; }
+  .homeService27-price { min-width: 77px; }
+  .homeService27-price strong { font-size: 21px; }
+  .homeService27-chevron { width: 16px; }
+  .homeService27-panel { margin-inline: 12px; }
+  .homeService27-related { display: grid; margin-top: 12px; padding-top: 6px; }
+  .homeService27-related a { min-height: 39px; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) { .homeService27-kit, .homeService27-chevron { transition: none; } }

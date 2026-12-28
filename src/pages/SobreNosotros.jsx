@@ -108,7 +108,7 @@ export default function SobreNosotros() {
       <section className="pt-32 pb-16 bg-gradient-to-br from-[#0A1628] via-[#0A1628] to-[#1a2642]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="text-center"
@@ -131,8 +131,8 @@ export default function SobreNosotros() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
               <div className="inline-flex items-center gap-2 bg-[#C53030]/10 rounded-full px-4 py-2 mb-6">
@@ -154,17 +154,17 @@ export default function SobreNosotros() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative"
             >
               <img
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
-                alt="Equipo Premium Tech Security"
+                src="/images/camara-domo.jpeg"
+                alt="Detalle de una cámara de videovigilancia"
                 loading="lazy"
                 decoding="async"
-                className="rounded-2xl shadow-2xl"
+                className="w-full aspect-[4/3] object-cover rounded-2xl shadow-2xl"
               />
             </motion.div>
           </div>
@@ -175,7 +175,7 @@ export default function SobreNosotros() {
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-16"
@@ -192,7 +192,7 @@ export default function SobreNosotros() {
             {razones.map((razon, index) => (
               <motion.div
                 key={razon.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -224,7 +224,7 @@ export default function SobreNosotros() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-16"
@@ -243,7 +243,7 @@ export default function SobreNosotros() {
               return (
                 <motion.div
                   key={servicio.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -267,7 +267,7 @@ export default function SobreNosotros() {
       <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -291,7 +291,7 @@ export default function SobreNosotros() {
       <section className="py-20 bg-gradient-to-br from-[#0A1628] to-[#1a2642]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -310,8 +310,8 @@ export default function SobreNosotros() {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* Mapa */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="h-[400px] sm:h-[500px] lg:h-[600px] w-full"
             >
@@ -320,8 +320,8 @@ export default function SobreNosotros() {
 
             {/* Info de contacto */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="space-y-6"
             >

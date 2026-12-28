@@ -33,6 +33,30 @@ const ZONES = [
   { to: "/BarrioEixample", label: "Eixample" },
 ];
 
+// Casos orientativos, sin atribuirlos a instalaciones o clientes concretos.
+const PROJECTS = {
+  "/camaras-sabadell": {
+    title: "Videovigilancia para comunidades de vecinos en Sabadell",
+    text: "Para llevar una propuesta a la junta, separa el presupuesto del portal y el del garaje. Una entrada con dos rampas y un paso peatonal plantea necesidades distintas a las de un único acceso. Anota también si hay un grabador que se pueda revisar y quién necesitará consultar las imágenes.",
+    alarm: "/alarmas-sabadell",
+  },
+  "/camaras-girona": {
+    title: "Cámaras para una segunda residencia en la Costa Brava",
+    text: "Si pasas temporadas fuera, distingue la grabación en la vivienda de la consulta a distancia. Para valorar el acceso desde el móvil, indica si mantienes activa la conexión a internet todo el año y qué entradas quieres consultar.",
+    alarm: "/alarmas-girona",
+  },
+  "/camaras-tarragona": {
+    title: "Videovigilancia para comercios de Tarragona y la Costa Daurada",
+    text: "Si tu local cambia de horario en temporada alta, anota quién abre y cierra en cada turno. Distingue la zona de venta de la entrada de mercancías y decide quién necesita ver el directo y quién debe consultar grabaciones.",
+    alarm: "/alarmas-tarragona",
+  },
+  "/camaras-lleida": {
+    title: "Cámaras para fincas y naves en Lleida",
+    text: "Si la entrada de la finca queda lejos de la nave, indica la distancia aproximada y dónde hay alimentación eléctrica. Si dependes de una conexión móvil, conviene valorar la cobertura en el punto de instalación antes de elegir el equipo.",
+    alarm: "/alarmas-lleida",
+  },
+};
+
 const GUIDES = [
   { to: "/BlogArticle/camaras-ip-barcelona-2026", title: "Cámaras IP en Barcelona: todo lo que necesitas saber en 2026" },
   { to: "/BlogArticle/videovigilancia-empresas-barcelona", title: "Videovigilancia para empresas en Barcelona: guía 2026" },
@@ -43,6 +67,7 @@ const GUIDES = [
 
 export default function CameraLocalSections({ city, currentPath, onRequestQuote }) {
   const zones = ZONES.filter((z) => z.to !== currentPath);
+  const project = PROJECTS[currentPath];
 
   return (
     <>
@@ -58,6 +83,18 @@ export default function CameraLocalSections({ city, currentPath, onRequestQuote 
             disco duro propio y app en tu móvil. Trabajamos para viviendas, comercios, oficinas y comunidades de
             vecinos, con presupuesto gratis y sin cuotas mensuales.
           </p>
+          {project && (
+            <div className="mb-6 max-w-3xl border-l-2 border-red-400 pl-5 text-slate-200">
+              <h3 className="mb-2 text-xl font-bold text-white">{project.title}</h3>
+              <p className="leading-relaxed">{project.text}</p>
+              <p className="mt-3 leading-relaxed">
+                Si también quieres recibir un aviso de intrusión, consulta la{" "}
+                <Link to={project.alarm} className="font-semibold text-white underline underline-offset-4">
+                  instalación de alarmas en {city}
+                </Link>.
+              </p>
+            </div>
+          )}
           {(city === "Barcelona" || city === "Sabadell") && (
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 15, lineHeight: 1.7, margin: "0 0 24px", maxWidth: 720 }}>
               ¿Tu comunidad necesita renovar también el portero automático? Consulta nuestras soluciones de{" "}

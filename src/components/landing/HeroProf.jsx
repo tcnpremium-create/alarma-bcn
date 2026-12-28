@@ -1,262 +1,59 @@
-import React, { useEffect, useState } from "react";
-import { Phone, ShieldCheck, MessageCircle } from "lucide-react";
-import { useLeadDrawer } from "@/context/LeadDrawerContext";
+import React, { useState } from "react";
+import { ArrowDown, ArrowUpRight, Camera, ShieldCheck, Smartphone, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
 import { businessStats } from "@/lib/businessStats";
+import "./heroExperience27.css";
 
-const SLIDES = [
-  {
-    img: "/images/camaras-variedad-exterior.webp",
-    pos: "center center",
-    badge: "Cámaras de seguridad",
-    h1a: "Instalación de Alarmas y Cámaras",
-    h1b: "en Barcelona",
-    sub: "Instalamos alarmas Ajax y cámaras Hikvision y Dahua para viviendas, negocios y comunidades. Control desde tu móvil y presupuesto gratuito.",
-  },
-  {
-    img: "/images/hero-intruder.jpeg",
-    pos: "65% center",
-    badge: "Barcelona y área metropolitana",
-    h1a: "Alarmas y cámaras",
-    h1b: "sin cuotas mensuales",
-    sub: "Instalamos alarmas Ajax y cámaras con aviso directo a tu móvil. Sin permanencia y sin cuotas por el sistema.",
-  },
-  {
-    img: "/images/hero-ajax.jpeg",
-    pos: "center center",
-    badge: "Alarmas Ajax",
-    h1a: "Alarmas para casa y negocio",
-    h1b: "en Barcelona",
-    sub: "Instalamos y configuramos tu alarma Ajax. Cuando salta, te avisa al móvil. Con o sin conexión a central receptora: lo eliges tú.",
-  },
+const SYSTEMS = [
+  { id: "cameras", number: "01", title: "Cámaras de seguridad", short: "Cámaras CCTV", caption: "Ve lo que ocurre", icon: Camera, anchor: "#camaras-kits", path: "/camaras-barcelona", description: "Consulta tus cámaras desde el móvil y revisa las grabaciones. Diseñamos la cobertura para tu vivienda, negocio, comunidad o parking.", link: "Explorar cámaras", kits: "Ver los kits de cámaras" },
+  { id: "alarms", number: "02", title: "Alarmas Ajax", short: "Alarmas Ajax", caption: "Recibe los avisos", icon: ShieldCheck, anchor: "#alarmas-kits", path: "/alarmas-barcelona", description: "Detectores, avisos y control desde la app. Preparamos la configuración para tu espacio, con o sin conexión a central receptora.", link: "Explorar alarmas", kits: "Ver los kits de alarmas" },
 ];
 
-export default function HeroProf() {
-  const [active, setActive] = useState(0);
-  const { openDrawer } = useLeadDrawer();
-
-  useEffect(() => {
-    const id = setInterval(() => setActive(i => (i + 1) % SLIDES.length), 5500);
-    return () => clearInterval(id);
-  }, []);
-
+export default function HeroProf({ onSelectService }) {
+  const [active, setActive] = useState("cameras");
+  const cameras = active === "cameras";
   return (
-    <section style={{ position: "relative", overflow: "hidden", minHeight: "100vh", background: "#020609" }}>
-      <style>{`
-        @keyframes hero-fade-in {
-          from { opacity: 0; transform: translateY(18px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes hero-kenburns {
-          0% { transform: scale(1.02) translate3d(0,0,0); }
-          50% { transform: scale(1.09) translate3d(-1.2%, -0.5%, 0); }
-          100% { transform: scale(1.04) translate3d(0.8%, 0.4%, 0); }
-        }
-        @keyframes badge-pulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(229,62,62,0.3); }
-          50%       { box-shadow: 0 0 0 8px rgba(229,62,62,0); }
-        }
-        .hero-dot-btn { transition: all 0.3s ease; }
-        .hero-cta-glow { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .hero-cta-glow::after {
-          content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
-          background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-          transform: skewX(-20deg);
-        }
-        .hero-cta-glow:hover::after { animation: hero-shine 0.9s ease; }
-        @keyframes hero-shine { from { left: -75%; } to { left: 125%; } }
-        @media (max-width: 640px) {
-          .hero-content-inner { padding: 100px 16px 80px !important; }
-        }
-      `}</style>
-
-      {/* Slide images — stacked, crossfade */}
-      {SLIDES.map((s, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute", inset: 0, zIndex: 1,
-            transition: "opacity 1.4s ease",
-            opacity: active === i ? 1 : 0,
-          }}
-        >
-          <img
-            src={s.img}
-            alt=""
-            aria-hidden="true"
-            style={{
-              position: "absolute", inset: 0, width: "100%", height: "100%",
-              objectFit: "cover", objectPosition: s.pos,
-              animation: active === i ? "hero-kenburns 7s ease-in-out both" : "none",
-              willChange: "transform"
-            }}
-          />
+    <section className="premium27 heroStage27" aria-labelledby="home-title" data-visual={active}>
+      <div className="heroAmbient27" aria-hidden="true" />
+      <div className="wrap27 heroGrid27">
+        <div className="heroCopy27">
+          <p className="heroEyebrow27"><span aria-hidden="true" /> Instalación profesional</p>
+          <h1 id="home-title">Cámaras y alarmas <span>en Barcelona.</span></h1>
+          <p className="heroIntro27">Tu espacio, bajo control. Diseñamos e instalamos la seguridad que necesitas.</p>
         </div>
-      ))}
-
-      {/* Left gradient overlay */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(90deg, rgba(2,6,9,0.93) 0%, rgba(2,6,9,0.80) 38%, rgba(2,6,9,0.45) 65%, rgba(2,6,9,0.12) 100%)" }} />
-      {/* Bottom vignette */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(to top, rgba(6,14,26,0.9) 0%, transparent 30%)" }} />
-
-      {/* Glow sutil de marca — sin rejilla técnica ni patrones que compitan
-          con la fotografía */}
-      <div style={{ position: "absolute", top: "15%", left: "5%", width: 480, height: 480, borderRadius: "50%", background: "radial-gradient(circle, rgba(229,62,62,0.08) 0%, transparent 70%)", zIndex: 2, pointerEvents: "none" }} />
-
-      {/* Content */}
-      <div
-        className="hero-content-inner"
-        style={{ position: "relative", zIndex: 10, maxWidth: 1200, margin: "0 auto", padding: "160px 24px 100px" }}
-      >
-        <div style={{ maxWidth: 620 }}>
-          {/* Badge */}
-          <div
-            key={`badge-${active}`}
-            style={{
-              display: "inline-flex", alignItems: "center", gap: 8,
-              marginBottom: 24 }}
-          >
-            <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#C53030", display: "inline-block", flexShrink: 0 }} />
-            <span style={{ color: "#FCA5A5", fontSize: 13, fontWeight: 600, }}>
-              {SLIDES[active].badge}
-            </span>
-          </div>
-
-          {/* Headline */}
-          <h1
-            key={`h1-${active}`}
-            style={{
-              fontWeight: 900, lineHeight: 1.08, margin: "0 0 18px",
-              fontSize: "clamp(2rem, 6vw, 3.8rem)", letterSpacing: "-0.03em",
-              animation: "hero-fade-in 0.8s ease 0.1s both",
-            }}
-          >
-            <span style={{ color: "#FFFFFF", display: "block" }}>{SLIDES[active].h1a}</span>
-            <span style={{ display: "block", color: "#E53E3E" }}>
-              {SLIDES[active].h1b}
-            </span>
-          </h1>
-
-          {/* Subtext */}
-          <p
-            key={`sub-${active}`}
-            style={{
-              color: "rgba(255,255,255,0.62)", fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
-              lineHeight: 1.7, maxWidth: 480, margin: "0 0 36px",
-              animation: "hero-fade-in 0.8s ease 0.2s both",
-            }}
-          >
-            {SLIDES[active].sub}
-          </p>
-
-          {/* Confianza — texto plano, sin caja: instaladores homologados */}
-          <div style={{
-            display: "flex", alignItems: "flex-start", gap: 8,
-            marginBottom: 28, maxWidth: 460,
-            animation: "hero-fade-in 0.8s ease 0.25s both",
-          }}>
-            <ShieldCheck size={16} color="#E53E3E" style={{ flexShrink: 0, marginTop: 2 }} />
-            <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 14, fontWeight: 400, lineHeight: 1.55 }}>
-              Instalamos en Barcelona y área metropolitana, normalmente en 24-48h.
-            </span>
-          </div>
-
-          {/* Cifras clave — solo las 3 que importan de un vistazo */}
-          <div style={{ display: "flex", gap: 32, marginBottom: 36, flexWrap: "wrap", animation: "hero-fade-in 0.8s ease 0.3s both" }}>
-            {[
-              { val: businessStats.installTimeframe, label: "Instalación" },
-              { val: `${businessStats.warrantyYears} años`, label: "Garantía" },
-              { val: `★ ${businessStats.googleRating}`, label: "En Google" },
-            ].map(s => (
-              <div key={s.val}>
-                <div style={{ fontSize: "clamp(1.2rem, 2.5vw, 1.7rem)", fontWeight: 900, color: "#fff", lineHeight: 1 }}>{s.val}</div>
-                <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4, fontWeight: 500 }}>{s.label}</div>
+        <div className="heroVisual27" aria-hidden="true">
+          <img key={active} className="heroOptics27" src={cameras ? "/images/pts-optics-2027.webp" : "/images/hero-ajax.jpeg"} alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
+          <div className="heroVisualFrame27"><span>{cameras ? "01 / CCTV" : "02 / AJAX"}</span></div>
+          <span key={"glint-" + active} className="heroGlint27" />
+          <div className="heroVisualLabel27"><span /> {cameras ? "Óptica. Precisión. Control." : "Detección. Avisos. Control."}</div>
+          <span className="heroVisualNote27">{cameras ? "Composición visual" : "Ecosistema Ajax"}</span>
+        </div>
+        <div className="heroSystems27" aria-label="Explora tu sistema de seguridad">
+          {SYSTEMS.map(({ icon: Icon, ...item }) => (
+            <details className="heroSystem27" key={item.id} name="home-security-services" onToggle={event => {
+              if (event.currentTarget.open) {
+                setActive(item.id);
+                onSelectService?.(item.id === "cameras" ? "Cámaras de seguridad" : "Alarma");
+              }
+            }}>
+              <summary aria-label={item.title}>
+                <span className="heroSystemTop27"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /><span>{item.number}</span></span>
+                <h2>{item.short}</h2>
+                <span className="heroSystemCaption27">Kits y opciones<ArrowDown size={17} aria-hidden="true" /></span>
+              </summary>
+              <div className="heroSystemDetails27">
+                <p>{item.description}</p>
+                <a href={item.anchor}>{item.kits}<ArrowDown size={16} aria-hidden="true" /></a>
+                <Link to={item.path}>{item.link}<ArrowUpRight size={16} aria-hidden="true" /></Link>
               </div>
-            ))}
-          </div>
-
-          {/* Mensaje comercial principal: servicio + ubicación + confianza */}
-          <p style={{ color: "rgba(255,255,255,0.72)", fontSize: 13, fontWeight: 700, margin: "-14px 0 22px" }}>
-            Sin permanencia · Presupuesto gratuito · Barcelona y Catalunya
-          </p>
-
-          {/* CTAs */}
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 28, animation: "hero-fade-in 0.8s ease 0.4s both" }}>
-            <button
-              onClick={() => openDrawer()}
-              className="hero-cta-glow"
-              style={{
-                background: "#C53030", color: "#fff", border: "none",
-                borderRadius: 8, padding: "15px 32px", fontSize: 15, fontWeight: 800, cursor: "pointer",
-                                position: "relative", overflow: "hidden", display: "inline-block",
-              }}
-            >
-              Solicitar presupuesto gratis →
-            </button>
-            <a
-              href="tel:+34638109947"
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
-                color: "#fff", border: "1.5px solid rgba(255,255,255,0.2)",
-                borderRadius: 8, padding: "15px 24px", fontSize: 15, fontWeight: 700, textDecoration: "none",
-                background: "transparent",
-              }}
-            >
-              <Phone size={16} /> Llamar ahora
-            </a>
-            <a
-              href="https://wa.me/34638109947?text=Hola%2C%20quiero%20un%20presupuesto%20para%20un%20sistema%20de%20seguridad."
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
-                color: "#fff", border: "1.5px solid rgba(255,255,255,0.2)",
-                borderRadius: 8, padding: "15px 24px", fontSize: 15, fontWeight: 700, textDecoration: "none",
-                background: "transparent",
-              }}
-            >
-              <MessageCircle size={16} /> WhatsApp
-            </a>
-          </div>
-
-          {/* Google reviews badge */}
-          <a
-            href="https://share.google/trjJFOqRhcldWdEbg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: "inline-flex", alignItems: "center", gap: 8,
-              background: "transparent",
-              border: "1px solid rgba(255,255,255,0.12)", borderRadius: 100, padding: "8px 18px",
-              textDecoration: "none", animation: "hero-fade-in 0.8s ease 0.5s both",
-            }}
-          >
-            <span style={{ color: "#FBBF24", fontWeight: 700, fontSize: 14 }}>★ {businessStats.googleRating}</span>
-            <span style={{ color: "rgba(255,255,255,0.55)", fontSize: 12 }}>Reseñas en Google</span>
-            <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 12 }}>Ver →</span>
-          </a>
+            </details>
+          ))}
         </div>
       </div>
-
-      {/* Slide dot indicators */}
-      <div style={{
-        position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)",
-        display: "flex", gap: 0, zIndex: 10,
-      }}>
-        {SLIDES.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setActive(i)}
-            className="hero-dot-btn"
-            aria-label={`Slide ${i + 1}`}
-            style={{
-              // Punto visible de 8 px con zona táctil de 24 px (WCAG 2.5.8)
-              width: active === i ? 24 : 8, height: 8, borderRadius: 4,
-              background: active === i ? "#E53E3E" : "rgba(255,255,255,0.25)",
-              backgroundClip: "content-box", boxSizing: "content-box",
-              border: "none", cursor: "pointer", padding: 8,
-            }}
-          />
-        ))}
+      <div className="wrap27 heroTrust27">
+        <span><MapPin size={15} aria-hidden="true" /> Barcelona y área metropolitana</span>
+        <span><Smartphone size={15} aria-hidden="true" /> Configuración y puesta en marcha</span>
+        <a href={businessStats.mapsUrl}>Opiniones de clientes<ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
     </section>
   );

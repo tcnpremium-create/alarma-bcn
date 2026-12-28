@@ -119,44 +119,56 @@ async function main() {
     process.exit(1);
   }
 
-  const browser = await chromium.launch({ executablePath: CHROMIUM_PATH });
+  let browser;
   const results = [];
 
-  for (const route of routes) {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    const url = BASE + route;
-    let status = 'ok';
-    let title = '';
-    let h1 = '';
-    try {
-      await page.goto(url, { waitUntil: 'load', timeout: 20000 });
-      // Espera a que Helmet + React hayan montado contenido real.
-      await page.waitForFunction(
-        () => {
-          const h1el = document.querySelector('h1');
-          return document.title && document.title.length > 5 && h1el && h1el.textContent.trim().length > 0;
-        },
-        { timeout: 8000 }
-      ).catch(() => { status = 'sin-h1-o-title-a-tiempo'; });
+  try {
+    browser = await chromium.launch({ executablePath: CHROMIUM_PATH });
+    for (const route of routes) {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      const url = BASE + route;
+      let status = 'ok';
+      let title = '';
+      let h1 = '';
+      try {
+        await page.goto(url, { waitUntil: 'load', timeout: 20000 });
+        // Espera contenido real y visible. Un H1 dentro de un contenedor con
+        // opacity:0 no sirve como primera respuesta HTML sin JavaScript.
+        await page.waitForFunction(
+          () => {
+            const h1el = document.querySelector('h1');
+            if (!document.title || document.title.trim().length <= 5 || !h1el?.textContent?.trim()) return false;
+            const box = h1el.getBoundingClientRect();
+            if (!box.width || !box.height) return false;
+            for (let el = h1el; el; el = el.parentElement) {
+              const style = getComputedStyle(el);
+              if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < 0.99) return false;
+            }
+            return true;
+          },
+          null,
+          { timeout: 8000 }
+        ).catch(() => { status = 'sin-h1-visible-o-title-a-tiempo'; });
 
-      // Pequeño margen para que terminen de montar secciones cercanas al fold.
-      await page.waitForTimeout(300);
+        // Pequeño margen para que terminen de montar secciones cercanas al fold.
+        await page.waitForTimeout(300);
 
-      title = await page.title();
-      h1 = await page.evaluate(() => document.querySelector('h1')?.textContent?.trim() || '');
+        title = await page.title();
+        h1 = await page.evaluate(() => document.querySelector('h1')?.textContent?.trim() || '');
 
-      const html = await page.content();
-      const filename = routeToFilename(route);
-      writeFileSync(path.join(OUT_DIR, filename), html);
-    } catch (e) {
-      status = 'error: ' + e.message.split('\n')[0];
+        const html = await page.content();
+        const filename = routeToFilename(route);
+        writeFileSync(path.join(OUT_DIR, filename), html);
+      } catch (e) {
+        status = 'error: ' + e.message.split('\n')[0];
+      }
+      results.push({ route, status, title, h1 });
+      await page.close();
     }
-    results.push({ route, status, title, h1 });
-    await page.close();
+  } finally {
+    try { await browser?.close(); }
+    finally { killPreview(preview); }
   }
-
-  await browser.close();
-  killPreview(preview);
 
   const ok = results.filter((r) => r.status === 'ok' && r.title && r.h1);
   const bad = results.filter((r) => !(r.status === 'ok' && r.title && r.h1));

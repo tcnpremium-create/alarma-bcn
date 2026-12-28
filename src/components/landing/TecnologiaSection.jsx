@@ -41,7 +41,7 @@ export default function TecnologiaSection() {
   return (
     <section id="tecnologia" className="py-20 lg:py-28" style={{ backgroundColor: "#0A0A1A" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-14">
+        <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-14">
           <span className="text-sm font-semibold" style={{ color: "#F87171" }}>Tecnología</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-5 mb-4">Qué equipos instalamos</h1>
           <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">Cámaras, alarmas y control de accesos de Hikvision, Dahua y Ajax</p>
@@ -49,7 +49,7 @@ export default function TecnologiaSection() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {CARDS.map((card, i) => (
-            <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
+            <motion.div key={i} custom={i} initial={false} whileInView="visible" viewport={{ once: true }} variants={fadeUp}
               className="relative rounded-2xl overflow-hidden group cursor-pointer"
               style={{ height: 380 }}
             >

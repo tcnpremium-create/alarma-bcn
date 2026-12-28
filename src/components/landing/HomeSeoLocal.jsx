@@ -8,9 +8,22 @@ import { MapPin } from "lucide-react";
 const ZONES = [
   "Barcelona", "Eixample", "Gràcia", "Sarrià-Sant Gervasi", "Sants-Montjuïc",
   "Les Corts", "Hospitalet de Llobregat", "Badalona", "Cornellà", "Esplugues",
-  "Sant Cugat", "Castelldefels", "Gavà", "Terrassa", "Sabadell",
+  "Sant Cugat", "Castelldefels", "Gavà", "Viladecans", "El Prat de Llobregat", "Terrassa", "Sabadell",
   "Mataró", "Granollers", "Girona", "Tarragona", "Lleida",
 ];
+
+const LOCAL_ROUTES = new Map([
+  ["Eixample", "/BarrioEixample"],
+  ["Hospitalet de Llobregat", "/Hospitalet"],
+  ["Badalona", "/Badalona"],
+  ["Cornellà", "/Cornella"],
+  ["Sant Cugat", "/SantCugat"],
+  ["Castelldefels", "/Castelldefels"],
+  ["Viladecans", "/Viladecans"],
+  ["El Prat de Llobregat", "/ElPrat"],
+  ["Terrassa", "/Terrassa"],
+  ["Mataró", "/Mataro"],
+]);
 
 const LOCAL_PAGES = [
   { text: "Cámaras de Seguridad en Barcelona", to: "/camaras-barcelona" },
@@ -46,16 +59,17 @@ export default function HomeSeoLocal() {
 
         {/* Localidades — lista única */}
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8, marginBottom: 36 }}>
-          {ZONES.map((zone) => (
-            <span key={zone} style={{
-              display: "inline-flex", alignItems: "center",
-              background: "#fff", border: "1px solid #E5E7EB",
-              borderRadius: 20, padding: "7px 16px",
-              color: "#374151", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap",
-            }}>
-              {zone}
-            </span>
-          ))}
+          {ZONES.map((zone) => {
+            const route = LOCAL_ROUTES.get(zone);
+            const chip = "inline-flex min-h-11 items-center rounded-full border border-gray-200 bg-white px-4 text-[13px] font-semibold";
+            return route ? (
+              <Link key={zone} to={route} className={`${chip} text-[#9B2C2C] underline underline-offset-4 hover:border-red-700`}>
+                {zone}
+              </Link>
+            ) : (
+              <span key={zone} className={`${chip} text-gray-700`}>{zone}</span>
+            );
+          })}
         </div>
 
         {/* Enlaces a páginas locales diferenciadas */}

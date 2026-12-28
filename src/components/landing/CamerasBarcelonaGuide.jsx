@@ -98,7 +98,9 @@ export default function CamerasBarcelonaGuide({ onRequestQuote }) {
         <div className="max-w-5xl mx-auto">
           <h2 style={h2}>Instalación de cámaras de seguridad en Barcelona para cada tipo de cliente</h2>
           <p style={lead}>
-            Cada instalación empieza por una visita o una conversación para entender qué quieres ver y grabar. Estos son los casos más habituales en Barcelona y su área metropolitana.
+            Cada instalación empieza por una visita o una conversación para entender qué quieres ver y grabar.
+            Para comparar presupuestos, pide el desglose de cámaras por zona, el recorrido del cableado,
+            la capacidad del grabador y la configuración del acceso desde el móvil.
           </p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {SEGMENTS.map(({ id, Icon, title, text, points, link }) => (
@@ -147,7 +149,9 @@ export default function CamerasBarcelonaGuide({ onRequestQuote }) {
             </a>
           </div>
           <p style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, margin: "16px 0 0" }}>
-            También instalamos en <Link to="/Hospitalet" style={{ color: "#F87171" }}>L'Hospitalet</Link> y <Link to="/camaras-sabadell" style={{ color: "#F87171" }}>Sabadell</Link>.
+            También instalamos en <Link to="/Hospitalet" style={{ color: "#F87171" }}>L'Hospitalet</Link>,{" "}
+            <Link to="/camaras-sabadell" style={{ color: "#F87171" }}>Sabadell</Link> y{" "}
+            <Link to="/Mataro" style={{ color: "#F87171" }}>Mataró</Link>.
           </p>
         </div>
       </section>

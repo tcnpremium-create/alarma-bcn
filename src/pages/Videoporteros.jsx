@@ -107,7 +107,7 @@ export default function Videoporteros() {
       <Navbar />
 
       {/* ── HERO (imagen real de instalación de fondo) ── */}
-      <section style={{
+      <section className="video27" style={{
         position: "relative", overflow: "hidden", minHeight: "72vh",
         backgroundImage: "url('/images/bticino-videoportero.jpeg')",
         backgroundSize: "cover", backgroundPosition: "center 20%",
@@ -132,11 +132,6 @@ export default function Videoporteros() {
           <p style={{ color: "#CBD5E0", fontSize: 16, lineHeight: 1.75, marginTop: 14, maxWidth: 560 }}>
             Instalamos o sustituimos videoporteros de dos hilos o IP para viviendas, comunidades y empresas de Barcelona. Revisamos el cableado existente y configuramos la app móvil cuando el equipo lo permite.
           </p>
-          <div style={{ display: "flex", gap: 28, marginTop: 24, paddingTop: 20, paddingBottom: 20, borderTop: "1px solid rgba(255,255,255,0.15)", flexWrap: "wrap" }}>
-            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.googleRating}★</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Valoración en Google ({businessStats.googleReviewCount} reseñas)</div></div>
-            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.installTimeframe}</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Plazo de instalación</div></div>
-            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>3 años</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Garantía</div></div>
-          </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
             <button onClick={openQuote} style={{ backgroundColor: "#C53030", color: "#fff", fontWeight: 800, fontSize: 16, borderRadius: 50, padding: "16px 28px", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
               Solicitar presupuesto gratis <ChevronRight className="w-5 h-5" />
@@ -145,6 +140,12 @@ export default function Videoporteros() {
               📞 638 10 99 47
             </a>
           </div>
+          <div style={{ display: "flex", gap: 28, marginTop: 24, paddingTop: 20, paddingBottom: 20, borderTop: "1px solid rgba(255,255,255,0.15)", flexWrap: "wrap" }}>
+            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.googleRating}★</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Valoración en Google ({businessStats.googleReviewCount} reseñas)</div></div>
+            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>{businessStats.installTimeframe}</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Plazo de instalación</div></div>
+            <div><div style={{ fontSize: 26, fontWeight: 900, color: "#E53E3E" }}>3 años</div><div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>Garantía</div></div>
+          </div>
+
 
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 8, marginTop: 32,
@@ -154,6 +155,40 @@ export default function Videoporteros() {
             <span style={{ fontSize: 13, color: "#FC8181", fontWeight: 600, }}>Instalación real</span>
             <span style={{ fontSize: 12, color: "#94A3B8" }}>BTicino Classe 300 · Barcelona</span>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cambio-videoportero" className="bg-white px-5 py-12">
+        <div className="max-w-4xl mx-auto">
+          <h2 id="cambio-videoportero" className="text-2xl font-black text-[#0A1628]">
+            ¿Qué hay que revisar antes de cambiar el portero automático?
+          </h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-gray-700">
+            Para pedir presupuesto, indica cuántas entradas tiene el edificio y si la llamada llega a una vivienda o a toda la comunidad.
+            Si conoces la marca del equipo actual, también nos ayuda a comprobar la compatibilidad.
+          </p>
+          <dl className="grid gap-6 mt-6 sm:grid-cols-2">
+            <div className="border-l-2 border-[#C53030] pl-4">
+              <dt className="font-bold text-[#0A1628]">Quiero cambiar el monitor de mi piso</dt>
+              <dd className="mt-2 text-gray-700 leading-relaxed">
+                Antes de elegir la pantalla hay que identificar la placa del portal y el sistema del edificio.
+                Si quieres contestar desde el móvil, revisamos qué modelos admiten esa función.
+              </dd>
+            </div>
+            <div className="border-l-2 border-[#C53030] pl-4">
+              <dt className="font-bold text-[#0A1628]">Vamos a renovar el portal de la comunidad</dt>
+              <dd className="mt-2 text-gray-700 leading-relaxed">
+                Cuenta las viviendas y locales que necesitan terminal. Pide que la propuesta detalle la placa,
+                los monitores, el abrepuertas y qué parte del cableado se puede aprovechar.
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-6 leading-relaxed text-gray-700">
+            Para preparar la reunión de vecinos, consulta también la{" "}
+            <Link to="/BlogArticle/alarmas-comunidades-vecinos" className="font-semibold text-[#9B2C2C] underline underline-offset-4">
+              guía de seguridad para comunidades
+            </Link>.
+          </p>
         </div>
       </section>
 

@@ -194,7 +194,7 @@ export default function MapaRiesgo() {
       {/* Hero */}
       <section className="pt-32 pb-16 bg-gradient-to-br from-[#0A1628] to-[#1a2f4a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="text-center">
             <span className="inline-flex items-center gap-2 bg-red-500/20 text-red-400 font-semibold px-4 py-2 rounded-full text-sm mb-6">
               <AlertTriangle className="w-4 h-4" />
               Guía orientativa · No es una estadística oficial
@@ -246,7 +246,7 @@ export default function MapaRiesgo() {
               return (
                 <motion.div
                   key={barrio.id}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                   onClick={() => setSelected(selected === barrio.id ? null : barrio.id)}
@@ -342,6 +342,10 @@ export default function MapaRiesgo() {
               <a href="https://mossos.gencat.cat/ca/els_mossos_desquadra/indicadors_i_qualitat/dades_obertes/Visors_altres_dades/visor-de-dades/" target="_blank" rel="noopener noreferrer" className="mt-4 block font-semibold text-[#C53030] underline">Visor de Mossos d'Esquadra →</a>
               <Link to="/alarmas-barcelona" className="mt-4 block font-semibold text-[#0A1628] underline">Instalación de alarmas en Barcelona →</Link>
               <Link to="/camaras-barcelona" className="mt-3 block font-semibold text-[#0A1628] underline">Instalación de cámaras en Barcelona →</Link>
+                <p className="mt-4 text-sm leading-relaxed text-gray-700">
+                  ¿Quieres identificar a las visitas antes de abrir el portal? Consulta las opciones de{" "}
+                  <Link to="/videoporteros" className="font-semibold text-[#9B2C2C] underline">videoporteros para pisos y comunidades</Link>.
+                </p>
             </div>
 
             {/* CTA */}
@@ -363,7 +367,7 @@ export default function MapaRiesgo() {
 
         {/* How alarms reduce theft */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-16 bg-[#0A1628] rounded-2xl p-8 md:p-12"

@@ -23,16 +23,17 @@ export default function AreaClientes() {
 
   const checkAuth = async () => {
     try {
+      if (!base44.auth?.isAuthenticated) return;
       const isAuth = await base44.auth.isAuthenticated();
       if (!isAuth) {
-        base44.auth.redirectToLogin(window.location.href);
+        await base44.auth?.redirectToLogin?.(window.location.href);
         return;
       }
       const userData = await base44.auth.me();
       setUser(userData);
     } catch (error) {
       console.error('Error auth:', error);
-      base44.auth.redirectToLogin(window.location.href);
+      setUser(null);
     } finally {
       setLoading(false);
     }
@@ -50,6 +51,28 @@ export default function AreaClientes() {
           <p className="text-gray-600">Cargando...</p>
         </div>
       </div>
+    );
+  }
+
+  // No montar las pestañas privadas sin una sesión confirmada.
+  if (!user) {
+    return (
+      <>
+        <SEOHead title="Área de Clientes | Premium Tech Security" noindex={true} />
+        <Navbar />
+        <main className="min-h-screen bg-[#101216] text-white px-5 pt-32 pb-24">
+          <div className="max-w-xl mx-auto">
+            <User className="text-[#ff858c] mb-6" size={36} aria-hidden="true" />
+            <h1 className="text-4xl font-bold mb-5">Área de clientes</h1>
+            <p className="text-slate-200 leading-relaxed">No se ha podido abrir una sesión. Si necesitas consultar un presupuesto, una cita o un documento, contacta con el equipo.</p>
+            <div className="actions27">
+              <a className="estimate27" href="/Contact">Contactar con el equipo</a>
+              <a href="tel:+34638109947">Llamar ahora</a>
+            </div>
+          </div>
+        </main>
+        <FooterSection />
+      </>
     );
   }
 
