@@ -9,19 +9,10 @@
 .heroCopy27 h1 {margin:0;color:#f5f6f8;font-size:clamp(42px,4.7vw,68px);font-weight:730;line-height:1.025;letter-spacing:-.055em;max-width:11ch;text-wrap:pretty;}
 .heroCopy27 h1>span {display:block;color:#a6e5f0;background:linear-gradient(110deg,#f3f5f8 8%,#98ddea 90%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 .heroCopy27 .heroIntro27 {margin:24px 0 0;max-width:36ch;color:#acb8ca;line-height:1.65;font-size:16px;}
-.heroVisual27 {grid-area:visual;position:relative;min-width:0;height:470px;align-self:stretch;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,black 8%,black 95%,transparent),linear-gradient(0deg,transparent 0%,black 12%,black 85%,transparent);mask-composite:intersect;}
-.heroOptics27 {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center;animation:opticFocus27 .5s ease-out both;}
-@keyframes opticFocus27 {from{opacity:.82;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
-.heroStage27[data-visual=alarms] .heroOptics27 {object-fit:contain;object-position:center;background:#070a10;}
-.heroVisual27:after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070a10 0%,transparent 24%),linear-gradient(90deg,#070a10 0%,transparent 22%);pointer-events:none;}
-.heroVisualFrame27 {--frame-size:20px;position:absolute;inset:38px 26px 38px 36px;z-index:2;color:#8ac9d45c;pointer-events:none;background:linear-gradient(currentColor,currentColor) left top/var(--frame-size) 1px no-repeat,linear-gradient(currentColor,currentColor) left top/1px var(--frame-size) no-repeat,linear-gradient(currentColor,currentColor) right top/var(--frame-size) 1px no-repeat,linear-gradient(currentColor,currentColor) right top/1px var(--frame-size) no-repeat,linear-gradient(currentColor,currentColor) left bottom/var(--frame-size) 1px no-repeat,linear-gradient(currentColor,currentColor) left bottom/1px var(--frame-size) no-repeat,linear-gradient(currentColor,currentColor) right bottom/var(--frame-size) 1px no-repeat,linear-gradient(currentColor,currentColor) right bottom/1px var(--frame-size) no-repeat;}
-.heroVisualFrame27>span {position:absolute;top:-7px;left:30px;padding:2px 7px;background:#070a10bf;color:#9bbdc9;font-size:9px;font-weight:500;line-height:1.5;letter-spacing:.16em;}
-.heroVisualFrame27:after {content:"";position:absolute;right:0;top:calc(50% - 30px);width:4px;height:61px;background:repeating-linear-gradient(0deg,#8ac9d45c 0 1px,transparent 1px 10px);}
-.heroGlint27 {position:absolute;inset:-20%;z-index:1;background:linear-gradient(115deg,transparent 43%,#8fe6f012 49%,transparent 55%);transform:translateX(-65%);animation:opticReveal27 2.4s ease-out .15s 1 both;pointer-events:none;}
-@keyframes opticReveal27 {to{transform:translateX(65%)}}
-.heroVisualLabel27 {position:absolute;z-index:2;bottom:40px;left:36px;color:#b9d1da;display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;}
-.heroVisualLabel27>span {width:5px;height:5px;background:#7ed9ea;border-radius:50%;}
-.heroVisualNote27 {position:absolute;z-index:2;bottom:19px;left:50px;color:#85909e;font-size:9px;}
+.heroVisual27 {grid-area:visual;position:relative;min-width:0;height:470px;align-self:stretch;}
+.heroAlarmVisual27 {position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#15354133,transparent 65%);}
+.heroAlarmImage27 {width:100%;height:100%;object-fit:contain;object-position:center;mask-image:linear-gradient(0deg,transparent 0%,black 15%,black 85%,transparent);animation:alarmReveal27 .45s ease-out both;}
+@keyframes alarmReveal27 {from{opacity:.8;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
 .heroSystems27 {grid-area:systems;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;margin:32px 0 38px;position:relative;z-index:2;}
 .heroSystem27 {border:1px solid #9db2cb33;background:linear-gradient(135deg,#18232fbd,#0a1019e0);border-radius:16px;overflow:hidden;transition:border-color .22s,box-shadow .22s;}
 .heroSystem27[open] {border-color:#86d3e779;box-shadow:0 0 0 1px #79d9ed0c,0 16px 40px #0003;}
@@ -68,15 +59,8 @@
  .heroEyebrow27 {font-size:9px;margin-bottom:12px;letter-spacing:.14em;}
  .heroCopy27 h1 {font-size:clamp(31px,8.7vw,43px);max-width:18ch;line-height:1.06;letter-spacing:-.045em;}
  .heroCopy27 .heroIntro27 {font-size:13px;line-height:1.55;max-width:36ch;margin-top:13px;}
- .heroVisual27 {height:126px;margin:0 -18px;mask-image:linear-gradient(0deg,transparent 0%,black 30%,black 80%,transparent);}
- .heroVisualFrame27 {--frame-size:12px;inset:29px 18px 18px 125px;color:#8ac9d447;}
- .heroVisualFrame27>span,.heroVisualFrame27:after {display:none;}
- .heroOptics27 {object-fit:cover;object-position:72% 48%;opacity:.94;}
- .heroVisual27:after {background:linear-gradient(0deg,#070a10 0%,transparent 35%),linear-gradient(90deg,#070a10 0%,transparent 60%);}
- .heroVisualLabel27 {font-size:8px;left:21px;bottom:31px;max-width:14ch;line-height:1.6;}
- .heroVisualLabel27>span {display:none;}
- .heroVisualNote27 {font-size:8px;left:21px;bottom:15px;color:#8492a3;}
- .heroStage27[data-visual=alarms] .heroOptics27 {object-fit:cover;object-position:center;}
+ .heroVisual27 {height:180px;margin:0 -18px;}
+ .heroAlarmImage27 {object-fit:contain;}
  .heroSystems27 {gap:10px;margin:0 0 18px;}
  .heroSystem27 {border-radius:13px;}
  .heroSystem27>summary {min-height:104px;padding:13px 14px;}
@@ -94,4 +78,4 @@
  .heroTrust27 svg {width:12px;height:12px;}
 }
 @media(max-width:360px){.heroCopy27 h1{font-size:30px;}.heroSystem27>summary{padding:12px 10px;}.heroSystem27 h2{font-size:14px;}.heroTrust27{gap:7px;font-size:8px;}.heroTrust27>a{font-size:8px;}}
-@media(prefers-reduced-motion:reduce){.heroGlint27{display:none;}.heroSystem27,.heroSystemCaption27 svg,.heroOptics27{transition:none!important;}.heroOptics27,.heroSystem27[open] .heroSystemDetails27{animation:none!important;}}
+@media(prefers-reduced-motion:reduce){.heroSystem27,.heroSystemCaption27 svg{transition:none!important;}.heroAlarmImage27,.heroSystem27[open] .heroSystemDetails27{animation:none!important;}}
