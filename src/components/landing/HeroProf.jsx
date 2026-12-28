@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Phone, ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import { businessStats } from "@/lib/businessStats";
 
@@ -10,7 +11,7 @@ const SLIDES = [
     badge: "Cámaras de seguridad",
     h1a: "Instalación de Alarmas y Cámaras",
     h1b: "en Barcelona",
-    sub: "Instalamos alarmas Ajax y cámaras Hikvision y Dahua para viviendas, negocios y comunidades. Control desde tu móvil y presupuesto gratuito.",
+    sub: "Cámaras Hikvision y Dahua, alarmas Ajax. Para viviendas, negocios y comunidades.",
   },
   {
     img: "/images/hero-intruder.jpeg",
@@ -40,14 +41,17 @@ export default function HeroProf() {
         <small>Premium Tech Security</small>
         <h1>{SLIDES[0].h1a} <span>{SLIDES[0].h1b}</span></h1>
         <p>{SLIDES[0].sub}</p>
-        <div className="actions27">
-          <button type="button" onClick={()=>openDrawer()}>Solicitar presupuesto gratis <ArrowRight size={17}/></button>
-          <a href="tel:+34638109947"><Phone size={16}/> Llamar ahora</a>
+        <div className="quickServices27">
+          {[
+            ["Cámaras CCTV","/images/camaras-variedad-exterior.webp","/camaras-barcelona","/camaras-sabadell"],
+            ["Alarmas Ajax","/images/hero-ajax.jpeg","/alarmas-barcelona","/alarmas-sabadell"]
+          ].map(([label,img,barcelona,sabadell])=><details key={label}>
+            <summary><img src={img} alt="" width="240" height="100"/><span>{label}<ChevronDown size={16}/></span></summary>
+            <div><Link to={barcelona}>Barcelona</Link><Link to={sabadell}>Sabadell</Link></div>
+          </details>)}
         </div>
-        <div className="links27">
-          <a aria-label="WhatsApp para solicitar presupuesto" href="https://wa.me/34638109947?text=Hola%2C%20quiero%20un%20presupuesto%20para%20un%20sistema%20de%20seguridad."><MessageCircle size={16}/> WhatsApp</a>
-          <a href="#orientacion">Elegir mi sistema ↓</a>
-        </div>
+        <div className="actions27"><button type="button" onClick={()=>openDrawer()}>Solicitar presupuesto gratis <ArrowRight size={17}/></button></div>
+        <div className="links27"><a href="#orientacion">Ver todas las soluciones ↓</a></div>
       </div>
       <div className="media27">
         <img src={slide.img} alt="" style={{objectPosition:slide.pos}} fetchPriority="high"/>
