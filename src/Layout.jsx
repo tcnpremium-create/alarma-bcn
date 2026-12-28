@@ -4,7 +4,7 @@ import { MotionConfig } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { useHubSpotTracking } from "@/components/tracking/useHubSpotTracking";
+import Camarito from "@/components/chatbot/Camarito";
 import MobileFloatingCTA from "@/components/landing/MobileFloatingCTA";
 import LeadFormDrawer from "@/components/landing/LeadFormDrawer";
 import ExitIntentModal from "@/components/landing/ExitIntentModal";
@@ -24,10 +24,11 @@ function LayoutInner({ children }) {
   const location = useLocation();
   const { open, service, closeDrawer, openDrawer } = useLeadDrawer();
   const [exitIntentVisible, setExitIntentVisible] = useState(false);
-  useHubSpotTracking();
+  const [camaritoOpen, setCamaritoOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    setCamaritoOpen(false);
   }, [location.pathname]);
 
   // Muchos botones de presupuesto (blog, mapa de riesgo, ciudades...) apuntan
@@ -54,7 +55,8 @@ function LayoutInner({ children }) {
   // Se oculta también mientras el modal de recuperación de abandono está
   // visible — dos elementos flotantes compitiendo por atención a la vez
   // no es "elegante y sutil".
-  const showFloatingCTA = !hiddenPaths.includes(location.pathname) && !open && !exitIntentVisible;
+  const allowContactControls = !hiddenPaths.includes(location.pathname);
+  const showFloatingCTA = allowContactControls && !open && !exitIntentVisible && !camaritoOpen;
 
   return (
     <div className="min-h-screen site27" data-family={pageFamily(location.pathname)}>
@@ -86,9 +88,11 @@ function LayoutInner({ children }) {
         ::-webkit-scrollbar-thumb:hover { background: #a1a1a1; }
       `}</style>
       {children}
-      {showFloatingCTA && <MobileFloatingCTA />}
+      <MobileFloatingCTA hidden={!showFloatingCTA}>
+        <Camarito open={camaritoOpen} onOpenChange={setCamaritoOpen} showLauncher={allowContactControls} />
+      </MobileFloatingCTA>
       <LeadFormDrawer open={open} service={service} onClose={closeDrawer} />
-      <ExitIntentModal onVisibleChange={setExitIntentVisible} />
+      <ExitIntentModal onVisibleChange={setExitIntentVisible} suppressed={camaritoOpen} />
     </div>
   );
 }

@@ -33,13 +33,14 @@ export default function Home() {
       <main>
         {/* HERO */}
         <HeroProf />
-        <Guide27 />
 
         {/* CÁMARAS — protagonista #1 */}
         <HomeCamerasBlock onOpenModal={openDrawer} />
 
         {/* ALARMAS — protagonista #2 */}
         <HomeAlarmsBlock onOpenModal={openDrawer} />
+
+        <Guide27 />
 
         {/* CÓMO FUNCIONA — pertenece a ambos protagonistas por igual, no
             solo a Alarmas, así que va después de los dos en vez de partirlos */}

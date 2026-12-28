@@ -38,7 +38,6 @@ const NAV_LINKS = [
 ];
 
 const LOGO_BLANCO = "/images/logo-premium-blanco.webp";
-const LOGO_NEGRO = "/images/logo-premium-negro.webp";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -64,6 +63,12 @@ export default function Navbar() {
   const { openDrawer } = useLeadDrawer();
   const { pathname } = useLocation();
   const currentService = getServiceForPath(pathname);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
+  }, [pathname]);
 
   // Único destino de "Presupuesto" en toda la web: si la página ya tiene su
   // propio formulario embebido (id="contacto" — Sonorización, Redes,
@@ -108,7 +113,6 @@ export default function Navbar() {
   return (
     <>
       <link rel="preload" as="image" href={LOGO_BLANCO} />
-      <link rel="preload" as="image" href={LOGO_NEGRO} />
 
       <header data-nav="premium"
         className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500 ${scrolled ? "bg-white/95 backdrop-blur-xl shadow-md border-b border-gray-100" : "bg-transparent"}`}
@@ -116,22 +120,21 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between" style={{ height: scrolled ? 64 : 80, transition: "height 0.5s ease" }}>
             {/* Logo */}
-            <a href="/" aria-label="Premium Tech Security – Volver al inicio" className="flex-shrink-0" style={{ display: "block", width: "clamp(130px, 22vw, 260px)", height: scrolled ? 64 : 80, transition: "height 0.5s ease", position: "relative" }}>
-              <img src={LOGO_BLANCO} alt="Premium Tech Security" width={1240} height={744} fetchPriority="high" decoding="async" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "left center", opacity: scrolled ? 0 : 1, transition: "opacity 0.4s ease", pointerEvents: "none" }} />
-              <img src={LOGO_NEGRO} alt="" aria-hidden="true" width={440} height={144} decoding="async" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "left center", opacity: scrolled ? 1 : 0, transition: "opacity 0.4s ease", pointerEvents: "none" }} />
+            <a href="/" aria-label="Premium Tech Security – Volver al inicio" className="brand27">
+              <img src={LOGO_BLANCO} alt="Premium Tech Security" width={1024} height={682} fetchPriority="high" decoding="async" />
             </a>
 
             {/* Desktop Nav */}
             <nav aria-label="Menú principal" className="hidden lg:flex flex-1 justify-center">
               <ul className="flex items-center gap-0.5 xl:gap-1" role="list">
-                <li key="/">
-                  <Link to="/" aria-current={pathname === "/" ? "page" : undefined} className={linkClass}>Inicio</Link>
-                </li>
+                <li><Link to="/camaras-barcelona" aria-current={pathname.startsWith("/camaras-") ? "page" : undefined} className={linkClass}>Cámaras</Link></li>
+                <li><Link to="/alarmas-barcelona" aria-current={pathname.startsWith("/alarmas-") ? "page" : undefined} className={linkClass}>Alarmas</Link></li>
                 <li ref={servicesRef} className="relative">
                   <button
                     type="button"
                     onClick={() => setServicesOpen((v) => !v)}
                     aria-expanded={servicesOpen} data-active={!!currentService}
+                    aria-controls="desktop-services-menu"
                     className={`${linkClass} inline-flex items-center gap-1`}
                   >
                     Servicios
@@ -140,6 +143,7 @@ export default function Navbar() {
                   <AnimatePresence>
                     {servicesOpen && (
                       <motion.div
+                        id="desktop-services-menu"
                         initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
@@ -192,6 +196,7 @@ export default function Navbar() {
               ref={menuToggle}
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -204,6 +209,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             ref={mobileMenuRef} data-mobile-menu=""
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -218,6 +224,8 @@ export default function Navbar() {
                     Inicio
                   </Link>
                 </li>
+                <li><Link to="/camaras-barcelona" onClick={() => setMobileOpen(false)} className="block text-[#0A1628] font-semibold py-3 px-2 rounded-lg hover:bg-gray-50">Cámaras de seguridad</Link></li>
+                <li><Link to="/alarmas-barcelona" onClick={() => setMobileOpen(false)} className="block text-[#0A1628] font-semibold py-3 px-2 rounded-lg hover:bg-gray-50">Alarmas Ajax</Link></li>
                 <li>
                   <button
                     type="button"

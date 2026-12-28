@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Cpu, Moon, HardDrive, Smartphone } from "lucide-react";
-import { CAMERA_KITS } from "@/data/cameraKits";
+import { ArrowDown, ArrowRight, Check, ChevronDown, Cpu, Moon, HardDrive, Smartphone } from "lucide-react";
+import { CAMERA_KITS, PRICE_DISCLAIMER } from "@/data/cameraKits";
+import "./homeServices27.css";
 
 const BENEFITS = [
   { Icon: Cpu, text: "IA: detecta personas y vehículos" },
@@ -10,192 +11,82 @@ const BENEFITS = [
   { Icon: Smartphone, text: "Acceso remoto desde el móvil" },
 ];
 
-const css = `
-  .c-cta-primary { background: #C53030; transition: background .2s ease, box-shadow .25s ease, transform .2s ease; }
-  .c-cta-primary:hover { background: #A82828; box-shadow: 0 8px 24px rgba(229,62,62,.35); transform: translateY(-1px); }
-  .c-cta-sec { transition: background .2s, border-color .2s; }
-  .c-cta-sec:hover { background: rgba(255,255,255,.12)!important; border-color: rgba(255,255,255,.3)!important; }
-  .c-kit-card { transition: border-color .2s ease, background .2s ease, box-shadow .3s ease; }
-  .c-kit-card:hover { border-color: rgba(255,255,255,.22)!important; }
-  /* Glow sutil y constante en la tarjeta protagonista — no es una
-     animación en bucle, es un box-shadow fijo con transición suave al
-     entrar en pantalla y al hacer hover. Respeta prefers-reduced-motion:
-     con la preferencia activada solo cambia el borde, sin transición. */
-  .c-kit-card--highlight { box-shadow: 0 0 0 1px rgba(229,62,62,.35), 0 8px 32px rgba(229,62,62,.16); }
-  .c-kit-card--highlight:hover { box-shadow: 0 0 0 1px rgba(229,62,62,.55), 0 10px 40px rgba(229,62,62,.26); }
-  @media (prefers-reduced-motion: reduce) {
-    .c-kit-card, .c-kit-card:hover, .c-cta-primary, .c-cta-primary:hover { transition: none; transform: none; }
-  }
-`;
-
-// Kits en orden comercial: promoción de entrada → recomendado (protagonista)
-// → profesional. El orden ya viene así en el array centralizado.
-const KITS = CAMERA_KITS;
-
 export default function HomeCamerasBlock({ onOpenModal }) {
   const [open, setOpen] = useState(null);
-  // El CTA de esta sección es contextual: en vez de abrir el mismo drawer
-  // genérico que ya ofrece el hero justo encima, lleva a los kits (con
-  // precio y contenido concretos) que están a un scroll de distancia.
-  const scrollToKits = () => document.getElementById("camaras-kits")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <section
-      style={{ position:"relative",overflow:"hidden",backgroundColor:"#0A0E17",padding:"72px 20px 64px" }}
-    >
-      <style>{css}</style>
-
-      {/* ── CONTENT ── */}
-      <div className="max-w-2xl mx-auto" style={{ position:"relative",zIndex:3 }}>
-
-        {/* Fotografía grande — vivienda protegida con distintos modelos de
-            cámara, más el detalle de la variedad de modelos como inset,
-            anclado dentro del propio marco de la foto para que nunca
-            invada el título/texto de abajo (mismo patrón que las
-            tarjetas de "Más soluciones"). */}
-        <div style={{ position:"relative", borderRadius:20, overflow:"hidden", marginBottom:28, boxShadow:"0 24px 60px rgba(0,0,0,.5)" }}>
-          <img
-            src="/images/camaras-vivienda-exterior-piscina.jpg"
-            alt="Vivienda protegida con varios modelos de cámaras de seguridad Hikvision y Dahua"
-            loading="lazy"
-            style={{ width:"100%", height:260, objectFit:"cover", objectPosition:"center", display:"block" }}
-          />
-          <div style={{
-            position:"absolute", right:12, bottom:12,
-            width:92, height:64, borderRadius:12, overflow:"hidden",
-            border:"2.5px solid #0A0E17", boxShadow:"0 6px 18px rgba(0,0,0,.4)",
-          }}>
-            <img
-              src="/images/camaras-variedad-modelos-interior.jpg"
-              alt="Variedad de modelos de cámara: domo, bala y antivandálica"
-              loading="lazy"
-              style={{ width:"100%", height:"100%", objectFit:"cover" }}
-            />
-          </div>
-        </div>
-
-        {/* Badge + Title */}
-        <span style={{ display:"inline-block",color:"#F87171",fontSize: 13,fontWeight: 600,marginBottom:10 }}>
-          Cámaras de seguridad · Barcelona
-        </span>
-        <h2 style={{ fontWeight:900,fontSize:30,color:"#FFFFFF",lineHeight:1.15,margin:0 }}>
-          Cámaras de seguridad instaladas a medida
-        </h2>
-        <p style={{ color:"#94A3B8",fontSize:15.5,lineHeight:1.75,marginTop:14,maxWidth:480 }}>
-          Detectan personas y vehículos en tiempo real, ven de noche en color y graban sin depender de la nube. Instalación certificada, sin cuotas mensuales.
-        </p>
-        <p className="mt-4 text-[15px] leading-relaxed text-slate-200">
-          ¿Dónde necesitas cámaras de vigilancia? Para un comercio, consulta cómo planificamos la{" "}
-          <Link className="font-semibold text-white underline underline-offset-4" to="/BlogArticle/videovigilancia-empresas-barcelona">
-            videovigilancia para empresas en Barcelona
-          </Link>. Si compartes el acceso al edificio, revisa las opciones de{" "}
-          <Link className="font-semibold text-white underline underline-offset-4" to="/BlogArticle/alarmas-comunidades-vecinos">
-            seguridad para comunidades de vecinos
-          </Link>.
-        </p>
-
-        {/* Beneficios — texto plano con icono, sin cajas */}
-        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap:"14px 24px", marginTop:28 }}>
-          {BENEFITS.map(({ Icon, text }) => (
-            <div key={text} style={{ display:"flex", alignItems:"center", gap:10 }}>
-              <Icon size={17} color="#E53E3E" style={{ flexShrink:0 }} />
-              <span style={{ color:"#CBD5E0", fontSize:13.5, fontWeight:600 }}>{text}</span>
+    <section className="homeService27 homeService27--cameras" aria-labelledby="home-cameras-title">
+      <div className="homeService27-wrap">
+        <div className="homeService27-grid">
+          <div className="homeService27-intro">
+            <p className="homeService27-eyebrow">Cámaras de seguridad · Barcelona</p>
+            <h2 id="home-cameras-title">Cámaras de seguridad instaladas a medida</h2>
+            <p className="homeService27-description">
+              Detectan personas y vehículos en tiempo real, ven de noche en color y graban sin depender de la nube. Instalación certificada, sin cuotas mensuales.
+            </p>
+            <div className="homeService27-photo">
+              <img src="/images/camaras-vivienda-exterior-piscina.jpg" alt="Vivienda protegida con varios modelos de cámaras de seguridad Hikvision y Dahua" width="1024" height="537" loading="lazy" decoding="async" />
+              <img className="homeService27-photoDetail" src="/images/camaras-variedad-modelos-interior.jpg" alt="Variedad de modelos de cámara: domo, bala y antivandálica" width="588" height="267" loading="lazy" decoding="async" />
             </div>
-          ))}
-        </div>
-
-        {/* CTAs */}
-        <div style={{ display:"flex",flexDirection:"column",gap:12,marginTop:24 }}>
-          <button
-            onClick={scrollToKits}
-            className="c-cta-primary"
-            style={{ width:"100%",color:"#fff",fontWeight:800,fontSize:16,borderRadius:50,padding:18,border:"none",cursor:"pointer" }}
-          >
-            Ver kits y precios ↓
-          </button>
-          <a
-            href="tel:+34638109947"
-            className="c-cta-sec"
-            style={{ width:"100%",backgroundColor:"rgba(255,255,255,.08)",backdropFilter:"blur(8px)",color:"#fff",fontWeight:800,fontSize:16,borderRadius:50,padding:18,border:"1px solid rgba(255,255,255,.16)",textAlign:"center",textDecoration:"none",display:"flex",alignItems:"center",justifyContent:"center",gap:8,boxSizing:"border-box" }}
-          >
-            Llamar ahora
-          </a>
-        </div>
-        <Link
-          to="/camaras-barcelona"
-          style={{ display:"block",marginTop:16,textAlign:"center",color:"#CBD5E1",fontWeight:600,fontSize:15,textDecoration:"underline",textUnderlineOffset:4 }}
-        >
-          Instalación de cámaras de seguridad en Barcelona: precios y proceso →
-        </Link>
-
-        {/* ── KIT CARDS ── */}
-        <div id="camaras-kits" style={{ marginTop:32, scrollMarginTop: 90 }}>
-          <p style={{ color:"#94A3B8",fontSize: 13,fontWeight: 600,margin:"0 0 12px" }}>
-            Kits Profesionales de Videovigilancia — Precios Transparentes
-          </p>
-          <div style={{ display:"flex",flexDirection:"column",gap:10 }}>
-            {KITS.map((kit)=>{
+            <ul className="homeService27-benefits">
+              {BENEFITS.map(({ Icon, text }) => <li key={text}><Icon size={18} aria-hidden="true" /><span>{text}</span></li>)}
+            </ul>
+            <div className="homeService27-actions">
+              <a className="homeService27-button" href="#camaras-kits">Ver kits y precios <ArrowDown size={17} aria-hidden="true" /></a>
+              <a className="homeService27-button homeService27-button--secondary" href="tel:+34638109947">Llamar ahora</a>
+            </div>
+          </div>
+          <div id="camaras-kits" className="homeService27-kits" aria-labelledby="home-cameras-kits-title">
+            <div className="homeService27-kitsHeading">
+              <h3 id="home-cameras-kits-title">Kits de videovigilancia</h3>
+              <p>Compara precios y despliega qué incluye cada kit.</p>
+            </div>
+            {CAMERA_KITS.map((kit) => {
               const isOpen = open === kit.id;
-              const popular = kit.highlight;
+              const headingId = "home-camera-heading-" + kit.id;
+              const panelId = "home-camera-panel-" + kit.id;
               return (
-                <div
-                  key={kit.id}
-                  className={`c-kit-card${popular ? " c-kit-card--highlight" : ""}`}
-                  style={{ background:"rgba(255,255,255,.03)",border:`1px solid ${isOpen ? "rgba(255,255,255,.22)" : popular ? "rgba(229,62,62,.35)" : "rgba(255,255,255,.08)"}`,borderRadius:14,overflow:"hidden",position:"relative" }}
-                >
-                  {popular && (
-                    <div style={{ position:"absolute",top:0,left:0,right:0,height:2,background:"linear-gradient(to right,transparent,#ef4444 30%,#ef4444 70%,transparent)",borderRadius:"14px 14px 0 0" }} />
-                  )}
-                  <button
-                    onClick={() => setOpen(isOpen ? null : kit.id)}
-                    style={{ width:"100%",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"16px 18px",background:"transparent",border:"none",cursor:"pointer",textAlign:"left" }}
-                  >
-                    <div style={{ flex:1 }}>
-                      <div style={{ display:"flex",alignItems:"center",gap:7,marginBottom:3 }}>
-                        <span style={{ fontSize:9,fontWeight:800,letterSpacing:".1em",backgroundColor: popular ? "rgba(220,38,38,.3)" : "rgba(100,116,139,.2)",color: popular ? "#f87171" : "#94A3B8",borderRadius:4,padding:"2px 7px" }}>{kit.badge}</span>
-                      </div>
-                      <div>
-                        <span style={{ color:"#fff",fontSize:16,fontWeight:800 }}>{kit.title}</span>
-                        <span style={{ color:"#ef4444",fontSize:16,fontWeight:800,marginLeft:8 }}>— {kit.cameras}</span>
-                      </div>
-                      <div style={{ color:"#94A3B8",fontSize:11.5,marginTop:3,lineHeight:1.4,maxWidth:"90%" }}>{kit.description}</div>
-                    </div>
-                    <div style={{ textAlign:"right",marginLeft:12,flexShrink:0 }}>
-                      {kit.isFrom && <div style={{ color:"#94A3B8",fontSize:9,fontWeight:700,letterSpacing:".04em",textTransform:"uppercase" }}>Desde</div>}
-                      <div style={{ color:"#ef4444",fontSize:17,fontWeight:900,lineHeight:1 }}>{kit.price} €</div>
-                      <div style={{ color:"#94A3B8",fontSize:10 }}>+ IVA</div>
-                      <div style={{ color:"rgba(255,255,255,.35)",fontSize:18,marginTop:4,transition:"transform .25s",transform:isOpen ? "rotate(180deg)" : "rotate(0)" }}>▾</div>
-                    </div>
-                  </button>
-
-                  {isOpen && (
-                    <div style={{ padding:"0 18px 20px",borderTop:"1px solid rgba(239,68,68,.12)" }}>
-                      <p style={{ color:"#94A3B8",fontSize:12,marginTop:12,marginBottom:10 }}>Incluye en la instalación:</p>
-                      <ul style={{ listStyle:"none",margin:0,padding:0,display:"flex",flexDirection:"column",gap:7 }}>
-                        {kit.items.map((item)=>(
-                          <li key={item} style={{ display:"flex",alignItems:"flex-start",gap:8,color:"#E2E8F0",fontSize:13 }}>
-                            <span style={{ color:"#ef4444",fontWeight:900,flexShrink:0 }}>✓</span>{item}
-                          </li>
-                        ))}
-                      </ul>
-                      {kit.storageNote && (
-                        <p style={{ color:"#94A3B8",fontSize:11.5,marginTop:10,marginBottom:0,lineHeight:1.5 }}>{kit.storageNote}</p>
-                      )}
-                      <button
-                        onClick={() => onOpenModal && onOpenModal(kit.title)}
-                        className="c-cta-primary"
-                        style={{ width:"100%",marginTop:16,color:"#fff",fontWeight:800,fontSize:15,borderRadius:50,padding:"14px 0",border:"none",cursor:"pointer" }}
-                      >
-                        {kit.ctaLabel || "Solicitar presupuesto"} →
-                      </button>
-                    </div>
-                  )}
+                <div key={kit.id} className={"homeService27-kit" + (kit.highlight ? " homeService27-kit--highlight" : "")}>
+                  <h4 className="homeService27-kitHeading">
+                    <button id={headingId} type="button" className="homeService27-kitToggle" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : kit.id)}>
+                      <span className="homeService27-kitCopy">
+                        <span className="homeService27-badge">{kit.badge}</span>
+                        <span className="homeService27-kitTitle">{kit.title}</span>
+                        <span className="homeService27-kitSubtitle">{kit.cameras}</span>
+                        <span className="homeService27-kitDescription">{kit.description}</span>
+                      </span>
+                      <span className="homeService27-price">
+                        {kit.isFrom && <span className="homeService27-from">Desde</span>}
+                        <strong>{kit.price} €</strong><span>+ IVA</span>
+                        <ChevronDown size={20} aria-hidden="true" />
+                      </span>
+                    </button>
+                  </h4>
+                  <div id={panelId} className="homeService27-panel" hidden={!isOpen} role="region" aria-labelledby={headingId}>
+                    <p className="homeService27-includes">Incluye en la instalación:</p>
+                    <ul className="homeService27-items">
+                      {kit.items.map((item) => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}
+                    </ul>
+                    {kit.storageNote && <p className="homeService27-note">{kit.storageNote}</p>}
+                    <button type="button" className="homeService27-button" onClick={() => onOpenModal?.(kit.title)}>
+                      {kit.ctaLabel || "Solicitar presupuesto"} <ArrowRight size={17} aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               );
             })}
+            <p className="homeService27-note homeService27-priceNote">{PRICE_DISCLAIMER}</p>
+            <Link className="homeService27-serviceLink" to="/camaras-barcelona">
+              Instalación de cámaras de seguridad en Barcelona: precios y proceso <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
         </div>
-
+        <p className="homeService27-related">
+          ¿Dónde necesitas cámaras de vigilancia? Para un comercio, consulta cómo planificamos la{" "}
+          <Link to="/BlogArticle/videovigilancia-empresas-barcelona">videovigilancia para empresas en Barcelona</Link>.
+          {" "}Si compartes el acceso al edificio, revisa las opciones de{" "}
+          <Link to="/BlogArticle/alarmas-comunidades-vecinos">seguridad para comunidades de vecinos</Link>.
+        </p>
       </div>
     </section>
   );

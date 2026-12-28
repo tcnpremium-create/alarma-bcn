@@ -232,7 +232,7 @@ export default function Blog() {
       {/* Hero */}
       <section className="pt-32 pb-16 bg-gradient-to-br from-[#0A1628] to-[#1a2f4a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
             <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">Blog de Seguridad y Alarmas en Barcelona</h1>
             <p className="text-xl text-white/70 max-w-2xl mx-auto">
               Guías expertas, comparativas y las últimas novedades en sistemas de seguridad para hogares y negocios en Barcelona y Catalunya.
@@ -277,7 +277,7 @@ export default function Blog() {
             {currentArticles.map((article, index) => (
               <motion.article
                 key={article.slug}
-                initial={{ opacity: 0, y: 30 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="group news27"

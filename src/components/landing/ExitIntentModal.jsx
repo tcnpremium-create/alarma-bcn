@@ -36,7 +36,7 @@ const ENTRY_KIT = CAMERA_KITS.find((k) => k.id === "basico") || CAMERA_KITS[0];
  * WhatsApp mientras este modal está abierto, para no competir por
  * atención con dos elementos flotantes en pantalla a la vez.
  */
-export default function ExitIntentModal({ onVisibleChange }) {
+export default function ExitIntentModal({ onVisibleChange, suppressed = false }) {
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -45,11 +45,11 @@ export default function ExitIntentModal({ onVisibleChange }) {
   const closeBtnRef = useRef(null);
 
   const trigger = useCallback(() => {
-    if (drawerOpen) return; // nunca compite con el formulario real
+    if (drawerOpen || suppressed) return; // nunca compite con el formulario o Camarito
     if (!isContextuallyRelevant(location.pathname)) return;
     setVisible(true);
     onVisibleChange?.(true);
-  }, [drawerOpen, location.pathname, onVisibleChange]);
+  }, [drawerOpen, suppressed, location.pathname, onVisibleChange]);
 
   useExitIntent(trigger);
 
@@ -59,19 +59,36 @@ export default function ExitIntentModal({ onVisibleChange }) {
     onVisibleChange?.(false);
   }, [onVisibleChange]);
 
+  useEffect(() => {
+    if (suppressed && visible) close();
+  }, [suppressed, visible, close]);
+
   // Mismo patrón de accesibilidad que LeadFormDrawer: cierre con ESC,
   // bloqueo de scroll de fondo, y foco inicial en el botón de cerrar.
   useEffect(() => {
     if (!visible) return undefined;
+    const triggerElement = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKeyDown = (e) => { if (e.key === "Escape") close(); };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") close();
+      if (e.key !== "Tab") return;
+      const dialog = closeBtnRef.current?.closest('[role="dialog"]');
+      const controls = [...(dialog?.querySelectorAll('button,a[href],input,select,textarea,[tabindex="0"]') || [])]
+        .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+      const first = controls[0], last = controls.at(-1);
+      if (first && (e.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
     const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 50);
     return () => {
       document.body.style.overflow = prevOverflow;
       document.removeEventListener("keydown", onKeyDown);
       clearTimeout(focusTimer);
+      if (triggerElement?.isConnected) triggerElement.focus({ preventScroll: true });
     };
   }, [visible, close]);
 
@@ -101,7 +118,7 @@ export default function ExitIntentModal({ onVisibleChange }) {
     openDrawer(ENTRY_KIT.title);
   };
 
-  if (drawerOpen) return null;
+  if (drawerOpen || suppressed) return null;
 
   const cardTransition = shouldReduceMotion
     ? { duration: 0.15 }
@@ -141,7 +158,7 @@ export default function ExitIntentModal({ onVisibleChange }) {
               aria-label="Cerrar"
               style={{
                 position: "absolute", top: 14, right: 14, zIndex: 2,
-                width: 34, height: 34, borderRadius: "50%",
+                width: 44, height: 44, borderRadius: "50%",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",
                 color: "#CBD5E0", cursor: "pointer",

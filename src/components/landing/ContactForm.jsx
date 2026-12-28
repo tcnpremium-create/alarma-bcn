@@ -5,7 +5,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { base44, getLeadNotice } from "@/api/api";
 import { useFormTracking } from "@/lib/useFormTracking";
 import { CheckCircle, Loader2, Phone } from "lucide-react";
-import { registerPhoneForTracking } from "@/components/tracking/useHubSpotTracking";
 import { normalizeSpanishPhone, isValidSpanishPhone } from "@/lib/phone";
 
 export default function ContactForm() {
@@ -64,7 +63,6 @@ export default function ContactForm() {
         properties: { tipo_cliente: formData.tipo_cliente, zona: formData.zona, leadId: lead.id }
       });
 
-      registerPhoneForTracking(normalizeSpanishPhone(formData.telefono));
       tracking.onSuccess(lead);
       setNotice(getLeadNotice(lead));
       setSuccess(true);

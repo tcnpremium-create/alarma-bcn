@@ -17,7 +17,17 @@ for (const route of routes) {
  const filename = path.join('public', '__prerendered__', name);
  const expectedCanonical = 'https://alarmasenbarcelona.com' + (route === '/' ? '/' : route);
  if (!existsSync(path.join(root, filename))) { problems.push(route + ': falta snapshot ' + filename); continue; }
- const html = read(filename);
+ // Los ejemplos de etiquetas en comentarios no son metadatos del documento.
+ const html = read(filename).replace(/<!--[\s\S]*?-->/g, '');
+ for (const [label, pattern] of [
+  ['title', /<title\b/gi],
+  ['H1', /<h1\b/gi],
+  ['canonical', /<link\b[^>]*rel=["']canonical["']/gi],
+  ['description', /<meta\b[^>]*name=["']description["']/gi],
+ ]) {
+  const count = [...html.matchAll(pattern)].length;
+  if (count !== 1) problems.push(route + ': ' + count + ' etiquetas ' + label + ' (se espera una)');
+ }
  if (!/<title\b[^>]*>[^<]{6,}<\/title>/i.test(html)) problems.push(route + ': falta title HTML');
  if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(html)) problems.push(route + ': falta H1 HTML');
  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)?.[1];

@@ -69,7 +69,7 @@ export default function LeadFormDrawer({ open, service, onClose }) {
             exit={{ y: "100%", opacity: 0.6 }}
             transition={{ type: "spring", damping: 32, stiffness: 320 }}
             className="relative w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col"
-            style={{ background: "#0A1120", border: "1px solid rgba(255,255,255,0.08)", maxHeight: "88vh" }}
+            style={{ background: "#0A1120", border: "1px solid rgba(255,255,255,0.08)", maxHeight: "min(88vh, calc(100dvh - 16px))" }}
           >
             {/* Cabecera sticky: nunca se va con el scroll del formulario */}
             <div
@@ -97,7 +97,7 @@ export default function LeadFormDrawer({ open, service, onClose }) {
                   onClick={onClose}
                   aria-label="Cerrar formulario"
                   style={{
-                    flexShrink: 0, width: 40, height: 40, borderRadius: "50%",
+                    flexShrink: 0, width: 44, height: 44, borderRadius: "50%",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",
                     color: "#CBD5E0", cursor: "pointer",

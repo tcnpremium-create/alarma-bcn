@@ -5,7 +5,6 @@ import { ArrowLeft, Check, Phone, ArrowRight, Hash, Fingerprint, CreditCard, Cli
 import { Link } from "react-router-dom";
 import Navbar from "../components/landing/Navbar";
 import FooterSection from "../components/landing/FooterSection";
-import ChatWidget from "../components/chatbot/ChatWidget";
 import LeadCaptureForm from "../components/landing/LeadCaptureForm";
 import AdvancedSEO from "../components/seo/AdvancedSEO";
 import Breadcrumbs from "../components/landing/Breadcrumbs";
@@ -231,7 +230,6 @@ export default function ControlAccesos() {
       </div>
 
       <FooterSection />
-      <ChatWidget />
     </div>
   );
 }

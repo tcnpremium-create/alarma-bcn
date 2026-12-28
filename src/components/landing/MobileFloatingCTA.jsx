@@ -4,12 +4,12 @@ import { useLocation } from "react-router-dom";
 import { getWhatsappMessage } from "@/lib/serviceByPath";
 import { markConverted as markExitIntentConverted } from "@/lib/exitIntent";
 
-export default function MobileFloatingCTA() {
+export default function MobileFloatingCTA({ children, hidden = false }) {
   const { pathname } = useLocation();
   const href = `https://wa.me/34638109947?text=${encodeURIComponent(getWhatsappMessage(pathname))}`;
 
   return (
-    <nav className="dock27" aria-label="Contacto rápido">
+    <nav className="dock27" aria-label="Contacto y ayuda" hidden={hidden}>
       <a href="tel:+34638109947"><Phone size={17} aria-hidden="true"/> Llamar</a>
     <a
       href={href}
@@ -23,6 +23,7 @@ export default function MobileFloatingCTA() {
       </svg>
       WhatsApp
     </a>
+    {children}
     </nav>
   );
 }

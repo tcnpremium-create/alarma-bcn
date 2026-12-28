@@ -4,7 +4,6 @@ import { ArrowLeft, Phone, ArrowRight, KeyRound, Plug, ShieldCheck, BatteryCharg
 import { Link } from "react-router-dom";
 import Navbar from "../components/landing/Navbar";
 import FooterSection from "../components/landing/FooterSection";
-import ChatWidget from "../components/chatbot/ChatWidget";
 import LeadCaptureForm from "../components/landing/LeadCaptureForm";
 import AdvancedSEO from "../components/seo/AdvancedSEO";
 import Breadcrumbs from "../components/landing/Breadcrumbs";
@@ -183,7 +182,6 @@ export default function Cerraduras() {
       </div>
 
       <FooterSection />
-      <ChatWidget />
     </div>
   );
 }

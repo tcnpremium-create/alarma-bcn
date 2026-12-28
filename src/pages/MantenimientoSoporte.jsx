@@ -4,7 +4,6 @@ import { ArrowLeft, Check, Phone, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/landing/Navbar";
 import FooterSection from "../components/landing/FooterSection";
-import ChatWidget from "../components/chatbot/ChatWidget";
 import ContactForm from "../components/landing/ContactForm";
 import AdvancedSEO from "../components/seo/AdvancedSEO";
 import { createPageUrl } from "@/utils";
@@ -173,7 +172,6 @@ export default function MantenimientoSoporte() {
       </div>
 
       <FooterSection />
-      <ChatWidget />
     </div>
   );
 }

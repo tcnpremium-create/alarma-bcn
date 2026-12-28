@@ -87,6 +87,7 @@ export default function CookieBanner() {
               <button
                 type="button"
                 role="switch"
+                aria-label="Cookies de analítica"
                 aria-checked={analytics}
                 onClick={() => setAnalytics((v) => !v)}
                 className="shrink-0 w-12 h-7 rounded-full transition-colors duration-200 relative"
@@ -106,6 +107,7 @@ export default function CookieBanner() {
               <button
                 type="button"
                 role="switch"
+                aria-label="Cookies de publicidad"
                 aria-checked={advertising}
                 onClick={() => setAdvertising((v) => !v)}
                 className="shrink-0 w-12 h-7 rounded-full transition-colors duration-200 relative"

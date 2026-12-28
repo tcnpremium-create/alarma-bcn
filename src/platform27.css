@@ -4,9 +4,8 @@ html {scroll-padding:88px 0 84px}
 .skip27:focus {transform:none}
 .site27 header[data-nav] {background:#101216fa;border-bottom:1px solid #ffffff24;color:white;box-shadow:0 6px 26px #0001}
 .site27 header[data-nav]>div>div {height:72px!important}
-.site27 header[data-nav] a[aria-label*="Volver"] {height:68px!important;width:clamp(120px,15vw,184px)!important}
-header[data-nav] img:first-child {opacity:1!important;transform:scale(1.38);transform-origin:32% center}
-header[data-nav] img:nth-child(2) {display:none}
+.site27 header[data-nav] .brand27 {position:relative;display:block;flex-shrink:0;overflow:hidden;height:48px;width:180px}
+.site27 header[data-nav] .brand27 img {position:absolute;width:177%;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-47%);pointer-events:none}
 header[data-nav] nav>ul>li>:is(a,button),header[data-nav] :is(a[href^="tel:"],button[aria-label]) {color:#f7f8fa!important;min-height:44px;align-items:center;display:inline-flex}
 header[data-nav] nav>ul>li>:is([aria-current],[data-active=true],a:hover,button:hover) {box-shadow:inset 0 -2px #fb4858}
 header[data-nav] button[aria-label]:hover {background:#ffffff19}
@@ -15,10 +14,15 @@ header[data-nav] button[aria-label]:hover {background:#ffffff19}
 [data-mobile-menu] {top:64px;max-height:calc(100dvh - 64px);padding-bottom:env(safe-area-inset-bottom)}
 .site27:has([data-mobile-menu]) .dock27 {display:none}
 .dock27 {display:flex;position:fixed;z-index:998;bottom:20px;right:24px;padding:5px;border:1px solid #ffffff36;background:#121418;color:white;box-shadow:0 8px 26px #0003;border-radius:16px;gap:4px}
+.dock27[hidden] {display:none}
+body:has([aria-label="Preferencias de cookies"]) .dock27 {display:none}
+.dock27 .camarito-launcher {position:static;min-height:44px;padding:6px 12px;border-radius:11px;box-shadow:none;border-color:#626975;font-size:13px}
+.dock27 .camarito-launcher .camarito-camera {width:30px;height:30px;border-radius:8px}
+.dock27 .camarito-launcher-caption {display:none}
 .dock27 a {display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;min-height:44px;border-radius:11px;font-size:14px;font-weight:700}
 .dock27 a:first-child {display:none}
 .dock27 svg {width:19px;height:19px}
-.dock27 a:last-child svg {fill:#6cf2a1}
+.dock27 a[href^="https://wa.me"] svg {fill:#6cf2a1}
 .dock27 a:hover {background:#32363b}
 .foot27 {background:#111317;color:#fff;padding-bottom:94px}
 .footTop27 {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff26;padding-block:22px}
@@ -95,11 +99,14 @@ header[data-nav] button[aria-label]:hover {background:#ffffff19}
   .site27 header[data-nav] nav>ul>li>div {left:0!important;transform:translateX(-22%)!important}
 }
 @media(max-width:1023px){
-  .site27 header[data-nav]>div>div,.site27 header[data-nav] a[aria-label*="Volver"] {height:64px!important}
+  .site27 header[data-nav]>div>div {height:64px!important}
+  .site27 header[data-nav] .brand27 {height:44px;width:156px}
   header[data-nav] button[aria-label] {justify-content:center;width:44px}
   .quote27 {margin-left:auto;margin-right:8px}
   .dock27 {left:0;right:0;bottom:0;border:0;border-radius:0;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));gap:8px}
-  .dock27 a {flex:1;background:#272b31}
+  .dock27 a {flex:1;min-width:0;background:#272b31;padding:10px 8px;font-size:12px;gap:6px}
+  .dock27 .camarito-launcher {flex:1;min-width:0;justify-content:center;gap:6px;padding:7px 8px;font-size:12px}
+  .dock27 .camarito-launcher .camarito-camera {width:24px;height:24px;background:transparent;border:0}
   .dock27 a:first-child {display:flex;background:#bb1b2b}
   .site27:has(input:focus,textarea:focus,select:focus) .dock27 {display:none}
 }
@@ -120,7 +127,7 @@ header[data-nav] button[aria-label]:hover {background:#ffffff19}
   .foot27 li {margin:0!important}
 }
 @media(max-width:370px){
-  .site27 header[data-nav] a[aria-label*="Volver"] {width:102px!important}
+  .site27 header[data-nav] .brand27 {width:128px}
   .quote27 {font-size:12px;padding:8px 9px;margin-right:4px}
   .site27 header[data-nav]>div {padding-inline:10px}
 }
@@ -134,13 +141,11 @@ header[data-nav] button[aria-label]:hover {background:#ffffff19}
 .news27>a>div:first-child {margin-inline:-18px;border-radius:19px 19px 0 0;background:#e7e9ed}
 .news27 h2 {letter-spacing:-.03em}
 @media(min-width:1024px){
-  header[data-nav] img:first-child {transform:scale(1.65);transform-origin:30% center}
   .site27[data-family=story] article .intro27 {padding:28px 32px;background:#f6f7f9;border-color:#c42030}
 }
 @media(max-width:620px){
   .storyHero27 {min-height:420px}
   .copy27 h1 {text-wrap:pretty}
-  .premium27 {padding-top:96px}
   .copy27 .links27 {gap:8px;justify-content:space-between}
   .caption27 strong {flex-basis:0;font-size:13px}
   .media27 {min-height:244px}

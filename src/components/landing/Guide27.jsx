@@ -5,12 +5,12 @@ import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import { getServiceForPath } from "@/lib/serviceByPath";
 
 const services = [
-  ["Alarmas Ajax","Detectar intrusiones","/alarmas-barcelona","ajax/kit-inicio.webp"],
   ["Cámaras CCTV","Vigilar el espacio","/camaras-barcelona","camaras-variedad-exterior.webp"],
+  ["Alarmas Ajax","Detectar intrusiones","/alarmas-barcelona","ajax/kit-inicio.webp"],
   ["Videoporteros","Ver quién llama","/videoporteros","videoportero.webp"],
   ["Control de accesos","Gestionar entradas","/control-accesos","control-accesos-biometrico.webp"]
 ];
-const groups = {Vivienda:[0,2,1], Empresa:[1,0,3,2], Comunidad:[2,3,1], Parking:[1,3,0]};
+const groups = {Vivienda:[0,1,2], Empresa:[0,1,3,2], Comunidad:[0,2,3], Parking:[0,3,1]};
 
 export default function Guide27(){
   const [place,setPlace]=useState("Vivienda");

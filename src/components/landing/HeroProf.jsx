@@ -1,74 +1,83 @@
-import React, { useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import React from "react";
+import { ArrowRight, ChevronDown, ShieldCheck, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import { businessStats } from "@/lib/businessStats";
 
-const SLIDES = [
+const SERVICES = [
   {
-    img: "/images/camaras-variedad-exterior.webp",
-    pos: "center center",
-    badge: "Cámaras de seguridad",
-    h1a: "Instalación de Alarmas y Cámaras",
-    h1b: "en Barcelona",
-    sub: "Cámaras Hikvision y Dahua, alarmas Ajax. Para viviendas, negocios y comunidades.",
+    id: "cameras",
+    title: "Cámaras de seguridad",
+    brand: "Hikvision · Dahua",
+    image: "/images/camaras-variedad-exterior.webp",
+    summary: "Tu espacio, a la vista desde el móvil.",
+    description: "Videovigilancia para viviendas, negocios, comunidades y parkings. Elegimos las cámaras y la grabación según tu espacio.",
+    path: "/camaras-barcelona",
+    link: "Ver cámaras y precios",
+    service: "Cámaras de seguridad",
+    action: "Presupuesto de cámaras",
   },
   {
-    img: "/images/hero-intruder.jpeg",
-    pos: "65% center",
-    badge: "Barcelona y área metropolitana",
-    h1a: "Alarmas y cámaras",
-    h1b: "sin cuotas mensuales",
-    sub: "Instalamos alarmas Ajax y cámaras con aviso directo a tu móvil. Sin permanencia y sin cuotas por el sistema.",
-  },
-  {
-    img: "/images/hero-ajax.jpeg",
-    pos: "center center",
-    badge: "Alarmas Ajax",
-    h1a: "Alarmas para casa y negocio",
-    h1b: "en Barcelona",
-    sub: "Instalamos y configuramos tu alarma Ajax. Cuando salta, te avisa al móvil. Con o sin conexión a central receptora: lo eliges tú.",
+    id: "alarms",
+    title: "Alarmas Ajax",
+    brand: "Seguridad conectada",
+    image: "/images/hero-ajax.jpeg",
+    summary: "Protección y avisos en tu móvil.",
+    description: "Alarmas para casa y negocio. Instalación, configuración y puesta en marcha. Con o sin conexión a central receptora: tú eliges.",
+    path: "/alarmas-barcelona",
+    link: "Ver alarmas y precios",
+    service: "Alarma",
+    action: "Presupuesto de alarma",
   },
 ];
 
 export default function HeroProf() {
   const { openDrawer } = useLeadDrawer();
-  const [active,setActive]=useState(0);
-  const slide=SLIDES[active];
-  return <section className="premium27">
-    <div className="wrap27 lead27">
-      <div className="copy27">
-        <small>Premium Tech Security</small>
-        <h1>{SLIDES[0].h1a} <span>{SLIDES[0].h1b}</span></h1>
-        <p>{SLIDES[0].sub}</p>
-        <div className="quickServices27">
-          {[
-            ["Cámaras CCTV","/images/camaras-variedad-exterior.webp","/camaras-barcelona","/camaras-sabadell"],
-            ["Alarmas Ajax","/images/hero-ajax.jpeg","/alarmas-barcelona","/alarmas-sabadell"]
-          ].map(([label,img,barcelona,sabadell])=><details key={label}>
-            <summary><img src={img} alt="" width="240" height="100"/><span>{label}<ChevronDown size={16}/></span></summary>
-            <div><Link to={barcelona}>Barcelona</Link><Link to={sabadell}>Sabadell</Link></div>
-          </details>)}
+
+  return (
+    <section className="premium27" aria-labelledby="home-title">
+      <div className="wrap27">
+        <div className="copy27">
+          <div>
+            <p className="eyebrow27"><span aria-hidden="true" /> Seguridad para tu día a día</p>
+            <h1 id="home-title">Instalación de cámaras y alarmas <span>en Barcelona</span></h1>
+          </div>
+          <p className="heroIntro27">Para tu casa, tu negocio y tu comunidad. Elige qué quieres proteger; nosotros nos encargamos de la instalación.</p>
         </div>
-        <div className="actions27"><button type="button" onClick={()=>openDrawer()}>Solicitar presupuesto gratis <ArrowRight size={17}/></button></div>
-        <div className="links27"><a href="#orientacion">Ver todas las soluciones ↓</a></div>
-      </div>
-      <div className="media27">
-        <img src={slide.img} alt="" style={{objectPosition:slide.pos}} fetchPriority="high"/>
-        <div aria-hidden="true" className="radar27"><i/></div>
-        <div className="caption27">
-          <strong aria-live="polite">{slide.badge}</strong>
-          {SLIDES.map((s,i)=><button type="button" key={s.img} aria-label={s.badge} aria-pressed={i===active} onClick={()=>setActive(i)}>0{i+1}</button>)}
+
+        <div className="quickServices27" aria-label="Elige tu sistema de seguridad">
+          {SERVICES.map(item => (
+            <details className="serviceChoice27" key={item.id} name="home-security-services">
+              <summary>
+                <div className="serviceImage27">
+                  <img src={item.image} alt="" width="1024" height="537" fetchPriority={item.id === "cameras" ? "high" : "auto"} decoding="async" />
+                  <span>{item.brand}</span>
+                </div>
+                <div className="serviceLabel27">
+                  <div><h2>{item.title}</h2><p>{item.summary}</p></div>
+                  <span className="serviceArrow27"><ChevronDown size={20} aria-hidden="true" /></span>
+                </div>
+                <span className="serviceHint27">Ver opciones <span aria-hidden="true">+</span></span>
+              </summary>
+              <div className="serviceDetails27">
+                <p>{item.description}</p>
+                <Link to={item.path}>{item.link} <ArrowRight size={17} aria-hidden="true" /></Link>
+                <button type="button" onClick={() => openDrawer(item.service)}>{item.action} <ArrowRight size={17} aria-hidden="true" /></button>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <div className="heroActions27">
+          <button type="button" onClick={() => openDrawer()}>Solicitar presupuesto gratis <ArrowRight size={18} aria-hidden="true" /></button>
+          <a href="#orientacion">¿Qué sistema necesitas? <ArrowRight size={17} aria-hidden="true" /></a>
+        </div>
+        <div className="proof27">
+          <span><MapPin size={16} aria-hidden="true" /> Barcelona y área metropolitana</span>
+          <span><ShieldCheck size={16} aria-hidden="true" /> Garantía · {businessStats.warrantyYears} años</span>
+          <a href={businessStats.mapsUrl}>Ver reseñas en Google <ArrowRight size={15} aria-hidden="true" /></a>
         </div>
       </div>
-    </div>
-    <div className="wrap27 proof27">
-      <span>Instalamos en Barcelona y área metropolitana, normalmente en 24-48h.</span>
-      <span>Garantía · {businessStats.warrantyYears} años</span>
-      <a href="https://share.google/trjJFOqRhcldWdEbg">★ {businessStats.googleRating} · Reseñas en Google ↗</a>
-    </div>
-    <details className="wrap27 more27"><summary>Sin permanencia · Presupuesto gratuito · Barcelona y Catalunya</summary>
-      {SLIDES.slice(1).map(s=><p key={s.img}><b>{s.h1a} {s.h1b}.</b> {s.sub}</p>)}
-    </details>
-  </section>
+    </section>
+  );
 }
