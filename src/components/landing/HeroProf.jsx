@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { ArrowDown, ArrowUpRight, Camera, ShieldCheck, Smartphone, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { businessStats } from "@/lib/businessStats";
-import SecurityTrackingDemo from "./SecurityTrackingDemo";
 import "./heroExperience27.css";
 
 const SYSTEMS = [
@@ -22,12 +21,9 @@ export default function HeroProf({ onSelectService }) {
           <h1 id="home-title">Cámaras y alarmas <span>en Barcelona.</span></h1>
           <p className="heroIntro27">Tu espacio, bajo control. Diseñamos e instalamos la seguridad que necesitas.</p>
         </div>
-        <div className="heroVisual27">
-          {cameras ? <SecurityTrackingDemo /> : (
-            <div className="heroAlarmVisual27">
-              <img className="heroAlarmImage27" src="/images/hero-ajax.jpeg" alt="Equipos del sistema de alarma Ajax" width="1672" height="941" decoding="async" />
-            </div>
-          )}
+        <div className="heroVisual27" aria-hidden="true">
+          <img key={active} className="heroOptics27" src={cameras ? "/images/pts-optics-2027.webp" : "/images/hero-ajax.jpeg"} alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
+          <span key={"glint-" + active} className="heroGlint27" />
         </div>
         <div className="heroSystems27" aria-label="Explora tu sistema de seguridad">
           {SYSTEMS.map(({ icon: Icon, ...item }) => (
