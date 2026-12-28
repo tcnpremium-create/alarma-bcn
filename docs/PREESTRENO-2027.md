@@ -1,8 +1,12 @@
-# Premium Tech Security · preparación del estreno 2027
+# Premium Tech Security · preparación y autorización del estreno
 
-## Decisión del propietario — 28/12/2026
+## Decisión vigente del propietario — 28/12/2026
 
-Preparar la nueva web con alta calidad visual y una base SEO sólida. El estreno se reserva para 2027; no hay fecha concreta acordada. El rediseño permanece en la rama `redesign/premium-2027` y en la PR #95 en borrador. No fusionar, promover a producción ni programar una publicación automática. La web pública continúa atendiendo clientes con su versión vigente.
+Tras revisar la segunda versión visual, Albert indica: «Así me gusta más. Ponle más detalles y ponlo a producción».
+
+Esta instrucción autoriza añadir los detalles finales y publicar ahora, y sustituye la decisión anterior de esperar hasta 2027. La publicación se realiza desde `main` después de comprobar la revisión final de la PR #95 y sus controles. Vercel debe generar un build con entorno de producción; no se promociona directamente el deployment de preview, porque el endpoint de presupuestos bloquea los envíos en ese entorno.
+
+La comunicación a clientes no forma parte de esta publicación y el texto preparado más abajo sigue siendo un borrador no enviado.
 
 ## Experiencia comercial — segunda revisión visual
 
@@ -19,6 +23,12 @@ Preparar la nueva web con alta calidad visual y una base SEO sólida. El estreno
 - Se retiran los montajes del chat legado roto y el seguimiento legado de teléfonos. Se mantienen LeadAPI, atribución de origen y analítica condicionada al consentimiento.
 
 La portada recibe el rediseño completo de esta revisión. La cabecera, Camarito y la retirada del popup de salida se aplican al conjunto de la web. Las páginas interiores conservan su contenido comercial específico.
+
+### Detalles finales solicitados tras aprobar el diseño
+
+- Marco óptico con esquinas y marcas finas, etiqueta contextual CCTV/Ajax en escritorio y cambio de imagen con una transición breve. El foco de teclado queda visible en tarjetas y enlaces. La preferencia de movimiento reducido desactiva estas animaciones.
+- Navegación dentro del flujo para ir a cámaras, alarmas, otras soluciones y proceso de instalación. Los anclajes respetan la altura de la cabecera; cámaras y alarmas mantienen el contexto del presupuesto. No se añade otra barra fija.
+- En móviles con poca altura se reserva espacio lateral para que Camarito no tape esta navegación. Los enlaces conservan una altura táctil mínima de 44 px.
 
 ## Referencias y herramientas
 
@@ -46,19 +56,19 @@ La portada recibe el rediseño completo de esta revisión. La cabecera, Camarito
 - 67 URLs del sitemap auditadas: 0 avisos y 0 problemas.
 - 140 vistas automatizadas (70 rutas en móvil y escritorio): 0 errores JavaScript, 0 desbordamientos horizontales, 0 imágenes locales cargadas rotas y 0 IDs duplicados detectados.
 - 70 encabezados principales visibles con JavaScript desactivado; portada comprobada a 320, 375, 390, 768, 1024 y 1440 px, incluyendo alturas móviles de 600 px.
-- 13 recorridos funcionales de esta revisión: presupuesto único, servicio seleccionado, kit elegido, desplegables, preguntas frecuentes, menú, Camarito, foco, Escape y preferencias de cookies.
+- 19 recorridos funcionales de la revisión final: presupuesto único, servicio seleccionado, kit elegido, desplegables, preguntas frecuentes, menú, Camarito, foco, Escape, preferencias de cookies y los cuatro accesos rápidos con sus contextos de servicio.
 - Un POST completamente simulado en esta revisión confirma servicio, página de origen e idempotencia. No se enviaron solicitudes ni correos reales. La revisión anterior había cubierto además validación, éxito, error 503, reintento y corte de red.
 - La analítica sigue sujeta al consentimiento; los eventos comprobados no incluyen nombre, teléfono ni correo.
 
 Estas comprobaciones son de laboratorio. No certifican Core Web Vitals de usuarios reales, una conformidad WCAG completa ni entrega de correo en producción.
 
-### Pase de lanzamiento pendiente
+### Pase de publicación autorizado
 
 1. Revisar la misma revisión de código que se vaya a publicar en móvil y escritorio.
 2. Ejecutar las pruebas existentes, el control de snapshots, el build y la auditoría de indexabilidad.
 3. Verificar navegación, teclados, menú, desplegables y Camarito; comprobar el formulario con solicitudes interceptadas durante desarrollo.
 4. Revisar las condiciones comerciales, fotografías propias y datos de contacto vigentes con el propietario.
-5. En el estreno acordado, verificar el formulario real desde el dominio oficial y confirmar recepción del aviso interno, sin enviar comunicaciones a clientes de prueba.
+5. Después del despliegue, comprobar el dominio oficial, la respuesta de la función de presupuestos y la conexión a la base de datos mediante consultas de lectura. Las pruebas simuladas no acreditan la entrega de correo; no se generan solicitudes ficticias ni avisos reales durante esta revisión.
 6. Tras publicar, revisar HTTP, canónicas, robots, sitemap, indexación y medición. Comparar solicitudes reales y visitas a páginas comerciales, no solo posiciones.
 
 ### Límite de las vistas previas

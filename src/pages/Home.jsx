@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Navbar from "../components/landing/Navbar";
 import HeroProf from "../components/landing/HeroProf";
+import HomeSectionNav27 from "../components/landing/HomeSectionNav27";
 import AdvancedSEO from "../components/seo/AdvancedSEO";
 import HomeCamerasBlock from "../components/landing/HomeCamerasBlock";
 import HomeAlarmsBlock from "../components/landing/HomeAlarmsBlock";
@@ -26,6 +27,7 @@ export default function Home() {
       <Navbar quoteService={selectedService} />
       <main>
         <HeroProf onSelectService={setSelectedService} />
+        <HomeSectionNav27 onSelectService={setSelectedService} />
         <HomeCamerasBlock onOpenModal={chooseKit} />
         <HomeAlarmsBlock onOpenModal={chooseKit} />
         <HomeExperience27 />

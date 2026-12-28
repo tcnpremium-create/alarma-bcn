@@ -22,8 +22,9 @@ export default function HeroProf({ onSelectService }) {
           <p className="heroIntro27">Tu espacio, bajo control. Diseñamos e instalamos la seguridad que necesitas.</p>
         </div>
         <div className="heroVisual27" aria-hidden="true">
-          <img className="heroOptics27" src={cameras ? "/images/pts-optics-2027.webp" : "/images/hero-ajax.jpeg"} alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
-          <span className="heroGlint27" />
+          <img key={active} className="heroOptics27" src={cameras ? "/images/pts-optics-2027.webp" : "/images/hero-ajax.jpeg"} alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
+          <div className="heroVisualFrame27"><span>{cameras ? "01 / CCTV" : "02 / AJAX"}</span></div>
+          <span key={"glint-" + active} className="heroGlint27" />
           <div className="heroVisualLabel27"><span /> {cameras ? "Óptica. Precisión. Control." : "Detección. Avisos. Control."}</div>
           <span className="heroVisualNote27">{cameras ? "Composición visual" : "Ecosistema Ajax"}</span>
         </div>
