@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { IS_PRIVATE_REVIEW } from '@/lib/privateReview';
 
 export default function SEOHead({ 
   title, 
@@ -25,14 +26,14 @@ export default function SEOHead({
 
     if (description) updateMetaTag('description', description);
     if (keywords) updateMetaTag('keywords', keywords);
-    if (noindex) {
+    if (IS_PRIVATE_REVIEW || noindex) {
       let robots = document.querySelector('meta[name="robots"]');
       if (!robots) {
         robots = document.createElement('meta');
         robots.name = 'robots';
         document.head.appendChild(robots);
       }
-      robots.content = 'noindex, nofollow';
+      robots.content = IS_PRIVATE_REVIEW ? 'noindex, nofollow, noarchive' : 'noindex, nofollow';
     }
 
     // Open Graph

@@ -1,3 +1,5 @@
+import { SHOWROOM_2027 } from '@/lib/showroom2027';
+import PrivateLayout from '@/private2027/PrivateLayout';
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -80,7 +82,7 @@ function LayoutInner({ children }) {
 export default function Layout({ children }) {
   return (
     <LeadDrawerProvider>
-      <LayoutInner>{children}</LayoutInner>
+      {SHOWROOM_2027 ? <PrivateLayout>{children}</PrivateLayout> : <LayoutInner>{children}</LayoutInner>}
     </LeadDrawerProvider>
   );
 }

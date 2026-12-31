@@ -2,6 +2,7 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import { ALARM_KITS } from "@/data/alarmKits";
 import { businessStats } from "@/lib/businessStats";
+import { IS_PRIVATE_REVIEW } from "@/lib/privateReview";
 
 // lowPrice/highPrice del JSON-LD se calculan desde la fuente única de
 // datos en vez de hardcodearse aquí — así nunca vuelven a quedar
@@ -13,7 +14,7 @@ const ALARM_HIGH_PRICE = String(Math.max(...ALARM_PRICES));
 const SEO_DATA = {
   "/alarmas-barcelona": {
     title: "Empresa de Alarmas en Barcelona | Instalación Ajax sin Cuotas",
-    description: "Instaladores de alarmas Ajax en Barcelona para hogares, negocios y comunidades. Kits desde 419 € + IVA con instalación. CRA opcional. Presupuesto gratis.",
+    description: `Instaladores de alarmas Ajax en Barcelona para hogares, negocios y comunidades. Kits desde ${ALARM_LOW_PRICE} € + IVA con instalación. CRA opcional. Presupuesto gratis.`,
     keywords: "alarmas Barcelona, cámaras seguridad Barcelona, instalación alarmas Barcelona, empresa seguridad Barcelona, AJAX Barcelona, Hikvision Barcelona",
     canonical: "https://alarmasenbarcelona.com/alarmas-barcelona"
   },
@@ -45,15 +46,15 @@ const SEO_DATA = {
 
 const ALARM_FAQS = [
   { q: "¿Cuánto tiempo tarda la instalación de una alarma Ajax?", a: "Una instalación residencial estándar se completa en 3-4 horas. Al ser 100% inalámbrica, no requiere obra ni canaletas. Instalaciones de oficinas o comunidades pueden requerir 1 día." },
-  { q: "¿Necesito línea de teléfono fija?", a: "No. Ajax trabaja sobre WiFi, Ethernet y tiene SIM de respaldo integrada en el Hub. Si falla el internet, cambia a red móvil automáticamente sin intervención humana." },
-  { q: "¿Qué pasa si cortan la luz?", a: "El Hub 2 tiene batería de respaldo interna de hasta 16 horas. Los sensores y detectores Ajax funcionan con pilas de larga duración (3-7 años) independientemente de la red eléctrica." },
+  { q: "¿Necesito línea de teléfono fija?", a: "No necesitas una línea fija. Los canales de comunicación disponibles dependen del modelo de Hub. El respaldo por red móvil requiere una SIM y un servicio de datos configurados; te indicamos las conexiones incluidas en tu presupuesto." },
+  { q: "¿Qué pasa si cortan la luz?", a: "La central dispone de batería de respaldo y los detectores inalámbricos funcionan con pilas. La autonomía depende del modelo, la configuración y las condiciones de uso; confirmamos estos datos para los equipos de tu instalación." },
   { q: "¿Incluye servicio de CRA (Central Receptora de Alarmas)?", a: "Tienes dos opciones y decides tú. Sin conexión a CRA: la alarma te avisa en el móvil y suena la sirena, sin cuotas. Con conexión a CRA: una central receptora homologada vigila el sistema; es un servicio opcional que se contrata aparte y no está incluido en el precio. Instalamos las dos; te lo explicamos sin compromiso al hacer el presupuesto." },
-  { q: "¿Puedo controlar la alarma desde el móvil?", a: "Sí, mediante la app oficial Ajax Systems para iOS y Android. Armar, desarmar, recibir notificaciones, ver el historial de eventos y acceder a las imágenes MotionCam en tiempo real." },
-  { q: "¿Qué diferencia hay entre alarma inalámbrica Ajax y sistemas cableados?", a: "Ajax no requiere obra, se instala en horas, es ampliable en cualquier momento y tiene comunicación redundante (WiFi + SIM). Para viviendas y pymes, Ajax ofrece el mejor equilibrio entre fiabilidad, facilidad y seguridad del mercado." },
-  { q: "¿Son los sistemas Ajax compatibles con comunidades de vecinos?", a: "Sí. Ajax Hub 3 gestiona hasta 200 dispositivos en una sola instalación. Permite zonas independientes, administración multidispositivo y acceso diferenciado por usuario. Ideal para comunidades de vecinos y grandes empresas." },
+  { q: "¿Puedo controlar la alarma desde el móvil?", a: "Sí, mediante la app oficial Ajax Systems para iOS y Android puedes armar, desarmar y consultar avisos e historial. La verificación por imagen requiere detectores MotionCam y una central compatible. El kit Alarma Hogar incluye un detector sin cámara." },
+  { q: "¿Qué diferencia hay entre alarma inalámbrica Ajax y sistemas cableados?", a: "Los detectores inalámbricos se comunican por radio con la central y reducen el cableado de la instalación. La central necesita alimentación y los canales de comunicación adecuados. Las ampliaciones y conexiones disponibles dependen de los equipos elegidos." },
+  { q: "¿Son los sistemas Ajax compatibles con comunidades de vecinos?", a: "Sí, podemos estudiar una configuración para los accesos o zonas que necesite proteger la comunidad. La capacidad de dispositivos, grupos y usuarios depende del modelo de central; la elección se realiza tras valorar el edificio." },
 ];
 
-export default function CityLandingSEO({ path }) {
+export default function CityLandingSEO({ path, faqs = ALARM_FAQS }) {
   const seo = SEO_DATA[path];
   const isBarcelona = path === "/alarmas-barcelona";
   if (!seo) return null;
@@ -106,7 +107,7 @@ export default function CityLandingSEO({ path }) {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": ALARM_FAQS.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+        "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
       }
     ]
   };
@@ -117,6 +118,7 @@ export default function CityLandingSEO({ path }) {
       <meta name="description" content={seo.description} />
       <meta name="keywords" content={seo.keywords} />
       <link rel="canonical" href={seo.canonical} />
+      {IS_PRIVATE_REVIEW && <meta name="robots" content="noindex, nofollow, noarchive" />}
       <meta property="og:title" content={seo.title} />
       <meta property="og:description" content={seo.description} />
       <meta property="og:url" content={seo.canonical} />

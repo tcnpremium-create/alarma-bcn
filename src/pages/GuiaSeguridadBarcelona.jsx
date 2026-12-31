@@ -4,6 +4,11 @@ import FooterSection from "../components/landing/FooterSection";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ALARM_KITS } from "@/data/alarmKits";
+import { CAMERA_KITS } from "@/data/cameraKits";
+
+const ALARM_ENTRY = ALARM_KITS.find((kit) => kit.id === "hogar");
+const CAMERA_ENTRY = CAMERA_KITS.find((kit) => kit.id === "basico");
 
 export default function GuiaSeguridadBarcelona() {
   return (
@@ -68,7 +73,7 @@ export default function GuiaSeguridadBarcelona() {
 
             <h2 className="text-2xl font-bold text-[#0A1628] mt-10 mb-4">¿Cuánto cuesta instalar una alarma en Barcelona?</h2>
             <p>
-              Los precios varían según el tipo de sistema y la superficie a proteger. Nuestro kit de alarma AJAX para vivienda parte de 399€ + IVA con instalación incluida, y nuestros kits de videovigilancia desde 689€ + IVA. Un sistema completo para un negocio o comunidad requiere una valoración personalizada del espacio. Es fundamental elegir un instalador profesional que ofrezca garantía en equipos y mano de obra, sin permanencias ni contratos abusivos. Solicita un presupuesto gratuito y sin compromiso para conocer el precio exacto de tu instalación.
+              Los precios varían según el tipo de sistema y la superficie a proteger. Nuestro kit {ALARM_ENTRY.title} de Ajax cuesta {ALARM_ENTRY.price} € + IVA con instalación incluida, y nuestros kits de videovigilancia parten de {CAMERA_ENTRY.price} € + IVA, según las condiciones del kit. Un sistema completo para un negocio o comunidad requiere una valoración personalizada del espacio. Es fundamental elegir un instalador profesional que ofrezca garantía en equipos y mano de obra, sin permanencias ni contratos abusivos. Solicita un presupuesto gratuito y sin compromiso para conocer el precio exacto de tu instalación.
             </p>
 
             <h2 className="text-2xl font-bold text-[#0A1628] mt-10 mb-4">Cómo elegir al mejor instalador de alarmas</h2>

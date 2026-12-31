@@ -47,7 +47,7 @@
  *   pedido cambiarla, kit sin tocar). Se muestra junto al título.
  * - price: importe numérico como string (con separador de miles "."),
  *   SIN el símbolo "€" — cada componente construye el texto visible
- *   ("Desde 1.399 € + IVA") a partir de este número, sin duplicar
+ *   ("Desde [precio] € + IVA") a partir de este número, sin duplicar
  *   precios en JSON-LD ni en otros componentes (ver
  *   CityLandingSEO.jsx, que calcula lowPrice/highPrice desde este
  *   array en vez de tener el precio hardcodeado).

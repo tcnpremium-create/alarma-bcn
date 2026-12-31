@@ -1,3 +1,5 @@
+import { SHOWROOM_2027 } from '@/lib/showroom2027';
+import ShowroomHome from '@/private2027/ShowroomHome';
 import React from "react";
 import Navbar from "../components/landing/Navbar";
 import HeroProf from "../components/landing/HeroProf";
@@ -16,6 +18,10 @@ import FinalCTA from "../components/landing/FinalCTA";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
 
 export default function Home() {
+  return SHOWROOM_2027 ? <ShowroomHome /> : <PublicHome />;
+}
+
+function PublicHome() {
   const { openDrawer } = useLeadDrawer();
 
   return (

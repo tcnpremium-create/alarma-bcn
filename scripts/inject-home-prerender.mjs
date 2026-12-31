@@ -47,7 +47,7 @@ const snapshotHtml = readFileSync(SNAPSHOT, 'utf8');
 // (incluido el <script type="module"> real) en una sola captura corrupta.
 const snapshotHead = snapshotHtml.match(/<head>([\s\S]*?)<\/head>/)[1].replace(/<!--[\s\S]*?-->/g, '');
 const helmetTags = [...snapshotHead.matchAll(
-  /<title[^>]*>[\s\S]*?<\/title>|<meta[^>]+name="(?:description|twitter:[^"]+)"[^>]*\/?>|<meta[^>]+property="og:[^"]+"[^>]*\/?>|<link[^>]+rel="canonical"[^>]*\/?>|<script[^>]+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g
+  /<title[^>]*>[\s\S]*?<\/title>|<meta[^>]+name="(?:description|twitter:[^"]+)"[^>]*\/?>|<meta[^>]+property="og:[^"]+"[^>]*\/?>|<link[^>]+rel="canonical"[^>]*\/?>|<link(?=[^>]*\brel="preload")(?=[^>]*\bas="image")[^>]*\/?>|<script[^>]+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g
 )].map((m) => m[0]);
 
 if (helmetTags.length === 0) {

@@ -13,6 +13,8 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-review
+public/private-review.html
 dist-ssr
 *.local
 
@@ -29,3 +31,7 @@ dist-ssr
 
 .env
 .claude/
+
+# Private analytics and offline review exports are delivered through Library.
+docs/PRIVATE-*
+Premium_Tech_Security_*Prueba_Privada*

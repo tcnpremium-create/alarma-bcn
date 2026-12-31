@@ -90,7 +90,7 @@ export const BARCELONA_EXTRA_FAQS = [
   },
 ];
 
-export default function CamerasBarcelonaGuide({ onRequestQuote }) {
+export default function CamerasBarcelonaGuide({ onRequestQuote, showQuoteActions = true }) {
   return (
     <>
       {/* ── SEGMENTOS ── */}
@@ -129,7 +129,7 @@ export default function CamerasBarcelonaGuide({ onRequestQuote }) {
 
       {/* ── CTA PRESUPUESTO ── acceso directo a formulario, WhatsApp y teléfono
           justo después de los segmentos, que es donde se decide el tipo de instalación. */}
-      <section id="presupuesto" style={{ backgroundColor: "#fff", padding: "0 20px 56px" }}>
+      {showQuoteActions && <section id="presupuesto" style={{ backgroundColor: "#fff", padding: "0 20px 56px" }}>
         <div className="max-w-5xl mx-auto" style={{ background: "#0A0A1A", borderRadius: 20, padding: "28px 24px" }}>
           <h2 style={{ ...h2, color: "#fff", fontSize: 22 }}>Solicita presupuesto gratuito para instalar cámaras de seguridad</h2>
           <p style={{ color: "rgba(255,255,255,0.78)", fontSize: 15, lineHeight: 1.65, margin: "0 0 18px", maxWidth: 680 }}>
@@ -150,7 +150,7 @@ export default function CamerasBarcelonaGuide({ onRequestQuote }) {
             También instalamos en <Link to="/Hospitalet" style={{ color: "#F87171" }}>L'Hospitalet</Link> y <Link to="/camaras-sabadell" style={{ color: "#F87171" }}>Sabadell</Link>.
           </p>
         </div>
-      </section>
+      </section>}
 
       {/* ── CCTV / IP / NVR ── */}
       <section id="cctv-ip" style={{ backgroundColor: "#0A0A1A", padding: "56px 20px" }}>
@@ -201,9 +201,9 @@ export default function CamerasBarcelonaGuide({ onRequestQuote }) {
               Un disco lleno, una cámara desenfocada o una app que ya no conecta dejan el sistema sin grabar justo cuando hace falta. Revisamos cámaras, grabador y disco duro, actualizamos el firmware y comprobamos el acceso desde el móvil, también en instalaciones Hikvision y Dahua que no hicimos nosotros.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <button type="button" onClick={onRequestQuote} style={{ backgroundColor: "#C53030", color: "#fff", fontWeight: 800, fontSize: 15, borderRadius: 50, padding: "13px 24px", border: "none", cursor: "pointer" }}>
+              {showQuoteActions && <button type="button" onClick={onRequestQuote} style={{ backgroundColor: "#C53030", color: "#fff", fontWeight: 800, fontSize: 15, borderRadius: 50, padding: "13px 24px", border: "none", cursor: "pointer" }}>
                 Pedir revisión o presupuesto →
-              </button>
+              </button>}
               <Link to="/MantenimientoSoporte" style={{ border: "2px solid #E5E7EB", color: "#0A0A1A", fontWeight: 700, fontSize: 15, borderRadius: 50, padding: "11px 22px", textDecoration: "none" }}>
                 Ver servicio de mantenimiento
               </Link>

@@ -1,3 +1,4 @@
+import { IS_PRIVATE_REVIEW } from './privateReview.js';
 /**
  * consent.js — gestión de consentimiento de cookies no esenciales
  * (analítica + publicidad) y carga condicionada de los scripts de
@@ -45,6 +46,7 @@ const ADSENSE_CLIENT = "ca-pub-9051549124466549";
 
 /** Lee el consentimiento guardado. null si el usuario aún no ha decidido. */
 export function getConsent() {
+  if (IS_PRIVATE_REVIEW) return { necessary: true, analytics: false, advertising: false };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : readCookie();
@@ -117,6 +119,7 @@ function enableAdvertising() {
 
 /** Aplica un consentimiento: carga (o mantiene desactivados) los scripts correspondientes. */
 export function applyConsent(consent, { sendPageView = false } = {}) {
+  if (IS_PRIVATE_REVIEW) { disableAnalytics(); return; }
   if (consent.analytics) enableAnalytics({ sendPageView });
   else disableAnalytics();
 
@@ -127,6 +130,7 @@ export function applyConsent(consent, { sendPageView = false } = {}) {
 
 /** Guarda y aplica un consentimiento (usado por Aceptar/Rechazar/Configurar). */
 export function setConsent(consent) {
+  if (IS_PRIVATE_REVIEW) return;
   persistConsent(consent);
   applyConsent(consent, { sendPageView: true });
 }

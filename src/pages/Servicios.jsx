@@ -185,7 +185,7 @@ export default function Servicios() {
     "@type": "ProfessionalService",
     "name": "Premium Tech Security - Servicios de Seguridad",
     "description": "Instalación profesional de sistemas de seguridad en Barcelona y Catalunya. Alarmas, cámaras CCTV, control de accesos y videoporteros.",
-    "url": window.location.href,
+    "url": "https://alarmasenbarcelona.com/Servicios",
     "areaServed": [
       {
         "@type": "City",

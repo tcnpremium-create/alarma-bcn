@@ -1,6 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { businessStats } from "@/lib/businessStats";
+import { IS_PRIVATE_REVIEW } from "@/lib/privateReview";
 
 const SITE_URL = "https://alarmasenbarcelona.com";
 // Logo alojado localmente (antes en Supabase Storage externo — se traía
@@ -233,7 +234,7 @@ export default function AdvancedSEO({
       <meta name="geo.placename" content={serviceArea || "Barcelona"} />
       
       {/* Robots */}
-      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+      <meta name="robots" content={IS_PRIVATE_REVIEW ? "noindex, nofollow, noarchive" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
       
       {/* Structured Data */}
       <script type="application/ld+json">

@@ -1,3 +1,4 @@
+import { IS_PRIVATE_REVIEW } from '../lib/privateReview.js';
 import { leadSourcePage } from '../lib/leadSource';
 
 // API helper — reemplaza base44.entities completamente
@@ -34,6 +35,8 @@ export class LeadError extends Error {
   }
 }
 
+export const LEAD_REQUEST_TIMEOUT_MS = 20_000;
+
 // Una clave por contenido: reintentar o pulsar dos veces el mismo envío reutiliza la clave
 // y el servidor devuelve la solicitud ya guardada en vez de crear otra.
 const submissionKeys = new Map();
@@ -65,26 +68,41 @@ const adminHeaders = () => {
 
 export const LeadAPI = {
   async create(data, { origen } = {}) {
-    let res;
+    if (IS_PRIVATE_REVIEW) throw new LeadError("validation", "Revisión privada: envío desactivado.");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), LEAD_REQUEST_TIMEOUT_MS);
     try {
-      res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          origen: origen || data.origen,
-          idempotency_key: keyFor(data),
-          source_page: sourcePageForLead(),
-        }),
-      });
-    } catch (err) {
-      throw new LeadError("network", "No hemos recibido respuesta del servidor", { cause: err });
+      let res;
+      try {
+        res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            ...data,
+            origen: origen || data.origen,
+            // Un timeout no elimina la clave: el servidor podría haber guardado
+            // el lead aunque la respuesta no haya llegado al navegador.
+            idempotency_key: keyFor(data),
+            source_page: sourcePageForLead(),
+          }),
+        });
+      } catch (err) {
+        throw new LeadError("network", "No hemos recibido respuesta del servidor", { cause: err, timedOut: controller.signal.aborted });
+      }
+      let body = null;
+      try { body = await res.json(); } catch (err) {
+        if (controller.signal.aborted) {
+          throw new LeadError("network", "No hemos recibido la respuesta completa del servidor", { cause: err, timedOut: true });
+        }
+        // Un cuerpo no JSON nunca se considera un envío confirmado.
+      }
+      if (res.status === 400) throw new LeadError("validation", body?.error || "Revisa los datos del formulario", { field: body?.field });
+      if (!res.ok || !body?.success) throw new LeadError("server", body?.error || "Error del servidor", { status: res.status });
+      return body; // { success, saved, id, duplicate, notification: 'sent'|'pending'|'failed', ... }
+    } finally {
+      clearTimeout(timeout);
     }
-    let body = null;
-    try { body = await res.json(); } catch { /* cuerpo no JSON */ }
-    if (res.status === 400) throw new LeadError("validation", body?.error || "Revisa los datos del formulario", { field: body?.field });
-    if (!res.ok || !body?.success) throw new LeadError("server", body?.error || "Error del servidor", { status: res.status });
-    return body; // { success, saved, id, duplicate, notification: 'sent'|'pending'|'failed', ... }
   },
 
   async list() {

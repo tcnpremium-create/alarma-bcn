@@ -1,6 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { businessStats } from "@/lib/businessStats";
+import { IS_PRIVATE_REVIEW } from "@/lib/privateReview";
 
 /**
  * LocalitySEO - Full SEO component for locality-specific pages.
@@ -78,7 +79,7 @@ export default function LocalitySEO({
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Premium Tech Security" />
       <meta property="og:locale" content="es_ES" />
-      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+      <meta name="robots" content={IS_PRIVATE_REVIEW ? "noindex, nofollow, noarchive" : "index, follow, max-snippet:-1, max-image-preview:large"} />
       <meta name="geo.region" content="ES-CT" />
       <meta name="geo.placename" content={city} />
       {lat && lng && <meta name="geo.position" content={`${lat};${lng}`} />}
