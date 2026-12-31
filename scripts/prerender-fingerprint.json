@@ -1,8 +1,9 @@
 {
- "combined": "155efef4fd893a55",
+ "combined": "2bda8e4fcb3e5a14",
  "files": {
   "index.html": "0c69c5f744af1c37",
   "public/sitemap.xml": "c74cd344e0057f58",
+  "scripts/prerender-ssr.mjs": "5e6a4c17276c8e05",
   "src/App.jsx": "78044de26461c8dd",
   "src/Layout.jsx": "1788bb72ea95af1b",
   "src/api/api.js": "49999b507456318c",
@@ -238,6 +239,7 @@
   "src/private2027/ShowroomHome.jsx": "c16753e4ca136b54",
   "src/private2027/aftercare.css": "40155601a0c73137",
   "src/private2027/launch2027.css": "d95e2821cb3e02d9",
-  "src/private2027/showroom.css": "4552ff8b5fc3421a"
+  "src/private2027/showroom.css": "4552ff8b5fc3421a",
+  "vite.config.js": "fcf653d424efc9b6"
  }
 }

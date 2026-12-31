@@ -53,6 +53,10 @@ function collectFiles() {
   walk(path.join(ROOT, 'src'));
   out.push(path.join(ROOT, 'index.html'));
   out.push(path.join(ROOT, 'public/sitemap.xml'));
+  // Mode boundaries and the SSR renderer also change the HTML delivered by a
+  // build, even when no page component changed. Include them in the contract.
+  out.push(path.join(ROOT, 'vite.config.js'));
+  out.push(path.join(ROOT, 'scripts/prerender-ssr.mjs'));
   return out.filter(existsSync).sort();
 }
 

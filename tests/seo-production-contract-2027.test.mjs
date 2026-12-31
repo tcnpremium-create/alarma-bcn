@@ -3,7 +3,9 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { loadConfigFromFile } from 'vite';
 import {
@@ -56,9 +58,24 @@ test('home discovers cameras, Ajax and video intercoms through real anchors befo
   }
 });
 
-test('private mode blocks indexing in the initial document and server header, production does not', async () => {
+test('without local env files, private mode protects HTML, server and client while production stays public', async () => {
+  const emptyDirectory = await mkdtemp(path.join(tmpdir(), 'pts-clean-env-'));
+  const originalDirectory = process.cwd();
+  const configurations = {};
+  try {
+    // The local .env.private is intentionally ignored by Git. Model CI's clean
+    // checkout instead of letting that local file hide a missing mode boundary.
+    process.chdir(emptyDirectory);
+    for (const mode of ['production', 'private']) {
+      configurations[mode] = await loadConfigFromFile({ command: 'build', mode }, path.join(ROOT, 'vite.config.js'), ROOT, 'silent');
+    }
+  } finally {
+    process.chdir(originalDirectory);
+    await rm(emptyDirectory, { recursive: true, force: true });
+  }
   for (const mode of ['production', 'private']) {
-    const result = await loadConfigFromFile({ command: 'build', mode }, path.join(ROOT, 'vite.config.js'), ROOT, 'silent');
+    const result = configurations[mode];
+    assert.equal(result.config.define['import.meta.env.VITE_PRIVATE_REVIEW'], JSON.stringify(mode === 'private' ? '1' : '0'), `${mode}: client private flag differs from the HTML boundary`);
     const plugin = result.config.plugins.flat().find(plugin => plugin.name === 'private-review-boundary');
     assert.ok(plugin, 'Review boundary plugin is required');
     const html = plugin.transformIndexHtml(shell);

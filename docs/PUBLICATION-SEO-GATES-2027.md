@@ -77,10 +77,13 @@ privada ni un formulario simulado como sustituto del recorrido de captación.
 
 - `SHOWROOM_2027` decide la presentación. No activa protección privada.
 - `VITE_PRIVATE_REVIEW=1` conserva `noindex, nofollow, noarchive` en la revisión.
+- `vite --mode private` activa esas mismas protecciones y la bandera del cliente
+  aunque no exista ningún `.env.private`, como sucede en un clon limpio de CI.
 - `VITE_REVIEW_FILE=1` pertenece a la exportación local con navegación por hash.
 - La generación pública rechaza ambas variables cuando están activadas.
 - El plugin de Vite se prueba en ambos modos: la revisión añade `X-Robots-Tag`
   y elimina el sitemap del documento; la configuración pública no lo hace.
+  La prueba se ejecuta desde un directorio temporal sin archivos de entorno.
 - `robots.txt`, sitemap, manifiesto y rewrites deben conservar las rutas
   comerciales. No debe existir un rewrite general de rutas desconocidas a la
   home, que convertiría errores reales en respuestas con contenido incorrecto.

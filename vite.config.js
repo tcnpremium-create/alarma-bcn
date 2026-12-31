@@ -4,8 +4,13 @@ import path from 'path'
 import { readFileSync } from 'node:fs'
 
 export default defineConfig(({ mode }) => {
-  const privateReview = loadEnv(mode, process.cwd(), '').VITE_PRIVATE_REVIEW === '1';
+  // The named private mode must remain protected in a clean checkout, where
+  // ignored .env.private files do not exist. Keep HTML, server and client aligned.
+  const privateReview = mode === 'private' || loadEnv(mode, process.cwd(), '').VITE_PRIVATE_REVIEW === '1';
   return {
+  define: {
+    'import.meta.env.VITE_PRIVATE_REVIEW': JSON.stringify(privateReview ? '1' : '0'),
+  },
   plugins: [react(), {
     name: 'private-review-boundary',
     transformIndexHtml(html) {
