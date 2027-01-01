@@ -45,7 +45,7 @@ function buildSchema(slug, article, seoData) {
       'datePublished': article.date,
       'dateModified': article.date,
       'inLanguage': 'es-ES',
-      'image': [article.image, ...images.map(i => i.src)],
+      'image': [article.image, ...images.map(i => i.src)].map(src => new URL(src, SITE_URL).href),
       'author': {
         '@type': 'Organization',
         '@id': `${SITE_URL}#organization`,
@@ -121,6 +121,22 @@ function extractH2s(html) {
     matches.push({ text, id });
   }
   return matches;
+}
+
+// El encabezado ya incluye negocio, artículo, ruta y preguntas visibles.
+// Quitar solo los grafos heredados de estas fichas sin alterar el contenido.
+function withoutLegacySchema(html) {
+  return html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi, (original, body) => {
+    try {
+      const data = JSON.parse(body);
+      if (!data['@graph']?.some(node => node['@type'] === 'LocalBusiness' && node.name === 'Premium Tech Security')) return original;
+      const graph = data['@graph'].filter(node => !['LocalBusiness', 'Article', 'BreadcrumbList', 'FAQPage'].includes(node['@type']));
+      if (!graph.length) return '';
+      return original.replace(body, () => JSON.stringify({ ...data, '@graph': graph }).replace(/</g, '\\u003c'));
+    } catch {
+      return original;
+    }
+  });
 }
 
 /**
@@ -203,7 +219,7 @@ export default function BlogArticle() {
   const schema = useMemo(() => article ? buildSchema(slug, article, seoData) : null, [slug, article]);
   const tocItems = useMemo(() => article ? extractH2s(article.content) : [], [article]);
   const processedContent = useMemo(
-    () => (article ? injectH2Ids(dedupeH1(article.content, article.title)) : ''),
+    () => (article ? injectH2Ids(dedupeH1(withoutLegacySchema(article.content), article.title)) : ''),
     [article]
   );
 
@@ -250,7 +266,7 @@ export default function BlogArticle() {
         <meta property="og:type" content="article" />
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={metaDesc} />
-        <meta property="og:image" content={article.image} />
+        <meta property="og:image" content={new URL(article.image, SITE_URL).href} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:site_name" content="Alarmas Barcelona | Premium Tech Security" />
@@ -259,7 +275,7 @@ export default function BlogArticle() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={metaDesc} />
-        <meta name="twitter:image" content={article.image} />
+        <meta name="twitter:image" content={new URL(article.image, SITE_URL).href} />
         {schema && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
       </Helmet>
 
@@ -269,7 +285,7 @@ export default function BlogArticle() {
         <meta itemProp="headline" content={seoTitle} />
         <meta itemProp="description" content={metaDesc} />
         <meta itemProp="datePublished" content={article.date} />
-        <meta itemProp="image" content={article.image} />
+        <meta itemProp="image" content={new URL(article.image, SITE_URL).href} />
 
         {/* Hero */}
         <div className="relative h-[55vh] sm:h-[65vh] overflow-hidden">
@@ -495,8 +511,8 @@ export default function BlogArticle() {
                   <a href="tel:+34638109947" className="block w-full bg-white text-[#E63946] text-center font-bold py-3 rounded-xl hover:bg-white/90 transition-colors mb-2 text-sm">
                     📞 638 10 99 47
                   </a>
-                  <a href="/#contacto" onClick={(e) => { e.preventDefault(); openDrawer("Alarma"); }} className="block w-full border border-white/50 text-white text-center font-semibold py-2.5 rounded-xl hover:bg-white/10 transition-colors text-sm">
-                    Enviar mensaje
+                  <a href="/#contacto" onClick={(e) => { e.preventDefault(); openDrawer(primaryService.drawer); }} className="block w-full border border-white/50 text-white text-center font-semibold py-2.5 rounded-xl hover:bg-white/10 transition-colors text-sm">
+                    Pedir presupuesto de {primaryService.name}
                   </a>
                 </div>
 

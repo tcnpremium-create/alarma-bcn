@@ -119,6 +119,7 @@ export default function CityLandingSEO({ path, faqs = ALARM_FAQS }) {
       <meta name="keywords" content={seo.keywords} />
       <link rel="canonical" href={seo.canonical} />
       {IS_PRIVATE_REVIEW && <meta name="robots" content="noindex, nofollow, noarchive" />}
+      <meta property="og:image" content="https://alarmasenbarcelona.com/images/ajax-hero-dispositivos.jpeg" />
       <meta property="og:title" content={seo.title} />
       <meta property="og:description" content={seo.description} />
       <meta property="og:url" content={seo.canonical} />

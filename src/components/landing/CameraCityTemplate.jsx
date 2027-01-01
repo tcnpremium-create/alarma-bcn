@@ -204,6 +204,9 @@ export default function CameraCityTemplate({ city, seoTitle, seoDescription, seo
         </div>
       </section>
 
+      {city === "Sabadell" && <aside className="bg-white px-5 py-5 text-slate-800">
+        <p className="max-w-5xl mx-auto">¿Tu comunidad necesita ver quién llama al portal? Consulta la <a className="font-semibold underline text-[#a51f30]" href="/videoporteros">instalación de videoporteros para comunidades</a>. Para un garaje, indica cuántas rampas y entradas peatonales hay.</p>
+      </aside>}
       {/* ── KITS DE CÁMARAS ── */}
       <CameraKitsGrid city={city} onRequestQuote={(kit) => (kit?.title ? openDrawer(`${kit.title} (${kit.cameras}) — cámaras en ${city}`) : openQuote())} />
 

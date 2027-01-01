@@ -19,7 +19,7 @@ export default function ShowroomHome() {
     <main>
       <section className="s27-hero">
         <div className="s27-wrap">
-          <div className="s27-hero-heading"><div><span className="s27-eyebrow">Barcelona · Sabadell · Vallès</span><h1>Cámaras y alarmas.<br /><span>Tu tranquilidad, instalada.</span></h1></div><p>Seguridad profesional para tu casa y tu negocio.<br className="s27-desktop-only" /> Equipos en propiedad.</p></div>
+          <div className="s27-hero-heading"><div><span className="s27-eyebrow">Barcelona · Sabadell · Vallès</span><h1>Cámaras y alarmas.<br /><span>Tu tranquilidad, instalada.</span></h1></div><p>Instalamos cámaras y alarmas Ajax en Barcelona y Sabadell.<br className="s27-desktop-only" /> Equipos en propiedad.</p></div>
           <div className="s27-hero-products">
             <article className="s27-camera-card">
               <div className={`s27-hero-photo ${moving && !reduce ? 'is-moving' : ''}`}><img src={CAMERA_IMAGE} width={1024} height={537} loading="eager" alt="Vista de varias cámaras CCTV completas; imagen orientativa de la gama, no del kit concreto" /></div>
