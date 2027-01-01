@@ -1,5 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import { IS_PRIVATE_REVIEW } from "@/lib/privateReview";
 
 const SITE_URL = "https://alarmasenbarcelona.com";
 const DEFAULT_OG = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6995a701232755a2d5e24b39/0a79ea220_UNETEALIMPERIO1.png";
@@ -25,7 +26,7 @@ export default function PageSEO({
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={canonical} />
-      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+      <meta name="robots" content={IS_PRIVATE_REVIEW ? "noindex, nofollow, noarchive" : noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
 
       {/* Open Graph */}
       <meta property="og:title" content={title} />

@@ -1,7 +1,10 @@
+import { SHOWROOM_2027 } from '@/lib/showroom2027';
+import ServiceShowroom from '@/private2027/ServiceShowroom';
 import React from "react";
 import CameraCityTemplate from "../components/landing/CameraCityTemplate";
 
 export default function CamarasBarcelona() {
+  if (SHOWROOM_2027) return <ServiceShowroom type="cameras" />;
   return (
     <CameraCityTemplate
       city="Barcelona"

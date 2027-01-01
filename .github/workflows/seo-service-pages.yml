@@ -9,6 +9,8 @@ on:
       - 'public/__prerendered__/**'
       - 'public/sitemap.xml'
       - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
       - '.github/workflows/seo-service-pages.yml'
   push:
     branches:
@@ -37,3 +39,5 @@ jobs:
         run: npm test
       - name: Garantizar huella al día y build de producción
         run: npm run build
+      - name: Verificar contrato SEO del artefacto publicado
+        run: PTS_VERIFY_DIST=1 node --test tests/seo-production-contract-2027.test.mjs

@@ -1,3 +1,4 @@
+import { IS_PRIVATE_REVIEW } from './privateReview.js';
 /**
  * analytics.js — eventos de conversión para GA4.
  *
@@ -38,6 +39,7 @@ export function sanitizeParams(params = {}) {
 }
 
 export function trackEvent(name, params = {}) {
+  if (IS_PRIVATE_REVIEW) return false;
   try {
     if (!EVENTS.includes(name)) return false;
     if (typeof window === "undefined" || typeof window.gtag !== "function") return false;

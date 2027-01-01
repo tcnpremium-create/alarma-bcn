@@ -1,10 +1,11 @@
+import { IS_PRIVATE_REVIEW, IS_REVIEW_FILE } from '@/lib/privateReview';
 import { lazy, Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -35,6 +36,8 @@ const ControlAccesos = lazy(() => import('./pages/ControlAccesos'));
 const Sonorizacion = lazy(() => import('./pages/Sonorizacion'));
 const RedesInformaticas = lazy(() => import('./pages/RedesInformaticas'));
 const Cerraduras = lazy(() => import('./pages/Cerraduras'));
+
+const Router = IS_REVIEW_FILE ? HashRouter : BrowserRouter;
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -80,7 +83,7 @@ const AuthenticatedApp = () => {
             <MainPage />
           </LayoutWrapper>
         } />
-        {Object.entries(Pages).map(([path, Page]) => (
+        {Object.entries(Pages).filter(([path]) => !IS_PRIVATE_REVIEW || !["AdminLeads", "AreaClientes"].includes(path)).map(([path, Page]) => (
           <Route
             key={path}
             path={`/${path}`}
@@ -143,11 +146,11 @@ function App() {
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <Router>
-          <NavigationTracker />
+          {!IS_PRIVATE_REVIEW && <NavigationTracker />}
           <AuthenticatedApp />
         </Router>
         <Toaster />
-        <CookieBanner />
+        {!IS_PRIVATE_REVIEW && <CookieBanner />}
       </QueryClientProvider>
     </AuthProvider>
   )

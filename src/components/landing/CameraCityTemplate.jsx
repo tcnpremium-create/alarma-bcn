@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import FooterSection from "./FooterSection";
 import AdvancedSEO from "../seo/AdvancedSEO";
 import CameraKitsGrid from "./CameraKitsGrid";
+import { CAMERA_KITS } from "@/data/cameraKits";
 import Breadcrumbs from "./Breadcrumbs";
 import CameraLocalSections from "./CameraLocalSections";
 import CamerasBarcelonaGuide, { BARCELONA_EXTRA_FAQS } from "./CamerasBarcelonaGuide";
@@ -73,6 +74,8 @@ const BENEFITS = [
   { icon: Smartphone, title: "Respuesta en 24h", desc: "Presupuesto y visita en menos de un día" },
 ];
 
+const CAMERA_ENTRY = CAMERA_KITS.find((kit) => kit.id === "basico");
+
 export default function CameraCityTemplate({ city, seoTitle, seoDescription, seoPath, intro, faqs }) {
   const { openDrawer } = useLeadDrawer();
   const [activeTab, setActiveTab] = useState(0);
@@ -81,7 +84,7 @@ export default function CameraCityTemplate({ city, seoTitle, seoDescription, seo
   const defaultFaqs = [
     {
       q: `¿Cuánto cuesta instalar cámaras de seguridad en ${city}?`,
-      a: `El precio depende del número de cámaras, tipo y ubicación. En Premium Tech Security ofrecemos presupuesto gratuito sin compromiso. Consulta nuestros kits de instalación desde 689€ (IVA no incluido) con instalación y grabador incluidos, sin cuotas mensuales.`,
+      a: `El precio depende del número de cámaras, tipo y ubicación. En Premium Tech Security ofrecemos presupuesto gratuito sin compromiso. Consulta nuestros kits de instalación desde ${CAMERA_ENTRY.price} € + IVA con instalación y grabador incluidos, según las condiciones del kit. Sin cuota de almacenamiento local.`,
     },
     {
       q: `¿Qué marcas de cámaras instaláis en ${city}?`,
@@ -320,7 +323,7 @@ export default function CameraCityTemplate({ city, seoTitle, seoDescription, seo
 
           {/* Animated tab content */}
           <div style={{ minHeight: 260 }}>
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeTab}
                 initial={{ opacity: 0, y: 10 }}

@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import LeadCaptureForm from "./LeadCaptureForm";
@@ -14,42 +15,45 @@ import LeadCaptureForm from "./LeadCaptureForm";
 // scroll — igual que el patrón de bottom-sheet nativo de iOS/Android.
 export default function LeadFormDrawer({ open, service, onClose }) {
   const closeBtnRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    // Cierre con ESC en desktop, y foco inicial en el botón de cerrar para
-    // que el teclado/lector de pantalla entre directamente en un modal con
-    // una salida clara.
-    const onKeyDown = (e) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKeyDown);
-    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 50);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.removeEventListener("keydown", onKeyDown);
-      clearTimeout(focusTimer);
-    };
-  }, [open, onClose]);
+  const returnFocusRef = useRef(null);
 
   return (
+    <Dialog.Root open={open} onOpenChange={(nextOpen) => { if (!nextOpen) onClose(); }}>
     <AnimatePresence>
       {open && (
+        <Dialog.Portal forceMount>
         <div className="fixed inset-0 z-[10000] flex items-end sm:items-center justify-center">
+          <Dialog.Overlay asChild forceMount>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            onClick={onClose}
             aria-hidden="true"
             className="absolute inset-0 bg-black/65 backdrop-blur-sm"
           />
+          </Dialog.Overlay>
+          <Dialog.Content
+            asChild
+            forceMount
+            onOpenAutoFocus={(event) => {
+              // Los disparadores viven fuera de este componente y no son Dialog.Trigger.
+              // Conservamos el botón real para devolverle el foco al cerrar.
+              returnFocusRef.current = document.activeElement;
+              event.preventDefault();
+              closeBtnRef.current?.focus();
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              const previous = returnFocusRef.current;
+              const target = previous?.isConnected && previous !== document.body
+                ? previous
+                : document.querySelector('.s27-budget');
+              target?.focus();
+            }}
+          >
           <motion.div
             data-testid="lead-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="lead-drawer-title"
             initial={{ y: "100%", opacity: 0.6 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0.6 }}
@@ -71,16 +75,21 @@ export default function LeadFormDrawer({ open, service, onClose }) {
               </div>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, padding: "14px 16px 14px 24px" }}>
                 <div>
-                  <h2 id="lead-drawer-title" style={{ fontSize: "clamp(1.1rem, 3vw, 1.35rem)", fontWeight: 900, color: "#FFFFFF", margin: 0 }}>
+                  <Dialog.Title asChild>
+                  <h2 style={{ fontSize: "clamp(1.1rem, 3vw, 1.35rem)", fontWeight: 900, color: "#FFFFFF", margin: 0 }}>
                     Solicita tu presupuesto
                   </h2>
+                  </Dialog.Title>
+                  <Dialog.Description asChild>
                   <p style={{ fontSize: 12.5, color: "#94A3B8", margin: "2px 0 0" }}>
                     Sin compromiso. Te contactamos en menos de 24h.
                   </p>
+                  </Dialog.Description>
                 </div>
+                <Dialog.Close asChild>
                 <button
+                  type="button"
                   ref={closeBtnRef}
-                  onClick={onClose}
                   aria-label="Cerrar formulario"
                   style={{
                     flexShrink: 0, width: 40, height: 40, borderRadius: "50%",
@@ -91,6 +100,7 @@ export default function LeadFormDrawer({ open, service, onClose }) {
                 >
                   <X size={18} />
                 </button>
+                </Dialog.Close>
               </div>
             </div>
 
@@ -99,11 +109,14 @@ export default function LeadFormDrawer({ open, service, onClose }) {
               className="overflow-y-auto"
               style={{ padding: "20px 28px", paddingBottom: "calc(28px + env(safe-area-inset-bottom, 0px))" }}
             >
-              <LeadCaptureForm service={service} onSuccess={() => setTimeout(onClose, 2200)} />
+              <LeadCaptureForm service={service} />
             </div>
           </motion.div>
+          </Dialog.Content>
         </div>
+        </Dialog.Portal>
       )}
     </AnimatePresence>
+    </Dialog.Root>
   );
 }

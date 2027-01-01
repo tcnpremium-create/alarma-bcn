@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { IS_PRIVATE_REVIEW } from '@/lib/privateReview';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock, Share2, Phone, ChevronRight, CheckCircle, HelpCircle, User, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -245,7 +246,7 @@ export default function BlogArticle() {
         <meta name="description" content={metaDesc} />
         <meta name="keywords" content={keywords} />
         <link rel="canonical" href={canonicalUrl} />
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="robots" content={IS_PRIVATE_REVIEW ? "noindex, nofollow, noarchive" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={metaDesc} />

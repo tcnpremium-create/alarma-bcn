@@ -1,3 +1,4 @@
+import { SHOWROOM_2027 } from '@/lib/showroom2027';
 import React, { useState, useEffect, useRef } from "react";
 import { Phone, Menu, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -41,6 +42,11 @@ const LOGO_BLANCO = "/images/logo-premium-blanco.webp";
 const LOGO_NEGRO = "/images/logo-premium-negro.webp";
 
 export default function Navbar() {
+  // The release layout owns the shared header and the accessible skip target.
+  return SHOWROOM_2027 ? null : <OriginalNavbar />;
+}
+
+function OriginalNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);

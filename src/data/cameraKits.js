@@ -36,8 +36,8 @@
  * - description: frase comercial corta que resume para quién es el kit
  * - price: importe numérico como string (con separador de miles "."),
  *   SIN el símbolo "€" ni el prefijo "Desde" — cada componente construye
- *   el texto visible ("Desde 899 € + IVA") a partir de este número, para
- *   no tener que hacer parsing de strings tipo "Desde 899 €" en el
+ *   el texto visible ("Desde [precio] € + IVA") a partir de este número, para
+ *   no tener que hacer parsing de strings tipo "Desde [precio] €" en el
  *   schema.org (ver Promociones.jsx).
  * - isFrom: true si el precio se debe mostrar como "Desde X €" (precio
  *   variable según configuración); false/ausente si es un precio cerrado.
@@ -73,8 +73,8 @@ export const CAMERA_KITS = [
     badge: "★ MÁS RECOMENDADO",
     title: "Kit Protección",
     cameras: "4 cámaras",
-    // Oferta aprobada por la empresa (22/10/2026): 4 Dahua Pro 5 Mpx por
-    // 899 € + IVA con instalación estándar. Precio cerrado dentro de las
+    // 4 Dahua Pro 5 Mpx con instalación estándar; la tarifa vigente
+    // se mantiene en `price`. Precio cerrado dentro de las
     // condiciones de storageNote; lo que salga de ellas se presupuesta aparte.
     description: "Tu negocio, siempre bajo control. Consulta tus cámaras desde el móvil.",
     price: "944",

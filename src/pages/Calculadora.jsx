@@ -4,8 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import FooterSection from "@/components/landing/FooterSection";
 import { Helmet } from "react-helmet-async";
-import { ALARM_KITS } from "@/data/alarmKits";
-import { CAMERA_KITS } from "@/data/cameraKits";
+import { getSecurityEstimate } from "@/lib/securityEstimate";
 
 const SPACE_OPTIONS = [
   { id: "hogar", emoji: "🏠", label: "Mi hogar" },
@@ -21,28 +20,6 @@ const SERVICE_OPTIONS = [
 ];
 
 const CITY_OPTIONS = ["Barcelona", "Sabadell", "Girona", "Tarragona", "Lleida", "Otra"];
-
-// Estimaciones vinculadas al catálogo único, sin duplicar precios.
-const ALARM_ENTRY = ALARM_KITS.find((k) => k.id === "hogar");
-const CAMERA_ENTRY = CAMERA_KITS.find((k) => k.id === "basico");
-const CAMERA_FOUR = CAMERA_KITS.find((k) => k.id === "profesional");
-const CAMERA_EIGHT = CAMERA_KITS.find((k) => k.id === "empresarial");
-function getEstimate(services, cameraCount) {
-  const hasCam = services.includes("camaras");
-  const hasAlarm = services.includes("alarma");
-  const hasAccess = services.includes("accesos");
-
-  if (hasCam && hasAlarm && hasAccess) return "1.049€";
-  if (hasCam && hasAlarm) return `${CAMERA_ENTRY.price}€`;
-  if (hasAlarm && !hasCam) return `${ALARM_ENTRY.price}€`;
-  if (hasCam) {
-    if (cameraCount <= 2) return `${CAMERA_ENTRY.price}€`;
-    if (cameraCount <= 4) return `${CAMERA_FOUR.price}€`;
-    return `${CAMERA_EIGHT.price}€`;
-  }
-  if (hasAccess) return "524€";
-  return `${ALARM_ENTRY.price}€`;
-}
 
 export default function Calculadora() {
   const [step, setStep] = useState(1);
@@ -92,8 +69,11 @@ export default function Calculadora() {
   // Determine which "real step" we're on for city
   const isCityStep = (step === 3 && !services.includes("camaras")) || (step === 4 && services.includes("camaras"));
 
-  const estimate = getEstimate(services, cameraCount);
-  const waMsg = `Hola, he calculado un presupuesto en vuestra web. Espacio: ${space}, servicios: ${services.join(", ")}${services.includes("camaras") ? `, ${cameraCount} cámaras` : ""}, ciudad: ${city}. Estimación: desde ${estimate}. Me gustaría confirmar.`;
+  const referenceKit = getSecurityEstimate(services, cameraCount);
+  const referenceText = referenceKit
+    ? `${referenceKit.title}${referenceKit.cameras ? ` (${referenceKit.cameras})` : ""}: ${referenceKit.isFrom ? "desde " : ""}${referenceKit.price} € + IVA, según las condiciones del kit`
+    : "Valoración personalizada pendiente, sin importe calculado";
+  const waMsg = `Hola, quiero valorar una instalación. Espacio: ${space}, servicios: ${services.join(", ")}${services.includes("camaras") ? `, ${cameraCount} cámaras` : ""}, ciudad: ${city}. Referencia: ${referenceText}. Me gustaría recibir un presupuesto.`;
 
   return (
     <div className="min-h-screen bg-white">
@@ -233,16 +213,22 @@ export default function Calculadora() {
             /* Result */
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }}>
               <div className="rounded-3xl p-8 text-center text-white" style={{ background: "linear-gradient(135deg, #E53E3E, #C53030)" }}>
-                <p className="text-sm font-semibold opacity-80 mb-2">Tu presupuesto estimado</p>
-                <p className="text-5xl font-black mb-1">DESDE {estimate}</p>
-                <p className="text-xs opacity-70 mb-3">* IVA no incluido</p>
-                <p className="text-sm opacity-80 mt-1">Instalación incluida · Sin cuotas · Garantía 3 años</p>
+                <p className="text-sm font-semibold opacity-80 mb-2">{referenceKit ? "Una referencia para empezar" : "Tu proyecto necesita un estudio"}</p>
+                <p className={`${referenceKit ? "text-5xl" : "text-3xl"} font-black mb-1`}>
+                  {referenceKit ? `${referenceKit.isFrom ? "Desde " : ""}${referenceKit.price} €` : "Valoración personalizada"}
+                </p>
+                {referenceKit && <p className="text-xs opacity-80 mb-3">+ IVA · {referenceKit.title}{referenceKit.cameras ? ` · ${referenceKit.cameras}` : ""}</p>}
+                <p className="text-sm opacity-90 mt-3">
+                  {referenceKit
+                    ? "Precio del kit de catálogo, con instalación según sus condiciones. La cobertura y las ampliaciones se confirman al estudiar tu espacio."
+                    : "Revisaremos la combinación de servicios, los equipos y la instalación para preparar un presupuesto a medida."}
+                </p>
               </div>
 
               <div className="mt-6 space-y-3">
                 <a href={`https://wa.me/34638109947?text=${encodeURIComponent(waMsg)}`} target="_blank" rel="noopener noreferrer"
                   className="block w-full text-center py-4 rounded-full font-bold text-white text-sm" style={{ backgroundColor: "#25D366" }}>
-                  Confirmar presupuesto por WhatsApp
+                  Consultar mi instalación por WhatsApp
                 </a>
                 <a href="tel:+34638109947"
                   className="block w-full text-center py-4 rounded-full font-bold text-sm border-2" style={{ borderColor: "#E53E3E", color: "#E53E3E" }}>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { User, Mail, Phone, MapPin, MessageSquare, CheckCircle } from "lucide-react";
 import { LeadAPI, getLeadNotice } from "@/api/api";
 import { useFormTracking } from "@/lib/useFormTracking";
@@ -7,7 +7,7 @@ import { normalizeSpanishPhone, isValidSpanishPhone } from "@/lib/phone";
 const inputStyle = {
   width: "100%", boxSizing: "border-box",
   background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.14)",
-  borderRadius: 10, padding: "13px 16px 13px 42px", fontSize: 16, color: "#F1F5F9", outline: "none",
+  borderRadius: 10, padding: "13px 16px 13px 42px", fontSize: 16, color: "#F1F5F9",
 };
 const selectStyle = { ...inputStyle, padding: "13px 16px", appearance: "auto" };
 const iconStyle = { position: "absolute", left: 14, top: 16, color: "#64748B", pointerEvents: "none" };
@@ -36,12 +36,15 @@ export default function LeadCaptureForm({ service = "", onSuccess = null }) {
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [saved, setSaved] = useState(false);
+  const submittingRef = useRef(false);
   const tracking = useFormTracking("presupuesto_drawer", { open: "mount", context: { service } });
 
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     if (!form.nombre.trim() || !form.telefono.trim()) {
       setError("Nombre y teléfono son obligatorios.");
       return;
@@ -51,6 +54,7 @@ export default function LeadCaptureForm({ service = "", onSuccess = null }) {
       return;
     }
     setError("");
+    submittingRef.current = true;
     setStatus("loading");
     tracking.onSubmit();
     try {
@@ -73,9 +77,10 @@ export default function LeadCaptureForm({ service = "", onSuccess = null }) {
         origen: "formulario_web",
       });
       tracking.onSuccess(result);
+      setSaved(result.saved === true);
       setNotice(getLeadNotice(result));
       setStatus("success");
-      onSuccess?.();
+      onSuccess?.(result);
     } catch (err) {
       console.error("Error enviando formulario de presupuesto:", err);
       tracking.onError(err);
@@ -87,29 +92,31 @@ export default function LeadCaptureForm({ service = "", onSuccess = null }) {
             ? "No podemos confirmar si recibimos tu solicitud. Antes de reenviarla, llámanos al 638 10 99 47 para comprobarlo."
             : "No se ha podido registrar tu solicitud. Llámanos al 638 10 99 47 o inténtalo de nuevo."
       );
+    } finally {
+      submittingRef.current = false;
     }
   };
 
   if (status === "success") {
     return (
-      <div style={{
+      <div role="status" aria-live="polite" style={{
         display: "flex", flexDirection: "column", alignItems: "center", gap: 10,
-        padding: "28px 16px", background: "rgba(34,197,94,0.08)",
-        border: "1px solid rgba(34,197,94,0.3)", borderRadius: 14, textAlign: "center",
+        padding: "28px 16px", background: notice ? "rgba(251,191,36,0.08)" : "rgba(34,197,94,0.08)",
+        border: `1px solid ${notice ? "rgba(251,191,36,0.3)" : "rgba(34,197,94,0.3)"}`, borderRadius: 14, textAlign: "center",
       }}>
-        <CheckCircle size={30} color="#22C55E" />
+        <CheckCircle size={30} color={notice ? "#FBBF24" : "#22C55E"} />
         <p style={{ color: "#F1F5F9", fontSize: 15, fontWeight: 700, margin: 0 }}>
-          ¡Solicitud recibida, {form.nombre.split(" ")[0]}!
+          {saved ? `¡Solicitud recibida, ${form.nombre.trim().split(/\s+/)[0]}!` : "Solicitud enviada por correo"}
         </p>
         <p style={{ color: "#94A3B8", fontSize: 13, margin: 0 }}>
-          {notice || "Te llamamos en menos de 24h. Revisa también tu email."}
+          {notice || "Te llamamos en menos de 24h para preparar tu presupuesto."}
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} onFocusCapture={tracking.onStart}>
+    <form onSubmit={handleSubmit} onFocusCapture={tracking.onStart} aria-busy={status === "loading"} aria-describedby={error ? "lcf-error" : undefined}>
       {service && (
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
@@ -193,7 +200,7 @@ export default function LeadCaptureForm({ service = "", onSuccess = null }) {
         </div>
       </div>
 
-      {error && <p style={{ color: "#FCA5A5", fontSize: 13, marginTop: 14, marginBottom: 0 }}>{error}</p>}
+      {error && <p id="lcf-error" role="alert" style={{ color: "#FCA5A5", fontSize: 13, marginTop: 14, marginBottom: 0 }}>{error}</p>}
 
       <button
         type="submit"
@@ -211,6 +218,7 @@ export default function LeadCaptureForm({ service = "", onSuccess = null }) {
       </button>
       <p style={{ fontSize: 11.5, color: "#94A3B8", textAlign: "center", marginTop: 12, marginBottom: 0 }}>
         🔒 Tus datos están protegidos. Solo se usarán para contactarte.
+        {" "}<a href="/Privacidad" target="_blank" rel="noopener noreferrer" aria-label="Política de privacidad (se abre en otra pestaña)" style={{ color: "#CBD5E0", textDecoration: "underline" }}>Política de privacidad</a>.
       </p>
     </form>
   );

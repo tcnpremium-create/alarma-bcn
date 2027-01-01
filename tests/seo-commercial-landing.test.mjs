@@ -2,6 +2,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createServer } from 'vite';
+
+// Comprobar el valor real del componente permite derivar las tarifas del
+// catálogo sin confundir una plantilla de JS con una descripción obsoleta.
+const seoServer = await createServer({
+  logLevel: 'silent',
+  ssr: { noExternal: ['react-helmet-async'] },
+  server: { middlewareMode: true },
+  appType: 'custom',
+});
+let citySEO;
+try {
+  ({ SEO_DATA: citySEO } = await seoServer.ssrLoadModule('/src/components/seo/CityLandingSEO.jsx'));
+} finally {
+  await seoServer.close();
+}
 
 const PAGES = [
   {
@@ -49,8 +65,13 @@ for (const page of PAGES) {
     const source = readFileSync(page.source, 'utf8');
     const html = readFileSync(`public/__prerendered__/${page.snapshot}`, 'utf8');
     assert.ok(source.includes(page.title), 'El title fuente no coincide');
-    assert.ok(source.includes(page.description), 'La descripción fuente no coincide');
-    assert.ok(html.includes(`<title>${page.title}</title>`), 'El title servido a Google está obsoleto');
+    if (page.source === 'src/components/seo/CityLandingSEO.jsx') {
+      assert.equal(citySEO[page.route].description, page.description, 'La descripción resuelta no coincide');
+    } else {
+      assert.ok(source.includes(page.description), 'La descripción fuente no coincide');
+    }
+    const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map(match => match[1]);
+    assert.deepEqual(titles, [page.title], 'El title servido a Google está obsoleto o duplicado');
     assert.ok(html.includes(`name="description" content="${page.description}"`), 'Falta meta description actualizada');
     assert.ok(html.includes(`property="og:title" content="${page.title}"`), 'El Open Graph no coincide');
     assert.ok(html.includes(`name="twitter:description" content="${page.description}"`), 'La descripción de Twitter no coincide');

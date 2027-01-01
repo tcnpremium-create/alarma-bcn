@@ -8,6 +8,7 @@ import { ALARM_KITS } from "@/data/alarmKits";
 import { CAMERA_KITS } from "@/data/cameraKits";
 import BlackFridayWheel from "@/components/landing/BlackFridayWheel";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
+import { SHOWROOM_2027 } from "@/lib/showroom2027";
 
 const VALID_TABS = ["alarmas", "camaras", "controles"];
 
@@ -166,7 +167,7 @@ export default function Promociones() {
         </div>
       </section>
 
-      <BlackFridayWheel />
+      {!SHOWROOM_2027 && <BlackFridayWheel />}
 
       <section aria-labelledby="servicios-instalacion-barcelona" style={{ background: BG, borderBottom: `1px solid ${BORDER}`, padding: "32px 24px" }}>
         <div style={{ maxWidth: 1020, margin: "0 auto" }}>
