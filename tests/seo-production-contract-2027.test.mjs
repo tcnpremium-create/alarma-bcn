@@ -15,13 +15,14 @@ import {
 
 const read = file => readFileSync(path.join(ROOT, file), 'utf8');
 const criticalRoutes = ['/', '/camaras-barcelona', '/alarmas-barcelona', '/videoporteros'];
+const localAlarmRoutes = ['/alarmas-sabadell', '/alarmas-girona', '/alarmas-lleida', '/alarmas-tarragona'];
 const renderers = {};
 const shell = read('index.html');
 const requireDist = process.env.PTS_VERIFY_DIST === '1';
 
 before(async () => {
   for (const [mode, privateReview] of [['production', false], ['private', true]]) {
-    renderers[mode] = await createRouteRenderer({ routes: criticalRoutes, privateReview });
+    renderers[mode] = await createRouteRenderer({ routes: [...criticalRoutes, ...localAlarmRoutes], privateReview });
   }
 });
 
@@ -55,6 +56,21 @@ test('home discovers cameras, Ajax and video intercoms through real anchors befo
       assert.ok(anchors.some(anchor => anchor.href === route), `${mode}: missing crawlable link to ${route}`);
     }
     assert.match(html, /<a\b[^>]*href="\/videoporteros"[^>]*>[\s\S]*?Videoporteros[\s\S]*?<\/a>/i);
+  }
+});
+
+test('local alarm pages distinguish Ajax device variants in HTML and prerendered snapshots', () => {
+  for (const route of localAlarmRoutes) {
+    const html = composeDocument(shell, renderers.production.renderRoute(route));
+    const snapshot = read(`public/__prerendered__/${routeToFilename(route)}`);
+    for (const content of [html, snapshot]) {
+      assert.match(content, /Hub 2 conecta por Ethernet y dos tarjetas SIM/);
+      assert.match(content, /Hub 2 Plus añade WiFi/);
+      assert.match(content, /Detector de movimiento PIR para interiores/);
+      assert.match(content, /DoorProtect Plus añade detección de golpes e inclinación/);
+      assert.doesNotMatch(content, /Triple comunicación: WiFi|Antimasking integrado|tecnología PIR dual y antienmascaramiento|cierre y vibración simultáneamente/i);
+      assertDocument(content, route);
+    }
   }
 });
 

@@ -1,5 +1,5 @@
 {
- "combined": "2bda8e4fcb3e5a14",
+ "combined": "34f5944555c66ba3",
  "files": {
   "index.html": "0c69c5f744af1c37",
   "public/sitemap.xml": "c74cd344e0057f58",
@@ -46,7 +46,7 @@
   "src/components/landing/CamerasBarcelonaGuide.jsx": "79d816b3d04ef034",
   "src/components/landing/CertificationsSection.jsx": "69ba7b2605d2ea40",
   "src/components/landing/CitiesGrid.jsx": "d86a0025a25d673e",
-  "src/components/landing/CityLandingTemplate.jsx": "ed9769f65cd88858",
+  "src/components/landing/CityLandingTemplate.jsx": "0f5cff0b54d8ea3c",
   "src/components/landing/ClientsSlider.jsx": "7cf08b88078a58af",
   "src/components/landing/ComparisonTable.jsx": "e601c7d1414ed872",
   "src/components/landing/ContactForm.jsx": "9bc52c6ab004a723",

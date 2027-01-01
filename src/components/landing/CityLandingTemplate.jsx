@@ -31,18 +31,18 @@ const WHY_US = [
 ];
 
 const HOW_IT_WORKS = [
-  { step: "01", title: "Detección", desc: "Los sensores Ajax detectan movimiento, apertura o vibración en milisegundos con tecnología PIR dual y antienmascaramiento.", icon: Eye },
+  { step: "01", title: "Detección", desc: "Según el detector elegido, el sistema Ajax avisa de movimiento, apertura u otros eventos. Las prestaciones dependen del modelo instalado.", icon: Eye },
   { step: "02", title: "Señal cifrada", desc: "La alerta viaja cifrada AES-128 por protocolo radio Jeweller hasta la central Hub. Sin cables, sin interferencias.", icon: Radio },
   { step: "03", title: "Verificación en CRA (opcional)", desc: "Si contratas la conexión a una Central Receptora de Alarmas (servicio opcional, no incluido en el precio), un operador verifica visualmente mediante MotionCam y activa el protocolo.", icon: Shield },
   { step: "04", title: "Respuesta", desc: "Con la CRA opcional contratada, aviso a guardia de seguridad o a la Policía según el protocolo activado por la Central Receptora.", icon: AlertTriangle },
 ];
 
 const AJAX_COMPONENTS = [
-  { name: "Hub 2", img: "/images/ajax/hub-2-blanco.webp", desc: "Central principal. Gestiona todos los dispositivos. Cifrado AES-128 end-to-end. Triple comunicación: WiFi + Ethernet + GSM/SIM.", tag: "Central" },
-  { name: "MotionProtect", img: "/images/ajax/motionprotect.webp", desc: "Detector PIR de movimiento con tecnología dual. Antimasking integrado. Inmunidad a mascotas hasta 20 kg. Alcance 12m × 90°.", tag: "Detector" },
+  { name: "Hub 2", img: "/images/ajax/hub-2-blanco.webp", desc: "Central que gestiona los dispositivos. Hub 2 conecta por Ethernet y dos tarjetas SIM; la red móvil depende de la versión. Hub 2 Plus añade WiFi.", tag: "Central" },
+  { name: "MotionProtect", img: "/images/ajax/motionprotect.webp", desc: "Detector de movimiento PIR para interiores. La inmunidad a mascotas depende de la instalación y la configuración.", tag: "Detector" },
   { name: "MotionProtect Outdoor", img: "/images/ajax/motionprotect-outdoor.webp", desc: "Detector de movimiento para exterior, pensado para jardines, terrazas y perímetros. Resistente a la intemperie.", tag: "Exterior" },
   { name: "DualCurtain Outdoor", img: "/images/ajax/dualcurtain-outdoor.webp", desc: "Detector de cortina para exterior. Vigila ventanas, puertas y fachadas sin invadir el resto del jardín.", tag: "Exterior" },
-  { name: "DoorProtect", img: "/images/ajax/doorprotect.webp", desc: "Sensor magnético para puertas y ventanas. Detecta apertura, cierre y vibración simultáneamente. Batería 3,5 años.", tag: "Sensor" },
+  { name: "DoorProtect", img: "/images/ajax/doorprotect.webp", desc: "Detector magnético de apertura para puertas y ventanas. DoorProtect Plus añade detección de golpes e inclinación.", tag: "Sensor" },
   { name: "MotionCam", img: "/images/ajax/motioncam.webp", desc: "Detector con cámara Ajax integrada. Fotografía al intruso en el instante exacto del disparo; con CRA contratada, sirve para la fotoverificación.", tag: "Ajax Cam" },
   { name: "GlassProtect", desc: "Detector de rotura de cristal de amplio alcance. Identifica el sonido específico de rotura y vibración. Cubre hasta 9m².", tag: "Detector" },
   { name: "HomeSiren", img: "/images/ajax/homesiren.webp", desc: "Sirena interior inalámbrica con aviso sonoro y luminoso. Va incluida en nuestros kits de alarma.", tag: "Sirena" },
