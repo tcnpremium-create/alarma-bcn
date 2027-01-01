@@ -250,7 +250,7 @@ export default function Videoporteros() {
               Más que un videoportero —<br />
               <span style={{ color: "#E53E3E" }}>Sistema de seguridad completo</span>
             </h2>
-            <p style={{ color: "#64748B", fontSize: 15, marginTop: 12, maxWidth: 540, margin: "12px auto 0" }}>
+            <p style={{ color: "#B8C6D8", fontSize: 15, marginTop: 12, maxWidth: 540, margin: "12px auto 0" }}>
               Estudiamos la integración con tarjetas, códigos PIN, cerraduras electrónicas y gestión de visitantes. La biometría necesita una evaluación legal y de riesgos específica antes de plantearse.
             </p>
           </div>
@@ -302,7 +302,7 @@ export default function Videoporteros() {
               <div key={f.title} style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: "20px 18px" }}>
                 <div style={{ marginBottom: 8 }}><f.Icon size={24} color="#E53E3E" /></div>
                 <h3 style={{ fontWeight: 800, fontSize: 14, color: "#fff", marginBottom: 6, marginTop: 0 }}>{f.title}</h3>
-                <p style={{ fontSize: 12, color: "#64748B", lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
+                <p style={{ fontSize: 12, color: "#B8C6D8", lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
               </div>
             ))}
           </div>
@@ -348,7 +348,7 @@ export default function Videoporteros() {
                     </li>
                   ))}
                 </ul>
-                <div style={{ marginTop: 16, padding: "10px 0", borderTop: "1px solid rgba(255,255,255,0.08)", fontSize: 13, fontWeight: 700, color: "#E53E3E" }}>{s.price}</div>
+                <div style={{ marginTop: 16, padding: "10px 0", borderTop: "1px solid rgba(255,255,255,0.08)", fontSize: 13, fontWeight: 700, color: "#FF8282" }}>{s.price}</div>
                 <button onClick={openQuote} style={{ display: "block", width: "100%", backgroundColor: "#C53030", color: "#fff", fontWeight: 700, fontSize: 14, borderRadius: 50, padding: 13, textAlign: "center", marginTop: 10, boxSizing: "border-box", border: "none", cursor: "pointer" }}>
                   Solicitar presupuesto →
                 </button>
@@ -362,13 +362,13 @@ export default function Videoporteros() {
       <section style={{ backgroundColor: "#0F1923", padding: "56px 20px" }}>
         <div className="max-w-4xl mx-auto">
           <h2 style={{ fontWeight: 900, fontSize: 24, color: "#fff", marginBottom: 8 }}>Tecnología que Marca la Diferencia</h2>
-          <p style={{ color: "#64748B", fontSize: 14, marginBottom: 28 }}>Instalamos equipos con la tecnología más avanzada del mercado</p>
+          <p style={{ color: "#B8C6D8", fontSize: 14, marginBottom: 28 }}>Instalamos equipos con la tecnología más avanzada del mercado</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {TECH.map((t) => (
               <div key={t.title} style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, padding: 20 }}>
                 <div style={{ marginBottom: 10 }}>{t.icon}</div>
                 <h3 style={{ fontWeight: 800, fontSize: 14, color: "#fff", marginBottom: 6, marginTop: 0 }}>{t.title}</h3>
-                <p style={{ fontSize: 12, color: "#64748B", lineHeight: 1.6, margin: 0 }}>{t.desc}</p>
+                <p style={{ fontSize: 12, color: "#B8C6D8", lineHeight: 1.6, margin: 0 }}>{t.desc}</p>
               </div>
             ))}
           </div>
@@ -405,10 +405,10 @@ export default function Videoporteros() {
       </div>
 
       {/* ── FINAL CTA ── */}
-      <section style={{ background: "linear-gradient(135deg, #E53E3E, #C53030)", padding: "48px 20px" }}>
+      <section style={{ background: "linear-gradient(135deg, #AB2331, #941B2B)", padding: "48px 20px" }}>
         <div className="max-w-2xl mx-auto text-center">
           <h2 style={{ fontWeight: 900, fontSize: 26, color: "#fff", marginBottom: 8 }}>¿Necesitas Videoportero o Control de Accesos en Barcelona?</h2>
-          <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, marginBottom: 28 }}>Presupuesto gratuito · Plazo según instalación · Garantía según condiciones</p>
+          <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, marginBottom: 28 }}>Para preparar tu presupuesto, indica cuántas viviendas y entradas hay, y si quieres sustituir el equipo actual. Revisaremos si se puede aprovechar el cableado.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <button onClick={openQuote} style={{ backgroundColor: "#fff", color: "#C53030", fontWeight: 800, fontSize: 16, borderRadius: 50, padding: 18, border: "none", cursor: "pointer" }}>
               Solicitar presupuesto gratis →

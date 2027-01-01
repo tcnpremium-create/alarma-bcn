@@ -66,7 +66,7 @@ export default function Cerraduras() {
             Volver a inicio
           </Link>
           <div className="mb-6">
-            <Breadcrumbs items={[{ label: "Servicios", href: "/Servicios" }, { label: "Cerraduras" }]} />
+            <Breadcrumbs emitSchema={false} items={[{ label: "Servicios", href: "/Servicios" }, { label: "Cerraduras" }]} />
           </div>
           <h1 className="text-5xl lg:text-6xl font-bold mb-6">Instalación de Cerraduras Electrónicas en Barcelona</h1>
           <p className="text-xl text-gray-300 max-w-2xl">Instalamos cerraduras inteligentes, cilindros electrónicos y sistemas de apertura para viviendas, negocios y oficinas de Barcelona y alrededores. Estudiamos la puerta antes de elegir el equipo.</p>

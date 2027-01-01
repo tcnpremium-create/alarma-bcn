@@ -89,3 +89,13 @@
 .s27-after-footer-bottom button{min-height:44px}
 .s27-after-footer-bottom button:focus-visible{outline:3px solid #ff7b8b;outline-offset:5px}
 @media(max-width:600px){.s27-main-content{scroll-margin-top:64px}}
+
+.s27-service-hero .s27-compare-link { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; color:white; text-decoration:underline; text-underline-offset:5px; font-size:16px; }
+.s27-compare-link:focus-visible { outline:3px solid #ff7b8b; outline-offset:3px; }
+#comparar-kits { scroll-margin-top:90px; }
+@media (max-width:600px) {
+  .s27-site .s27-service-hero { padding:16px 0 24px; }
+  .s27-site .s27-service-hero h1 { font-size:clamp(30px,8.5vw,36px); margin:10px 0 12px; }
+  .s27-site .s27-service-hero nav { margin-bottom:16px; }
+  .s27-site .s27-service-hero p { font-size:16px; line-height:1.55; }
+}

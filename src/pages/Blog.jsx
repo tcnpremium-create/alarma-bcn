@@ -222,7 +222,9 @@ export default function Blog() {
       <Helmet>
         <title>Blog de Seguridad y Alarmas en Barcelona | Premium Tech</title>
         <meta name="description" content="Blog de seguridad Premium Tech Security. Guías sobre cámaras, alarmas y videoporteros en Barcelona. Consejos de instalación y normativa RGPD." />
-        <meta property="og:title" content="Blog de Seguridad y Alarmas en Barcelona | Premium Tech" />
+        <meta property="og:url" content="https://alarmasenbarcelona.com/Blog" />
+      <meta property="og:image" content="https://alarmasenbarcelona.com/images/camaras-variedad-exterior.webp" />
+      <meta property="og:title" content="Blog de Seguridad y Alarmas en Barcelona | Premium Tech" />
         <meta property="og:description" content="Guías, comparativas y consejos expertos sobre sistemas de alarma, videovigilancia y seguridad para hogares y negocios en Barcelona." />
         <link rel="canonical" href="https://alarmasenbarcelona.com/Blog" />
         <script type="application/ld+json">{JSON.stringify(blogSchema)}</script>

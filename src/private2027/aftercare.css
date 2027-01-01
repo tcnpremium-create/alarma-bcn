@@ -47,7 +47,7 @@
 .s27-after-solution p { color: #636a74; font-size: 16px; line-height: 1.65; margin-top: 9px; }
 .s27-after-explore { display: inline-block; margin-top: 13px; font-size: 14px; font-weight: 600; color: #ba1b2c; text-decoration: underline; text-underline-offset: 4px; }
 .s27-after-solution:hover .s27-after-solution-icon, .s27-after-solution:hover h4 { color: #ba1b2c; }
-.s27-after-space-note { color: #747a83; font-size: 14px; line-height: 1.6; margin-top: 18px !important; }
+.s27-after-space-note { color: #59616d; font-size: 14px; line-height: 1.6; margin-top: 18px !important; }
 
 .s27-after-process { background: #101318; color: #f7f8fa; }
 .s27-after-process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
@@ -101,6 +101,7 @@
 .s27-after-logo img { position: absolute; width: 420px; min-width: 420px; max-width: none; height: auto; left: -88px; top: -105px; }
 .s27-after-footer-brand > p { color: #d3d8e0; font-size: 18px; line-height: 1.65; margin: 20px 0 0; }
 .s27-after-footer address { display: grid; gap: 9px; font-style: normal; color: #a9b0ba; font-size: 14px; line-height: 1.65; margin-top: 25px; max-width: 260px; }
+.s27-after-footer address > a { min-height: 28px; }
 .s27-after-footer address > a:first-child { font-size: 20px; color: #f7f8fa; letter-spacing: -.015em; }
 .s27-after-footer address > span { margin-top: 6px; }
 .s27-after-footer-nav { display: flex; flex-direction: column; align-items: flex-start; }

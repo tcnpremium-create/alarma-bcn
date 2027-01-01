@@ -74,6 +74,8 @@ export default function LocalitySEO({
       <meta name="description" content={fullDesc} />
       <meta name="keywords" content={fullKeywords} />
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content="https://alarmasenbarcelona.com/images/ajax-hero-dispositivos.jpeg" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={fullDesc} />
       <meta property="og:type" content="website" />

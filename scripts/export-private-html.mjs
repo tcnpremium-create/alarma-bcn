@@ -157,6 +157,8 @@ export async function exportPrivateHtml(output = DEFAULT_OUTPUT) {
   const result = await build({
     absWorkingDir: ROOT,
     entryPoints: ['src/main.jsx'],
+    // PostCSS embeds the public font as a data URL below.
+    external: ['/fonts/*'],
     outfile: path.join(ROOT, '.private-html-memory/app.js'),
     write: false,
     bundle: true,
@@ -224,7 +226,7 @@ export async function exportPrivateHtml(output = DEFAULT_OUTPUT) {
   if (/import\.meta\.env|VITE_SUPABASE_ANON_KEY|VITE_SUPABASE_URL/.test(scriptOutput.text)) throw new Error('Queda una referencia de entorno sin resolver.');
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html, 'utf8');
-  return { output, bytes: Buffer.byteLength(html), localAssets: Object.keys(assets).length, embeddedJavaScriptBytes: scriptOutput.contents.length, embeddedCssBytes: Buffer.byteLength(css), sourceModules: Object.keys(result.metafile.inputs).length, adjustments, fonts: 'System fallback; no external font stylesheet', network: 'fetch disabled; CSP connect-src none and form-action none; existing HTTPS images only when not local' };
+  return { output, bytes: Buffer.byteLength(html), localAssets: Object.keys(assets).length, embeddedJavaScriptBytes: scriptOutput.contents.length, embeddedCssBytes: Buffer.byteLength(css), sourceModules: Object.keys(result.metafile.inputs).length, adjustments, fonts: 'Inter Latin variable embedded, system fallback', network: 'fetch disabled; CSP connect-src none and form-action none; existing HTTPS images only when not local' };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

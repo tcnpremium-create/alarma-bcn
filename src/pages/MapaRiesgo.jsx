@@ -345,11 +345,11 @@ export default function MapaRiesgo() {
             </div>
 
             {/* CTA */}
-            <div className="bg-gradient-to-br from-[#E63946] to-[#c02e3a] rounded-2xl p-6 text-white">
+            <div className="bg-gradient-to-br from-[#a52030] to-[#941b2b] rounded-2xl p-6 text-white">
               <Shield className="w-8 h-8 mb-3 opacity-80" />
-              <h3 className="font-bold text-lg mb-2">¿Vives en zona de riesgo?</h3>
+              <h3 className="font-bold text-lg mb-2">¿Qué accesos quieres proteger?</h3>
               <p className="text-white/80 text-sm mb-4">
-                Presupuesto gratuito: analizamos tu vivienda o negocio y te recomendamos las cámaras o la alarma adecuadas para tu barrio.
+                Indica tu barrio, el tipo de inmueble y las entradas que te preocupan. Podemos valorar cámaras, alarma o ambas opciones.
               </p>
               <Button onClick={() => openDrawer("Seguridad en mi barrio")} className="w-full bg-white text-[#E63946] hover:bg-white/90 font-bold mb-2">
                 Solicitar presupuesto gratis
