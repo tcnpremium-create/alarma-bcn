@@ -27,7 +27,9 @@ export default function Navigation() {
         </div>
         <Link to="/SobreNosotros">Premium</Link>
       </nav>
-      <div className="s27-nav-actions"><button className="s27-button s27-button-red s27-budget" onClick={() => openDrawer(getServiceForPath(pathname) || '')}>Presupuesto</button>
+      <div className="s27-nav-actions">{pathname === '/' && typeof window === 'undefined'
+        ? <a className="s27-button s27-button-red s27-budget" href="/Contact">Presupuesto</a>
+        : <button className="s27-button s27-button-red s27-budget" onClick={() => openDrawer(getServiceForPath(pathname) || '')}>Presupuesto</button>}
         <Dialog.Root open={mobile} onOpenChange={setMobile}>
           <Dialog.Trigger className="s27-icon s27-menu-trigger" aria-label="Abrir menú"><Menu size={23} /></Dialog.Trigger>
           <Dialog.Portal><Dialog.Overlay className="s27-overlay" /><Dialog.Content className="s27-dialog s27-menu-dialog">
